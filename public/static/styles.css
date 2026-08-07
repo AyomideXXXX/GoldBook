@@ -37,7 +37,7 @@ a { color: inherit; }
    persisted Supabase session and role are being restored. */
 html.auth-pending body { visibility: hidden; }
 html.auth-pending::before {
-  content: "Loading your Greenbook account…";
+  content: "Loading your Goldbook account…";
   position: fixed;
   inset: 0;
   z-index: 10000;

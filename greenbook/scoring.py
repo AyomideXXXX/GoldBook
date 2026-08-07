@@ -77,5 +77,5 @@ def grade_rows(rows: list[dict[str, Any]], question_ids: list[str], answers: dic
         "section_summary": section_summary,
         "domain_summary": domain_summary,
         "details": details,
-        "score_note": "Projected scores are Greenbook estimates and are not official SAT score conversions.",
+        "score_note": "Projected scores are Goldbook estimates and are not official SAT score conversions.",
     }

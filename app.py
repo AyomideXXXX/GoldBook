@@ -90,7 +90,7 @@ def fetch_grade_rows(conn: Any, question_ids: list[str]) -> list[dict[str, Any]]
 def require_configured() -> tuple[Any, int] | None:
     missing = missing_runtime_settings()
     if missing:
-        return jsonify(error="Greenbook is not configured", missing=missing), 503
+        return jsonify(error="Goldbook is not configured", missing=missing), 503
     return None
 
 
@@ -273,7 +273,7 @@ def api_meta():
         sections={"English": by_test.get("Reading and Writing", 0), "Math": by_test.get("Math", 0)},
         diagnostic={"English": 20, "Math": 20, "total": 40},
         practice_test={"English": 54, "Math": 44, "total": 98, "max_score": 1600},
-        score_note="Scores are Greenbook projections, not official SAT scores.",
+        score_note="Scores are Goldbook projections, not official SAT scores.",
     )
 
 
@@ -360,7 +360,7 @@ def api_diagnostic():
         math_rows = conn.execute(f"select {QUESTION_PUBLIC_COLUMNS} from public.questions where test = 'Math'").fetchall()
     return jsonify(
         title="40-Question Diagnostic",
-        score_note="Projected section scores use a transparent 200–800 Greenbook scale and are not official SAT scores.",
+        score_note="Projected section scores use a transparent 200–800 Goldbook scale and are not official SAT scores.",
         sections=[
             {"name": "English", "questions": balanced_sample([dict(row) for row in english_rows], 20)},
             {"name": "Math", "questions": balanced_sample([dict(row) for row in math_rows], 20)},
@@ -483,7 +483,7 @@ def api_practice_test(test_id: int):
         description=test["description"],
         total_questions=test["total_questions"],
         max_score=test["max_score"],
-        score_note="This Greenbook projection is not an official SAT conversion.",
+        score_note="This Goldbook projection is not an official SAT conversion.",
         modules=modules,
     )
 
@@ -581,7 +581,7 @@ def api_activity():
     activity_type = str(body.get("type", "")).strip()
     if activity_type not in {"diagnostic", "practice-test", "question-bank", "revisitor", "assignment"}:
         raise ValueError("Unsupported activity type")
-    title = str(body.get("title") or "Greenbook activity").strip()[:250]
+    title = str(body.get("title") or "Goldbook activity").strip()[:250]
     details_input = body.get("details")
     if not isinstance(details_input, list) or not details_input:
         raise ValueError("Activity details are required")
