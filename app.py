@@ -127,8 +127,12 @@ def handle_value_error(error: ValueError):
 
 @app.errorhandler(Exception)
 def handle_unexpected(error: Exception):
-    app.logger.exception("Unhandled Greenbook error")
-    return jsonify(error="An unexpected server error occurred."), 500
+    app.logger.exception("Unhandled GoldBook error")
+
+    return jsonify(
+        error=type(error).__name__,
+        message=str(error),
+    ), 500
 
 
 @app.get("/")
