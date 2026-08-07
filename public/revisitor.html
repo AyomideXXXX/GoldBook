@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Review questions previously missed in the Greenbook SAT demo">
+  <title>Revisitor — Greenbook</title>
+  <link rel="stylesheet" href="static/styles.css">
+  <link rel="preconnect" href="https://www.desmos.com" crossorigin>
+  <link rel="dns-prefetch" href="//www.desmos.com">
+  <script>document.documentElement.classList.add("auth-pending");</script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="static/js/auth.js"></script>
+</head>
+<body class="">
+  <div class="mobile-header">
+    <a href="dashboard.html" class="wordmark mobile-wordmark">GREEN<span>BOOK</span></a>
+    <button id="nav-toggle" class="icon-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </div>
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a href="dashboard.html" class="wordmark">GREEN<span>BOOK</span></a>
+        <button id="nav-close" class="icon-button nav-close" type="button" aria-label="Close navigation">×</button>
+      </div>
+      <div class="nav-eyebrow">Learning</div>
+      <a href="dashboard.html" class="nav-item "><span class="dot"></span>Dashboard</a>
+      <a href="diagnostic.html" class="nav-item "><span class="dot"></span>Diagnostic</a>
+      <a href="practice-test.html" class="nav-item "><span class="dot"></span>Practice Tests</a>
+      <a href="question-bank.html" class="nav-item "><span class="dot"></span>Question Bank</a>
+      <a href="revisitor.html" class="nav-item active"><span class="dot"></span>Revisitor</a>
+      <a href="school-finder.html" class="nav-item "><span class="dot"></span>ScholarFind</a>
+      <a href="profile.html" class="nav-item"><span class="dot"></span>Profile</a>
+      <div class="nav-eyebrow">Educator</div>
+      <a href="sessions.html" class="nav-item " data-role-only="educator" hidden><span class="dot"></span>Workspace</a>
+      <a href="assignments.html" class="nav-item "><span class="dot"></span>Assignments</a>
+      <a href="announcements.html" class="nav-item "><span class="dot"></span>Announcements</a>
+      <div class="nav-spacer"></div>
+      <div class="demo-note">
+        <strong>Secure account</strong>
+        <span>Your progress and classroom data sync through Supabase/PostgreSQL.</span>
+      </div>
+      <div class="nav-footer">
+        <a href="login.html" class="nav-item"><span class="dot"></span>Account</a>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <header class="page-header revisitor-header">
+        <div>
+          <div class="page-eyebrow">Mistake review</div>
+          <h1 class="page-title">Revisitor</h1>
+          <p class="page-sub">Return to questions you missed, retry them, and move them into your mastered list.</p>
+        </div>
+        <div class="header-actions">
+          <button id="review-first" class="btn" type="button">Start review</button>
+          <button id="shuffle-review" class="btn ghost" type="button">Shuffle queue</button>
+        </div>
+      </header>
+
+      <div class="notice revisitor-notice">
+        Revisitor is built from the missed-question history saved to your account. It updates after diagnostic, practice-test, question-bank, and Revisitor submissions.
+      </div>
+
+      <section class="stat-grid revisitor-stat-grid" aria-label="Revisitor summary">
+        <article class="stat">
+          <div class="stat-label">Needs review</div>
+          <div class="stat-value error" id="review-needs-count">0</div>
+          <div class="stat-delta">Latest attempt was incorrect</div>
+        </article>
+        <article class="stat">
+          <div class="stat-label">Mastered</div>
+          <div class="stat-value success" id="review-mastered-count">0</div>
+          <div class="stat-delta">Previously missed, now correct</div>
+        </article>
+        <article class="stat">
+          <div class="stat-label">English review</div>
+          <div class="stat-value" id="review-english-count">0</div>
+          <div class="stat-delta">Unique missed questions</div>
+        </article>
+        <article class="stat">
+          <div class="stat-label">Math review</div>
+          <div class="stat-value" id="review-math-count">0</div>
+          <div class="stat-delta">Unique missed questions</div>
+        </article>
+      </section>
+
+      <section class="panel revisitor-filter-panel">
+        <div class="revisitor-filter-grid">
+          <label class="filter-field">Status
+            <select id="review-status-filter">
+              <option value="needs-review">Needs review</option>
+              <option value="mastered">Mastered</option>
+              <option value="all">All previously missed</option>
+            </select>
+          </label>
+          <label class="filter-field">Section
+            <select id="review-section-filter">
+              <option value="">English and Math</option>
+              <option value="English">English</option>
+              <option value="Math">Math</option>
+            </select>
+          </label>
+          <label class="filter-field">Difficulty
+            <select id="review-difficulty-filter">
+              <option value="">All difficulties</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </label>
+          <label class="filter-field">Topic or domain
+            <input id="review-search" type="search" placeholder="Search topics">
+          </label>
+          <label class="filter-field">Sort
+            <select id="review-sort">
+              <option value="recent">Most recently missed</option>
+              <option value="most-missed">Most often missed</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+          </label>
+        </div>
+        <div class="filter-actions">
+          <span id="review-filter-summary" class="filter-count">No missed questions yet</span>
+          <a class="text-button" href="question-bank.html">Practice something new →</a>
+        </div>
+      </section>
+
+      <section id="review-empty" class="empty-state large-empty">
+        Complete a diagnostic, practice test, or question-bank question. Questions answered incorrectly will appear here.
+      </section>
+
+      <section id="review-workspace" class="revisitor-workspace" hidden>
+        <aside class="panel revisitor-queue-panel">
+          <div class="panel-heading">
+            <div>
+              <h2 class="panel-title">Review queue</h2>
+              <p class="panel-sub" id="review-queue-copy">Questions matching your filters</p>
+            </div>
+          </div>
+          <div id="review-queue" class="revisitor-queue" aria-live="polite"></div>
+        </aside>
+
+        <div class="revisitor-question-column">
+          <article id="review-question-card" class="question-card" hidden>
+            <div class="question-meta" id="review-meta"></div>
+            <div id="review-passage" class="question-passage"></div>
+            <h2 id="review-prompt" class="question-prompt"></h2>
+            <div id="review-choices" class="choice-list"></div>
+            <div id="review-desmos-host"></div>
+            <div class="question-actions">
+              <button id="submit-review-answer" class="btn" type="button" disabled>Check answer</button>
+              <button id="next-review-question" class="btn ghost" type="button">Next in queue</button>
+            </div>
+          </article>
+
+          <section id="review-feedback" class="panel feedback-panel" hidden>
+            <span id="review-feedback-status" class="pill"></span>
+            <h3 id="review-feedback-heading"></h3>
+            <p id="review-feedback-rationale"></p>
+          </section>
+
+          <section id="review-select-prompt" class="empty-state large-empty compact-review-empty">
+            Choose a question from the queue or select <strong>Start review</strong>.
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="nav-scrim" class="nav-scrim" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="static/js/common.js"></script>
+  <script src="static/js/desmos-tools.js"></script>
+  <script src="static/js/revisitor.js"></script>
+</body>
+</html>

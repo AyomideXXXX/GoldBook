@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Greenbook local SAT-preparation demo">
+  <title>Question Bank — Greenbook</title>
+  <link rel="stylesheet" href="static/styles.css">
+  <link rel="preconnect" href="https://www.desmos.com" crossorigin>
+  <link rel="dns-prefetch" href="//www.desmos.com">
+  <script>document.documentElement.classList.add("auth-pending");</script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="static/js/auth.js"></script>
+  
+</head>
+<body class="">
+  <div class="mobile-header">
+    <a href="dashboard.html" class="wordmark mobile-wordmark">GREEN<span>BOOK</span></a>
+    <button id="nav-toggle" class="icon-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </div>
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a href="dashboard.html" class="wordmark">GREEN<span>BOOK</span></a>
+        <button id="nav-close" class="icon-button nav-close" type="button" aria-label="Close navigation">×</button>
+      </div>
+      <div class="nav-eyebrow">Learning</div>
+      <a href="dashboard.html" class="nav-item "><span class="dot"></span>Dashboard</a>
+      <a href="diagnostic.html" class="nav-item "><span class="dot"></span>Diagnostic</a>
+      <a href="practice-test.html" class="nav-item "><span class="dot"></span>Practice Tests</a>
+      <a href="question-bank.html" class="nav-item active"><span class="dot"></span>Question Bank</a>
+      <a href="revisitor.html" class="nav-item "><span class="dot"></span>Revisitor</a>
+      <a href="school-finder.html" class="nav-item "><span class="dot"></span>ScholarFind</a>
+      <a href="profile.html" class="nav-item"><span class="dot"></span>Profile</a>
+      <div class="nav-eyebrow">Educator</div>
+      <a href="sessions.html" class="nav-item " data-role-only="educator" hidden><span class="dot"></span>Workspace</a>
+      <a href="assignments.html" class="nav-item "><span class="dot"></span>Assignments</a>
+      <a href="announcements.html" class="nav-item "><span class="dot"></span>Announcements</a>
+      <div class="nav-spacer"></div>
+      <div class="demo-note">
+        <strong>Secure account</strong>
+        <span>Your progress and classroom data sync through Supabase/PostgreSQL.</span>
+      </div>
+      <div class="nav-footer">
+        <a href="login.html" class="nav-item"><span class="dot"></span>Account</a>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      
+<header class="page-header">
+  <div class="page-eyebrow">Targeted training</div>
+  <h1 class="page-title">Question Bank</h1>
+  <p class="page-sub">Filter the PostgreSQL question bank by section, difficulty, domain, and topic.</p>
+</header>
+
+<section class="filter-panel panel">
+  <div class="filter-grid">
+    <label class="filter-field">Section
+      <select id="filter-section">
+        <option value="English">English</option>
+        <option value="Math">Math</option>
+      </select>
+    </label>
+    <label class="filter-field">Difficulty
+      <select id="filter-difficulty"><option value="">All difficulties</option></select>
+    </label>
+    <label class="filter-field">Domain
+      <select id="filter-domain"><option value="">All domains</option></select>
+    </label>
+    <label class="filter-field">Topic / skill
+      <select id="filter-skill"><option value="">All topics</option></select>
+    </label>
+  </div>
+  <div class="filter-actions">
+    <span id="filter-count" class="filter-count">Loading question bank…</span>
+    <button id="load-question" class="btn" type="button">Load random question</button>
+  </div>
+</section>
+
+<section id="bank-empty" class="empty-state large-empty">
+  Choose your filters, then load a question.
+</section>
+
+<section id="bank-question-shell" class="question-bank-layout" hidden>
+  <article class="question-card">
+    <div class="question-meta" id="bank-meta"></div>
+    <div id="bank-passage" class="question-passage"></div>
+    <h2 id="bank-prompt" class="question-prompt"></h2>
+    <div id="bank-choices" class="choice-list"></div>
+    <div id="bank-desmos-host"></div>
+    <div class="question-actions">
+      <button id="submit-bank-answer" class="btn" type="button" disabled>Check answer</button>
+      <button id="next-bank-question" class="btn ghost" type="button">Next random question</button>
+    </div>
+  </article>
+  <aside class="bank-side-panel">
+    <div class="panel bank-session-card">
+      <h3>Current drill</h3>
+      <div class="bank-session-stats">
+        <div><strong id="bank-correct">0</strong><span>Correct</span></div>
+        <div><strong id="bank-attempted">0</strong><span>Attempted</span></div>
+        <div><strong id="bank-rate">—</strong><span>Accuracy</span></div>
+      </div>
+      <p>These attempts are saved to your account and immediately update the dashboard.</p>
+    </div>
+    <div id="bank-feedback" class="panel feedback-panel" hidden>
+      <span id="feedback-status" class="pill"></span>
+      <h3 id="feedback-heading"></h3>
+      <p id="feedback-rationale"></p>
+    </div>
+  </aside>
+</section>
+
+    </main>
+  </div>
+  <div id="nav-scrim" class="nav-scrim" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="static/js/common.js"></script>
+  <script src="static/js/desmos-tools.js"></script>
+  <script src="static/js/question-bank.js"></script>
+</body>
+</html>

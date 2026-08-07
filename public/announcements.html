@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Greenbook educator announcements demo">
+  <title>Announcements - Greenbook</title>
+  <link rel="stylesheet" href="static/styles.css">
+  <script>document.documentElement.classList.add("auth-pending");</script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="static/js/auth.js"></script>
+</head>
+<body>
+  <div class="mobile-header">
+    <a href="dashboard.html" class="wordmark mobile-wordmark">GREEN<span>BOOK</span></a>
+    <button id="nav-toggle" class="icon-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </div>
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a href="dashboard.html" class="wordmark">GREEN<span>BOOK</span></a>
+        <button id="nav-close" class="icon-button nav-close" type="button" aria-label="Close navigation">×</button>
+      </div>
+      <div class="nav-eyebrow">Learning</div>
+      <a href="dashboard.html" class="nav-item"><span class="dot"></span>Dashboard</a>
+      <a href="diagnostic.html" class="nav-item"><span class="dot"></span>Diagnostic</a>
+      <a href="practice-test.html" class="nav-item"><span class="dot"></span>Practice Tests</a>
+      <a href="question-bank.html" class="nav-item"><span class="dot"></span>Question Bank</a>
+      <a href="revisitor.html" class="nav-item "><span class="dot"></span>Revisitor</a>
+      <a href="school-finder.html" class="nav-item"><span class="dot"></span>ScholarFind</a>
+      <a href="profile.html" class="nav-item"><span class="dot"></span>Profile</a>
+      <div class="nav-eyebrow">Educator</div>
+      <a href="sessions.html" class="nav-item" data-role-only="educator" hidden><span class="dot"></span>Workspace</a>
+      <a href="assignments.html" class="nav-item"><span class="dot"></span>Assignments</a>
+      <a href="announcements.html" class="nav-item active"><span class="dot"></span>Announcements</a>
+      <div class="nav-spacer"></div>
+      <div class="demo-note">
+        <strong>Educator account</strong>
+        <span>Published announcements are visible to the selected class or audience.</span>
+      </div>
+      <div class="nav-footer">
+        <a href="login.html" class="nav-item"><span class="dot"></span>Account</a>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <header class="page-header dashboard-header">
+        <div>
+          <div class="page-eyebrow">Educator communication</div>
+          <h1 class="page-title">Announcements</h1>
+          <p class="page-sub">Educators can manage class messages; students can read announcements published for their cohort.</p>
+        </div>
+        <div class="header-actions">
+          <a class="btn ghost" href="sessions.html" data-role-only="educator">Class overview</a>
+          <button class="btn" id="open-announcement-dialog" type="button" data-role-only="educator">New announcement</button>
+        </div>
+      </header>
+
+      <div class="notice">
+        Educators publish messages to enrolled students. Students see only announcements available to their account.
+      </div>
+
+      <section class="stat-grid" aria-label="Announcement summary">
+        <article class="stat">
+          <div class="stat-label">Published</div>
+          <div class="stat-value" id="published-announcement-count">0</div>
+          <div class="stat-delta">Visible to the demo cohort</div>
+        </article>
+        <article class="stat">
+          <div class="stat-label">Pinned</div>
+          <div class="stat-value success" id="pinned-announcement-count">0</div>
+          <div class="stat-delta">Prioritized at the top</div>
+        </article>
+        <article class="stat">
+          <div class="stat-label">Scheduled</div>
+          <div class="stat-value" id="scheduled-announcement-count">0</div>
+          <div class="stat-delta">Set for a future time</div>
+        </article>
+        <article class="stat">
+          <div class="stat-label">Drafts</div>
+          <div class="stat-value" id="draft-announcement-count">0</div>
+          <div class="stat-delta">Not yet published</div>
+        </article>
+      </section>
+
+      <section class="panel educator-filter-panel">
+        <div class="educator-announcement-filters">
+          <label class="educator-field">
+            <span>Status</span>
+            <select id="announcement-status-filter">
+              <option value="all">All statuses</option>
+              <option value="published">Published</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="draft">Draft</option>
+            </select>
+          </label>
+          <label class="educator-field">
+            <span>Audience</span>
+            <select id="announcement-audience-filter">
+              <option value="all">All audiences</option>
+              <option value="All learners">All learners</option>
+              <option value="Learners with incomplete work">Incomplete work</option>
+              <option value="High-performing learners">High-performing learners</option>
+              <option value="Learners needing support">Learners needing support</option>
+            </select>
+          </label>
+          <label class="educator-field educator-field-search">
+            <span>Search</span>
+            <input id="announcement-search" type="search" placeholder="Title or message">
+          </label>
+        </div>
+      </section>
+
+      <section id="announcement-list" class="announcement-list"></section>
+    </main>
+  </div>
+
+  <dialog class="educator-dialog" id="announcement-dialog" data-role-only="educator">
+    <form method="dialog" class="educator-dialog-shell" id="announcement-form">
+      <input name="id" type="hidden">
+      <div class="educator-dialog-header">
+        <div>
+          <div class="page-eyebrow" id="announcement-dialog-eyebrow">New announcement</div>
+          <h2 id="announcement-dialog-title">Create a message</h2>
+        </div>
+        <button class="icon-button" value="cancel" type="submit" aria-label="Close dialog">×</button>
+      </div>
+      <div class="educator-form-grid">
+        <label class="educator-field educator-field-wide">
+          <span>Title</span>
+          <input name="title" required placeholder="Example: Practice test reminder">
+        </label>
+        <label class="educator-field">
+          <span>Audience</span>
+          <select name="audience">
+            <option>All learners</option>
+            <option>Learners with incomplete work</option>
+            <option>High-performing learners</option>
+            <option>Learners needing support</option>
+          </select>
+        </label>
+        <label class="educator-field">
+          <span>Publishing</span>
+          <select name="status" id="announcement-status-input">
+            <option value="published">Publish now</option>
+            <option value="scheduled">Schedule</option>
+            <option value="draft">Save as draft</option>
+          </select>
+        </label>
+        <label class="educator-field educator-field-wide" id="announcement-schedule-field" hidden>
+          <span>Publish date and time</span>
+          <input name="publishAt" type="datetime-local">
+        </label>
+        <label class="educator-field educator-field-wide">
+          <span>Message</span>
+          <textarea name="body" rows="7" required placeholder="Write the announcement learners should see"></textarea>
+        </label>
+        <label class="educator-checkbox educator-field-wide">
+          <input name="pinned" type="checkbox">
+          <span>Pin this announcement above other messages</span>
+        </label>
+      </div>
+      <div class="educator-dialog-actions">
+        <button class="btn ghost" value="cancel" type="submit">Cancel</button>
+        <button class="btn" id="save-announcement" value="default" type="button">Save announcement</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="nav-scrim" class="nav-scrim" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="static/js/common.js"></script>
+  <script src="static/js/announcements.js"></script>
+</body>
+</html>

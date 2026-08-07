@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Greenbook educator assignments demo">
+  <title>Assignments - Greenbook</title>
+  <link rel="stylesheet" href="static/styles.css">
+  <script>document.documentElement.classList.add("auth-pending");</script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="static/js/auth.js"></script>
+</head>
+<body>
+  <div class="mobile-header">
+    <a href="dashboard.html" class="wordmark mobile-wordmark">GREEN<span>BOOK</span></a>
+    <button id="nav-toggle" class="icon-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </div>
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a href="dashboard.html" class="wordmark">GREEN<span>BOOK</span></a>
+        <button id="nav-close" class="icon-button nav-close" type="button" aria-label="Close navigation">×</button>
+      </div>
+      <div class="nav-eyebrow">Learning</div>
+      <a href="dashboard.html" class="nav-item"><span class="dot"></span>Dashboard</a>
+      <a href="diagnostic.html" class="nav-item"><span class="dot"></span>Diagnostic</a>
+      <a href="practice-test.html" class="nav-item"><span class="dot"></span>Practice Tests</a>
+      <a href="question-bank.html" class="nav-item"><span class="dot"></span>Question Bank</a>
+      <a href="revisitor.html" class="nav-item "><span class="dot"></span>Revisitor</a>
+      <a href="school-finder.html" class="nav-item"><span class="dot"></span>ScholarFind</a>
+      <a href="profile.html" class="nav-item"><span class="dot"></span>Profile</a>
+      <div class="nav-eyebrow">Educator</div>
+      <a href="sessions.html" class="nav-item" data-role-only="educator" hidden><span class="dot"></span>Workspace</a>
+      <a href="assignments.html" class="nav-item active"><span class="dot"></span>Assignments</a>
+      <a href="announcements.html" class="nav-item"><span class="dot"></span>Announcements</a>
+      <div class="nav-spacer"></div>
+      <div class="demo-note">
+        <strong>Educator account</strong>
+        <span>Assignments and submissions are linked to signed-in accounts.</span>
+      </div>
+      <div class="nav-footer">
+        <a href="login.html" class="nav-item"><span class="dot"></span>Account</a>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <header class="page-header dashboard-header">
+        <div>
+          <div class="page-eyebrow">Educator workflow</div>
+          <h1 class="page-title">Assignments</h1>
+          <p class="page-sub">Manage assigned work as an educator, or open and submit assigned work as a student.</p>
+        </div>
+        <div class="header-actions">
+          <a class="btn ghost" href="sessions.html" data-role-only="educator">Class overview</a>
+          <button class="btn" id="open-assignment-dialog" type="button" data-role-only="educator">Create assignment</button>
+        </div>
+      </header>
+
+      <div class="notice">
+        Assignments and submissions are saved to each signed-in account. Educators manage work; students open and submit assigned activities.
+      </div>
+
+      <section class="stat-grid" aria-label="Assignment summary">
+        <article class="stat">
+          <div class="stat-label">Active assignments</div>
+          <div class="stat-value" id="active-assignment-count">0</div>
+          <div class="stat-delta">Currently open</div>
+        </article>
+        <article class="stat">
+          <div class="stat-label">Average completion</div>
+          <div class="stat-value success" id="average-assignment-completion">—</div>
+          <div class="stat-delta" id="assignment-submission-count">Across active assignments</div>
+        </article>
+        <article class="stat">
+          <div class="stat-label">Due within 3 days</div>
+          <div class="stat-value error" id="assignment-due-soon">0</div>
+          <div class="stat-delta">May need a reminder</div>
+        </article>
+        <article class="stat">
+          <div class="stat-label">Question volume</div>
+          <div class="stat-value" id="assignment-question-volume">0</div>
+          <div class="stat-delta">Questions in active work</div>
+        </article>
+      </section>
+
+      <section class="panel educator-filter-panel">
+        <div class="educator-assignment-filters">
+          <label class="educator-field">
+            <span>Status</span>
+            <select id="assignment-status-filter">
+              <option value="all">All statuses</option>
+              <option value="active">Active</option>
+              <option value="closed">Closed</option>
+            </select>
+          </label>
+          <label class="educator-field">
+            <span>Type</span>
+            <select id="assignment-type-filter">
+              <option value="all">All types</option>
+              <option value="Diagnostic">Diagnostic</option>
+              <option value="Practice test">Practice test</option>
+              <option value="Question bank set">Question bank set</option>
+            </select>
+          </label>
+          <label class="educator-field">
+            <span>Section</span>
+            <select id="assignment-section-filter">
+              <option value="all">All sections</option>
+              <option value="Both">Both</option>
+              <option value="English">English</option>
+              <option value="Math">Math</option>
+            </select>
+          </label>
+          <label class="educator-field educator-field-search">
+            <span>Search</span>
+            <input id="assignment-search" type="search" placeholder="Title or topic">
+          </label>
+        </div>
+      </section>
+
+      <section id="assignment-list" class="educator-assignment-grid"></section>
+    </main>
+  </div>
+
+  <dialog class="educator-dialog" id="assignment-dialog" data-role-only="educator">
+    <form method="dialog" class="educator-dialog-shell" id="assignment-form">
+      <div class="educator-dialog-header">
+        <div>
+          <div class="page-eyebrow">New assignment</div>
+          <h2>Create student work</h2>
+        </div>
+        <button class="icon-button" value="cancel" type="submit" aria-label="Close dialog">×</button>
+      </div>
+      <div class="educator-form-grid">
+        <label class="educator-field educator-field-wide">
+          <span>Assignment title</span>
+          <input name="title" required placeholder="Example: Week 2 algebra drill">
+        </label>
+        <label class="educator-field">
+          <span>Assignment type</span>
+          <select name="type" id="assignment-type-input">
+            <option>Question bank set</option>
+            <option>Diagnostic</option>
+            <option>Practice test</option>
+          </select>
+        </label>
+        <label class="educator-field">
+          <span>Section</span>
+          <select name="section" id="assignment-section-input">
+            <option>Both</option>
+            <option>English</option>
+            <option>Math</option>
+          </select>
+        </label>
+        <label class="educator-field">
+          <span>Difficulty</span>
+          <select name="difficulty">
+            <option>Mixed</option>
+            <option>Easy</option>
+            <option>Medium</option>
+            <option>Hard</option>
+          </select>
+        </label>
+        <label class="educator-field">
+          <span>Question count</span>
+          <input name="questionCount" id="assignment-question-count" type="number" min="1" max="120" value="15" required>
+        </label>
+        <label class="educator-field educator-field-wide">
+          <span>Topic or focus</span>
+          <input name="topic" required placeholder="Example: Algebra, transitions, or all domains">
+        </label>
+        <label class="educator-field">
+          <span>Due date</span>
+          <input name="dueDate" type="date" required>
+        </label>
+        <label class="educator-field educator-field-wide">
+          <span>Instructions</span>
+          <textarea name="instructions" rows="4" placeholder="Describe timing, review expectations, or materials"></textarea>
+        </label>
+      </div>
+      <div class="educator-dialog-actions">
+        <button class="btn ghost" value="cancel" type="submit">Cancel</button>
+        <button class="btn" id="save-assignment" value="default" type="button">Create assignment</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="educator-dialog" id="assignment-detail-dialog">
+    <div class="educator-dialog-shell" id="assignment-detail-content"></div>
+  </dialog>
+
+  <div id="nav-scrim" class="nav-scrim" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="static/js/common.js"></script>
+  <script src="static/js/assignments.js"></script>
+</body>
+</html>

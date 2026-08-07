@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Greenbook local SAT-preparation demo">
+  <title>Practice Tests — Greenbook</title>
+  <link rel="stylesheet" href="static/styles.css">
+  <link rel="preconnect" href="https://www.desmos.com" crossorigin>
+  <link rel="dns-prefetch" href="//www.desmos.com">
+  <script>document.documentElement.classList.add("auth-pending");</script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="static/js/auth.js"></script>
+  
+</head>
+<body class="">
+  <div class="mobile-header">
+    <a href="dashboard.html" class="wordmark mobile-wordmark">GREEN<span>BOOK</span></a>
+    <button id="nav-toggle" class="icon-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </div>
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a href="dashboard.html" class="wordmark">GREEN<span>BOOK</span></a>
+        <button id="nav-close" class="icon-button nav-close" type="button" aria-label="Close navigation">×</button>
+      </div>
+      <div class="nav-eyebrow">Learning</div>
+      <a href="dashboard.html" class="nav-item "><span class="dot"></span>Dashboard</a>
+      <a href="diagnostic.html" class="nav-item "><span class="dot"></span>Diagnostic</a>
+      <a href="practice-test.html" class="nav-item active"><span class="dot"></span>Practice Tests</a>
+      <a href="question-bank.html" class="nav-item "><span class="dot"></span>Question Bank</a>
+      <a href="revisitor.html" class="nav-item "><span class="dot"></span>Revisitor</a>
+      <a href="school-finder.html" class="nav-item "><span class="dot"></span>ScholarFind</a>
+      <a href="profile.html" class="nav-item"><span class="dot"></span>Profile</a>
+      <div class="nav-eyebrow">Educator</div>
+      <a href="sessions.html" class="nav-item " data-role-only="educator" hidden><span class="dot"></span>Workspace</a>
+      <a href="assignments.html" class="nav-item "><span class="dot"></span>Assignments</a>
+      <a href="announcements.html" class="nav-item "><span class="dot"></span>Announcements</a>
+      <div class="nav-spacer"></div>
+      <div class="demo-note">
+        <strong>Secure account</strong>
+        <span>Your progress and classroom data sync through Supabase/PostgreSQL.</span>
+      </div>
+      <div class="nav-footer">
+        <a href="login.html" class="nav-item"><span class="dot"></span>Account</a>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      
+<header class="page-header">
+  <div class="page-eyebrow">Full-length assessment</div>
+  <h1 class="page-title">Practice Tests</h1>
+  <p class="page-sub">Four fixed tests. Each has two English modules and two Math modules.</p>
+</header>
+
+<div class="notice score-disclaimer">
+  Each test contains 54 English questions and 44 Math questions. The demo produces English and Math projections out of 800, for a total out of 1600.
+</div>
+
+<section id="test-catalog" class="test-grid" aria-live="polite">
+  <div class="loading-card">Loading practice tests…</div>
+</section>
+
+<section id="test-runner" class="assessment-runner" hidden>
+  <div class="runner-toolbar">
+    <div>
+      <span id="test-module-pill" class="pill">English Module 1</span>
+      <strong id="test-progress-label">Question 1 of 27</strong>
+    </div>
+    <div class="runner-clock"><span>Module elapsed</span><strong id="test-clock">00:00</strong></div>
+  </div>
+  <div class="progress-track"><span id="test-progress-bar"></span></div>
+  <div class="runner-layout">
+    <article class="question-card">
+      <div class="question-meta" id="test-meta"></div>
+      <div id="test-passage" class="question-passage"></div>
+      <h2 id="test-prompt" class="question-prompt"></h2>
+      <div id="test-choices" class="choice-list"></div>
+      <div id="test-desmos-host"></div>
+    </article>
+    <aside class="question-map-panel">
+      <h3 id="test-map-title">Module questions</h3>
+      <div id="test-question-map" class="question-map"></div>
+      <div class="map-legend"><span><i class="answered"></i>Answered</span><span><i></i>Unanswered</span></div>
+    </aside>
+  </div>
+  <div class="runner-actions">
+    <button id="test-exit" class="text-button" type="button">Save and exit</button>
+    <div class="runner-action-group">
+      <button id="test-previous" class="btn ghost" type="button">← Previous</button>
+      <button id="test-next" class="btn" type="button">Next →</button>
+      <button id="test-finish-module" class="btn" type="button" hidden>Finish module →</button>
+    </div>
+  </div>
+</section>
+
+<section id="module-break" class="panel module-break" hidden>
+  <span class="pill" id="completed-module-pill">Module complete</span>
+  <h2 id="module-break-title">English Module 1 complete</h2>
+  <p id="module-break-copy">Your answers have been saved to your account. Continue when ready.</p>
+  <button id="continue-module" class="btn large" type="button">Continue to next module</button>
+</section>
+
+<section id="test-results" class="results-shell" hidden>
+  <div class="result-hero panel">
+    <span class="pill success-pill">Practice test complete</span>
+    <h2>Your projected total is <span id="test-total-score">—</span> / 1600</h2>
+    <p id="test-result-summary"></p>
+    <div class="result-score-grid">
+      <div><span>English</span><strong id="test-english-score">—</strong><small id="test-english-raw"></small></div>
+      <div><span>Math</span><strong id="test-math-score">—</strong><small id="test-math-raw"></small></div>
+      <div><span>Overall accuracy</span><strong id="test-accuracy">—</strong><small id="test-correct-raw"></small></div>
+    </div>
+    <div class="result-actions">
+      <a class="btn" href="dashboard.html">View dashboard</a>
+      <button id="return-tests" class="btn ghost" type="button">Return to tests</button>
+    </div>
+  </div>
+  <div class="panel">
+    <h2 class="panel-title">Domain breakdown</h2>
+    <div id="test-domain-results" class="domain-bars"></div>
+  </div>
+</section>
+
+    </main>
+  </div>
+  <div id="nav-scrim" class="nav-scrim" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="static/js/common.js"></script>
+  <script src="static/js/desmos-tools.js"></script>
+  <script src="static/js/practice-test.js"></script>
+</body>
+</html>

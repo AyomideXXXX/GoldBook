@@ -1,0 +1,1426 @@
+{
+  "updated": "2026-08-06",
+  "cycle": "2026–27 first-year application cycle where published",
+  "disclaimer": "Admission rates and score ranges are recent reference points, not guarantees. The Greenbook estimate is a transparent academic-fit demonstration and is not produced or endorsed by any university.",
+  "schools": [
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "harvard",
+      "name": "Harvard University",
+      "city": "Cambridge",
+      "state": "MA",
+      "region": "Northeast",
+      "type": "Private",
+      "tags": [
+        "Highly selective",
+        "Need-blind international"
+      ],
+      "admission_rate": 3.6,
+      "sat_median": 1540,
+      "sat_low": 1500,
+      "sat_high": 1580,
+      "gpa_target": 3.95,
+      "waec_target": 1.4,
+      "test_policy": "SAT or ACT required",
+      "application_platform": "Common Application",
+      "application_url": "https://www.commonapp.org/",
+      "admissions_url": "https://college.harvard.edu/admissions/apply/first-year-applicants",
+      "aid_url": "https://college.harvard.edu/financial-aid/apply-financial-aid/prospective-students",
+      "deadlines": [
+        {
+          "label": "Restrictive Early Action",
+          "date": "2026-11-01"
+        },
+        {
+          "label": "Regular Decision",
+          "date": "2027-01-01"
+        },
+        {
+          "label": "Regular Decision aid priority",
+          "date": "2027-02-01"
+        }
+      ],
+      "aid_tags": [
+        "Need-based aid",
+        "International need-based aid",
+        "Meets full demonstrated need",
+        "No-loan aid"
+      ],
+      "international_aid": "Need-blind for international applicants. Admitted international students are eligible for the same need-based aid as U.S. students.",
+      "requirements": [
+        "Common Application and Harvard questions",
+        "School report and transcript",
+        "Two teacher recommendations",
+        "SAT or ACT",
+        "Midyear report when available"
+      ],
+      "guide": [
+        "Use WAEC results and school transcripts to show sustained rigor, not only the SAT.",
+        "Apply for aid with the CSS Profile or Harvard alternate process by the relevant priority date.",
+        "Treat Harvard as a reach for every applicant; strong scores do not make admission predictable."
+      ],
+      "sources": [
+        {
+          "title": "First-year application requirements",
+          "url": "https://college.harvard.edu/admissions/apply/first-year-applicants"
+        },
+        {
+          "title": "Prospective financial aid",
+          "url": "https://college.harvard.edu/financial-aid/apply-financial-aid/prospective-students"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "yale",
+      "name": "Yale University",
+      "city": "New Haven",
+      "state": "CT",
+      "region": "Northeast",
+      "type": "Private",
+      "tags": [
+        "Highly selective",
+        "Need-blind international"
+      ],
+      "admission_rate": 4.6,
+      "sat_median": 1540,
+      "sat_low": 1500,
+      "sat_high": 1580,
+      "gpa_target": 3.95,
+      "waec_target": 1.4,
+      "test_policy": "SAT or ACT required",
+      "application_platform": "Common App, Coalition with Scoir, or QuestBridge",
+      "application_url": "https://www.commonapp.org/",
+      "admissions_url": "https://admissions.yale.edu/apply",
+      "aid_url": "https://admissions.yale.edu/financial-aid",
+      "deadlines": [
+        {
+          "label": "Single-Choice Early Action",
+          "date": "2026-11-01"
+        },
+        {
+          "label": "Regular Decision",
+          "date": "2027-01-02"
+        }
+      ],
+      "aid_tags": [
+        "Need-based aid",
+        "International need-based aid",
+        "Meets full demonstrated need"
+      ],
+      "international_aid": "Need-blind for all applicants and meets 100% of demonstrated financial need for admitted international students.",
+      "requirements": [
+        "One application platform",
+        "School report and transcript",
+        "Counselor and teacher recommendations",
+        "SAT or ACT",
+        "English proficiency evidence when required"
+      ],
+      "guide": [
+        "Yale requires an SAT or ACT; national leaving examinations do not replace that testing requirement.",
+        "Prepare certified English translations for any non-English records.",
+        "Submit financial aid documents with the admission timeline for a timely award."
+      ],
+      "sources": [
+        {
+          "title": "Apply to Yale",
+          "url": "https://admissions.yale.edu/apply"
+        },
+        {
+          "title": "International applicants",
+          "url": "https://admissions.yale.edu/international"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "princeton",
+      "name": "Princeton University",
+      "city": "Princeton",
+      "state": "NJ",
+      "region": "Northeast",
+      "type": "Private",
+      "tags": [
+        "Highly selective",
+        "Need-blind international"
+      ],
+      "admission_rate": 4.5,
+      "sat_median": 1540,
+      "sat_low": 1500,
+      "sat_high": 1580,
+      "gpa_target": 3.95,
+      "waec_target": 1.4,
+      "test_policy": "Test optional for the current fall 2027 cycle; verify future cycles",
+      "application_platform": "Common Application",
+      "application_url": "https://www.commonapp.org/",
+      "admissions_url": "https://admission.princeton.edu/apply",
+      "aid_url": "https://admission.princeton.edu/cost-aid/apply-financial-aid",
+      "deadlines": [
+        {
+          "label": "Single-Choice Early Action",
+          "date": "2026-11-01"
+        },
+        {
+          "label": "Regular Decision",
+          "date": "2027-01-01"
+        },
+        {
+          "label": "Regular Decision aid priority",
+          "date": "2027-02-01"
+        }
+      ],
+      "aid_tags": [
+        "Need-based aid",
+        "International need-based aid",
+        "Meets full demonstrated need",
+        "No-loan aid"
+      ],
+      "international_aid": "Need-blind for international applicants and meets full demonstrated need with grants rather than required loans.",
+      "requirements": [
+        "Common Application and Princeton questions",
+        "Graded written paper",
+        "School report, transcript, and two teacher evaluations",
+        "English proficiency test when applicable",
+        "Testing according to the current cycle policy"
+      ],
+      "guide": [
+        "Plan the graded written paper early; it is a distinctive Princeton requirement.",
+        "A high SAT can strengthen context but does not overcome the university’s extremely low admit rate.",
+        "Use Princeton’s own aid application and review international document instructions."
+      ],
+      "sources": [
+        {
+          "title": "Application dates and deadlines",
+          "url": "https://admission.princeton.edu/apply/first-year-application-dates-deadlines"
+        },
+        {
+          "title": "Testing policy",
+          "url": "https://admission.princeton.edu/apply/standardized-testing"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "mit",
+      "name": "Massachusetts Institute of Technology",
+      "city": "Cambridge",
+      "state": "MA",
+      "region": "Northeast",
+      "type": "Private",
+      "tags": [
+        "STEM",
+        "Highly selective",
+        "Need-blind international"
+      ],
+      "admission_rate": 4.6,
+      "sat_median": 1550,
+      "sat_low": 1520,
+      "sat_high": 1570,
+      "gpa_target": 3.95,
+      "waec_target": 1.3,
+      "test_policy": "SAT or ACT required",
+      "application_platform": "MIT application portal",
+      "application_url": "https://apply.mitadmissions.org/apply/",
+      "admissions_url": "https://mitadmissions.org/apply/firstyear/",
+      "aid_url": "https://sfs.mit.edu/undergraduate-students/apply-for-aid/international/",
+      "deadlines": [
+        {
+          "label": "Early Action",
+          "date": "2026-11-01"
+        },
+        {
+          "label": "Regular Action",
+          "date": "2027-01-05"
+        }
+      ],
+      "aid_tags": [
+        "Need-based aid",
+        "International need-based aid",
+        "Meets full demonstrated need",
+        "Need-blind international"
+      ],
+      "international_aid": "MIT states that undergraduate admission is need-blind and that it meets full demonstrated need for domestic and international students.",
+      "requirements": [
+        "MIT online application",
+        "Two teacher recommendations, including math/science and humanities/language",
+        "School report and transcript",
+        "SAT or ACT",
+        "February Updates & Notes form"
+      ],
+      "guide": [
+        "MIT uses its own portal, not Common App.",
+        "Show strong preparation in mathematics and science through coursework, WAEC results, and activities.",
+        "Use the official aid instructions for international families and request a fee waiver when needed."
+      ],
+      "sources": [
+        {
+          "title": "Deadlines and requirements",
+          "url": "https://mitadmissions.org/apply/firstyear/deadlines-requirements/"
+        },
+        {
+          "title": "MIT admissions statistics",
+          "url": "https://mitadmissions.org/apply/process/stats/"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "stanford",
+      "name": "Stanford University",
+      "city": "Stanford",
+      "state": "CA",
+      "region": "West",
+      "type": "Private",
+      "tags": [
+        "Highly selective",
+        "Need-aware international"
+      ],
+      "admission_rate": 3.9,
+      "sat_median": 1540,
+      "sat_low": 1510,
+      "sat_high": 1570,
+      "gpa_target": 3.95,
+      "waec_target": 1.4,
+      "test_policy": "SAT or ACT required",
+      "application_platform": "Common Application",
+      "application_url": "https://www.commonapp.org/",
+      "admissions_url": "https://admission.stanford.edu/apply/first-year/index.html",
+      "aid_url": "https://financialaid.stanford.edu/undergrad/apply/index.html",
+      "deadlines": [
+        {
+          "label": "Restrictive Early Action",
+          "date": "2026-11-01"
+        },
+        {
+          "label": "Regular Decision",
+          "date": "2027-01-05"
+        }
+      ],
+      "aid_tags": [
+        "Need-based aid",
+        "International need-based aid",
+        "Meets full demonstrated need",
+        "No expected loans"
+      ],
+      "international_aid": "Need-aware for international citizens who request aid. Stanford says it meets the full demonstrated need of admitted students regardless of citizenship.",
+      "requirements": [
+        "Common Application",
+        "School report, transcript, and counselor recommendation",
+        "Two teacher recommendations",
+        "SAT or ACT",
+        "Midyear transcript"
+      ],
+      "guide": [
+        "Requesting aid can make international admission more selective, so indicate your need accurately at application time.",
+        "Use academic results and recommendations to show context beyond a single SAT sitting.",
+        "Do not treat the SAT comparison as a forecast at a school with a single-digit admit rate."
+      ],
+      "sources": [
+        {
+          "title": "First-year applicants",
+          "url": "https://admission.stanford.edu/apply/first-year/index.html"
+        },
+        {
+          "title": "International applicants",
+          "url": "https://admission.stanford.edu/apply/international/"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "duke",
+      "name": "Duke University",
+      "city": "Durham",
+      "state": "NC",
+      "region": "South",
+      "type": "Private",
+      "tags": [
+        "Highly selective",
+        "Need-aware international"
+      ],
+      "admission_rate": 4.7,
+      "sat_median": 1550,
+      "sat_low": 1520,
+      "sat_high": 1570,
+      "gpa_target": 3.9,
+      "waec_target": 1.5,
+      "test_policy": "Test optional for 2026–27",
+      "application_platform": "Common Application",
+      "application_url": "https://www.commonapp.org/",
+      "admissions_url": "https://admissions.duke.edu/apply/",
+      "aid_url": "https://admissions.duke.edu/financial-support/",
+      "deadlines": [
+        {
+          "label": "Early Decision",
+          "date": "2026-11-02"
+        },
+        {
+          "label": "Regular Decision",
+          "date": "2027-01-04"
+        },
+        {
+          "label": "Regular Decision aid priority",
+          "date": "2027-02-01"
+        }
+      ],
+      "aid_tags": [
+        "Need-based aid",
+        "International need-based aid",
+        "Meets full demonstrated need",
+        "Merit scholarships"
+      ],
+      "international_aid": "Need-aware for international applicants. International students who request aid are considered in a separate pool and must request aid when applying.",
+      "requirements": [
+        "Common Application",
+        "Transcript and school report",
+        "Counselor and two teacher recommendations",
+        "SAT/ACT optional for the current cycle",
+        "English translations when needed"
+      ],
+      "guide": [
+        "Early Decision is binding; use it only when Duke is unquestionably your first choice and the aid process is understood.",
+        "International applicants should request aid in the original application if they may need it later.",
+        "Submit certified original records together with translations."
+      ],
+      "sources": [
+        {
+          "title": "Duke application and deadlines",
+          "url": "https://admissions.duke.edu/apply/"
+        },
+        {
+          "title": "Financial support",
+          "url": "https://admissions.duke.edu/financial-support/"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "northwestern",
+      "name": "Northwestern University",
+      "city": "Evanston",
+      "state": "IL",
+      "region": "Midwest",
+      "type": "Private",
+      "tags": [
+        "Highly selective",
+        "Need-aware international"
+      ],
+      "admission_rate": 7.2,
+      "sat_median": 1530,
+      "sat_low": 1500,
+      "sat_high": 1560,
+      "gpa_target": 3.9,
+      "waec_target": 1.6,
+      "test_policy": "Test optional",
+      "application_platform": "Common App or Coalition with Scoir",
+      "application_url": "https://www.commonapp.org/",
+      "admissions_url": "https://admissions.northwestern.edu/apply/",
+      "aid_url": "https://admissions.northwestern.edu/tuition-aid/international-student-aid/",
+      "deadlines": [
+        {
+          "label": "Early Decision",
+          "date": "2026-11-01"
+        },
+        {
+          "label": "Regular Decision",
+          "date": "2027-01-04"
+        },
+        {
+          "label": "Regular Decision aid priority",
+          "date": "2027-02-01"
+        }
+      ],
+      "aid_tags": [
+        "Need-based aid",
+        "International need-based aid",
+        "Meets full demonstrated need"
+      ],
+      "international_aid": "Need-aware for international applicants. First-year international applicants may receive need-based aid and must request it in the first year.",
+      "requirements": [
+        "Common App or Coalition application",
+        "Secondary school transcript and school report",
+        "Counselor and teacher recommendation",
+        "Writing supplements",
+        "SAT/ACT optional"
+      ],
+      "guide": [
+        "A score near the median is academically competitive but admission remains highly selective.",
+        "International applicants who may need aid later should apply for it in the first year.",
+        "Compare Northwestern schools and programs carefully before choosing an academic interest."
+      ],
+      "sources": [
+        {
+          "title": "Application deadlines",
+          "url": "https://admissions.northwestern.edu/apply/application-deadlines.html"
+        },
+        {
+          "title": "International student aid",
+          "url": "https://admissions.northwestern.edu/tuition-aid/international-student-aid/"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "uchicago",
+      "name": "University of Chicago",
+      "city": "Chicago",
+      "state": "IL",
+      "region": "Midwest",
+      "type": "Private",
+      "tags": [
+        "Highly selective",
+        "Need-aware international"
+      ],
+      "admission_rate": 4.8,
+      "sat_median": 1540,
+      "sat_low": 1510,
+      "sat_high": 1570,
+      "gpa_target": 3.9,
+      "waec_target": 1.5,
+      "test_policy": "Test optional",
+      "application_platform": "Common App or Coalition with Scoir",
+      "application_url": "https://www.commonapp.org/",
+      "admissions_url": "https://collegeadmissions.uchicago.edu/apply/",
+      "aid_url": "https://collegeadmissions.uchicago.edu/financial-support/applying-for-aid/",
+      "deadlines": [
+        {
+          "label": "Early Action / Early Decision I",
+          "date": "2026-11-02"
+        },
+        {
+          "label": "Early Decision II / Regular Decision",
+          "date": "2027-01-04"
+        }
+      ],
+      "aid_tags": [
+        "Need-based aid",
+        "International need-based aid",
+        "Merit scholarships"
+      ],
+      "international_aid": "Need-aware for international applicants. Need-based aid and a limited number of merit scholarships are available.",
+      "requirements": [
+        "Common App or Coalition application",
+        "UChicago supplement",
+        "School report and transcript",
+        "Two teacher recommendations",
+        "SAT/ACT optional"
+      ],
+      "guide": [
+        "Invest significant time in the UChicago writing supplement.",
+        "Compare nonbinding Early Action with binding Early Decision plans before selecting a round.",
+        "Use the international financial aid application when requesting institutional aid."
+      ],
+      "sources": [
+        {
+          "title": "Application plans and deadlines",
+          "url": "https://collegeadmissions.uchicago.edu/apply/application/"
+        },
+        {
+          "title": "Applying for aid",
+          "url": "https://collegeadmissions.uchicago.edu/financial-support/applying-for-aid/"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "nyu",
+      "name": "New York University",
+      "city": "New York",
+      "state": "NY",
+      "region": "Northeast",
+      "type": "Private",
+      "tags": [
+        "Highly selective",
+        "Global university"
+      ],
+      "admission_rate": 7.7,
+      "sat_median": 1520,
+      "sat_low": 1480,
+      "sat_high": 1550,
+      "gpa_target": 3.85,
+      "waec_target": 1.7,
+      "test_policy": "Test optional/flexible; verify program-specific rules",
+      "application_platform": "Common Application",
+      "application_url": "https://www.commonapp.org/",
+      "admissions_url": "https://www.nyu.edu/admissions/undergraduate-admissions/how-to-apply.html",
+      "aid_url": "https://www.nyu.edu/admissions/financial-aid-and-scholarships.html",
+      "deadlines": [
+        {
+          "label": "Early Decision I",
+          "date": "2026-11-01"
+        },
+        {
+          "label": "Early Decision II",
+          "date": "2027-01-01"
+        },
+        {
+          "label": "Regular Decision",
+          "date": "2027-01-05"
+        }
+      ],
+      "aid_tags": [
+        "Need-based aid",
+        "Merit scholarships",
+        "International aid available"
+      ],
+      "international_aid": "Need-based aid is available to eligible first-year international applicants, but policies and funding can vary by NYU school and campus.",
+      "requirements": [
+        "Common Application",
+        "NYU-specific questions",
+        "School report and transcript",
+        "Teacher evaluation",
+        "Testing according to current flexible policy"
+      ],
+      "guide": [
+        "Select the correct NYU school, program, and campus in the Common Application.",
+        "Compare financial aid rules for New York, Abu Dhabi, and Shanghai separately.",
+        "Binding Early Decision should be used only after reviewing affordability."
+      ],
+      "sources": [
+        {
+          "title": "How to apply",
+          "url": "https://www.nyu.edu/admissions/undergraduate-admissions/how-to-apply.html"
+        },
+        {
+          "title": "Financial aid and scholarships",
+          "url": "https://www.nyu.edu/admissions/financial-aid-and-scholarships.html"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "usc",
+      "name": "University of Southern California",
+      "city": "Los Angeles",
+      "state": "CA",
+      "region": "West",
+      "type": "Private",
+      "tags": [
+        "Selective",
+        "Merit scholarships"
+      ],
+      "admission_rate": 9.8,
+      "sat_median": 1520,
+      "sat_low": 1450,
+      "sat_high": 1550,
+      "gpa_target": 3.85,
+      "waec_target": 1.8,
+      "test_policy": "Test optional",
+      "application_platform": "Common Application",
+      "application_url": "https://www.commonapp.org/",
+      "admissions_url": "https://admission.usc.edu/prospective-students/how-to-apply/first-year-students/",
+      "aid_url": "https://financialaid.usc.edu/undergraduate-financial-aid/",
+      "deadlines": [
+        {
+          "label": "Early Action / selected program deadlines",
+          "date": "2026-11-01"
+        },
+        {
+          "label": "Regular Decision",
+          "date": "2027-01-10"
+        }
+      ],
+      "aid_tags": [
+        "Need-based aid",
+        "Merit scholarships",
+        "International merit scholarships"
+      ],
+      "international_aid": "International students are generally not eligible for U.S. federal or USC need-based aid, but may compete for merit scholarships.",
+      "requirements": [
+        "Common Application and USC questions",
+        "Official school records",
+        "Teacher recommendation where required",
+        "Portfolio or audition for selected majors",
+        "SAT/ACT optional"
+      ],
+      "guide": [
+        "Apply by the early deadline for the broadest merit scholarship consideration.",
+        "Check the deadline and portfolio rules for your intended school or major.",
+        "Plan for proof of financial support because international need-based aid is limited."
+      ],
+      "sources": [
+        {
+          "title": "First-year application",
+          "url": "https://admission.usc.edu/prospective-students/how-to-apply/first-year-students/"
+        },
+        {
+          "title": "Undergraduate financial aid",
+          "url": "https://financialaid.usc.edu/undergraduate-financial-aid/"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "northeastern",
+      "name": "Northeastern University",
+      "city": "Boston",
+      "state": "MA",
+      "region": "Northeast",
+      "type": "Private",
+      "tags": [
+        "Highly selective",
+        "Co-op"
+      ],
+      "admission_rate": 5.2,
+      "sat_median": 1480,
+      "sat_low": 1440,
+      "sat_high": 1510,
+      "gpa_target": 3.85,
+      "waec_target": 1.8,
+      "test_policy": "Test optional; verify the current entry cycle",
+      "application_platform": "Common App or Coalition with Scoir",
+      "application_url": "https://www.commonapp.org/",
+      "admissions_url": "https://admissions.northeastern.edu/application-information/",
+      "aid_url": "https://admissions.northeastern.edu/cost-financial-aid/financial-aid-for-international-students/",
+      "deadlines": [
+        {
+          "label": "Early Decision I / Early Action",
+          "date": "2026-11-01"
+        },
+        {
+          "label": "Early Decision II / Regular Decision",
+          "date": "2027-01-01"
+        }
+      ],
+      "aid_tags": [
+        "Merit scholarships",
+        "International merit scholarships"
+      ],
+      "international_aid": "International students do not qualify for need-based financial aid but are automatically considered for limited merit scholarships.",
+      "requirements": [
+        "Common App or Coalition application",
+        "School report and transcript",
+        "Counselor and teacher recommendations",
+        "English proficiency evidence when required",
+        "SAT/ACT under current optional policy"
+      ],
+      "guide": [
+        "Northeastern admission can differ by entry program and campus; read the offer and location carefully.",
+        "International applicants should build a complete funding plan rather than relying on need-based aid.",
+        "Use the early deadlines if applying Early Decision or Early Action."
+      ],
+      "sources": [
+        {
+          "title": "Application information",
+          "url": "https://admissions.northeastern.edu/application-information/"
+        },
+        {
+          "title": "International financial aid",
+          "url": "https://admissions.northeastern.edu/cost-financial-aid/financial-aid-for-international-students/"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "umich",
+      "name": "University of Michigan—Ann Arbor",
+      "city": "Ann Arbor",
+      "state": "MI",
+      "region": "Midwest",
+      "type": "Public",
+      "tags": [
+        "Flagship public",
+        "Selective"
+      ],
+      "admission_rate": 16.0,
+      "sat_median": 1470,
+      "sat_low": 1350,
+      "sat_high": 1530,
+      "gpa_target": 3.85,
+      "waec_target": 1.8,
+      "test_policy": "Test optional for the current cycle",
+      "application_platform": "Common Application",
+      "application_url": "https://www.commonapp.org/",
+      "admissions_url": "https://admissions.umich.edu/apply/first-year-applicants",
+      "aid_url": "https://finaid.umich.edu/apply-aid/international-students/",
+      "deadlines": [
+        {
+          "label": "Early Decision / Early Action",
+          "date": "2026-11-01"
+        },
+        {
+          "label": "Regular Decision",
+          "date": "2027-02-01"
+        }
+      ],
+      "aid_tags": [
+        "Need-based aid for eligible students",
+        "Merit scholarships",
+        "Limited international aid"
+      ],
+      "international_aid": "As a public university, institutional aid for international students is limited. Some merit opportunities may be available by school or program.",
+      "requirements": [
+        "Common Application and Michigan questions",
+        "School report and transcript",
+        "Teacher evaluation",
+        "English proficiency evidence when required",
+        "Testing according to current optional policy"
+      ],
+      "guide": [
+        "Admission standards vary across colleges such as Engineering, LSA, Ross, and Nursing.",
+        "Budget using the nonresident cost and do not assume need-based aid will be available.",
+        "Apply by November 1 for early consideration and some scholarship opportunities."
+      ],
+      "sources": [
+        {
+          "title": "First-year applicants",
+          "url": "https://admissions.umich.edu/apply/first-year-applicants"
+        },
+        {
+          "title": "International student aid",
+          "url": "https://finaid.umich.edu/apply-aid/international-students/"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "gatech",
+      "name": "Georgia Institute of Technology",
+      "city": "Atlanta",
+      "state": "GA",
+      "region": "South",
+      "type": "Public",
+      "tags": [
+        "STEM",
+        "Flagship public",
+        "Selective"
+      ],
+      "admission_rate": 14.0,
+      "sat_median": 1460,
+      "sat_low": 1370,
+      "sat_high": 1530,
+      "gpa_target": 3.85,
+      "waec_target": 1.7,
+      "test_policy": "SAT or ACT required",
+      "application_platform": "Common Application",
+      "application_url": "https://www.commonapp.org/",
+      "admissions_url": "https://admission.gatech.edu/first-year/application-requirements",
+      "aid_url": "https://finaid.gatech.edu/apply/international-students",
+      "deadlines": [
+        {
+          "label": "Early Action 1 — Georgia residents",
+          "date": "2026-10-15"
+        },
+        {
+          "label": "Early Action 2 — non-Georgia/international",
+          "date": "2026-11-02"
+        },
+        {
+          "label": "Regular Decision",
+          "date": "2027-01-06"
+        }
+      ],
+      "aid_tags": [
+        "Merit scholarships",
+        "Limited international aid"
+      ],
+      "international_aid": "International students are generally not eligible for federal or state aid. Institutional scholarships are limited and competitive.",
+      "requirements": [
+        "Common Application",
+        "Official transcript and school report",
+        "SAT or ACT",
+        "English proficiency evidence when required",
+        "Major selection and supplemental questions"
+      ],
+      "guide": [
+        "International applicants use the non-Georgia Early Action deadline.",
+        "Georgia Tech requires testing; submit scores early enough to meet the cycle deadline.",
+        "Build a funding plan that does not depend on need-based institutional aid."
+      ],
+      "sources": [
+        {
+          "title": "First-year requirements",
+          "url": "https://admission.gatech.edu/first-year/application-requirements"
+        },
+        {
+          "title": "International financial aid",
+          "url": "https://finaid.gatech.edu/apply/international-students"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "berkeley",
+      "name": "University of California, Berkeley",
+      "city": "Berkeley",
+      "state": "CA",
+      "region": "West",
+      "type": "Public",
+      "tags": [
+        "Flagship public",
+        "Test-free",
+        "Highly selective"
+      ],
+      "admission_rate": 10.5,
+      "sat_median": null,
+      "sat_low": null,
+      "sat_high": null,
+      "gpa_target": 3.95,
+      "waec_target": 1.6,
+      "test_policy": "Test-free: SAT/ACT not considered for admission",
+      "application_platform": "University of California application",
+      "application_url": "https://apply.universityofcalifornia.edu/",
+      "admissions_url": "https://admissions.berkeley.edu/apply-to-berkeley/freshmen/",
+      "aid_url": "https://financialaid.berkeley.edu/apply-now/international-students/",
+      "deadlines": [
+        {
+          "label": "UC application filing deadline",
+          "date": "2026-11-30"
+        }
+      ],
+      "aid_tags": [
+        "Limited international aid",
+        "Merit scholarships"
+      ],
+      "international_aid": "International students are not eligible for U.S. federal, California state, or most institutional need-based aid. Scholarships are limited.",
+      "requirements": [
+        "UC application",
+        "Academic history and activities",
+        "Personal Insight Questions",
+        "English proficiency evidence when required",
+        "No recommendation letters unless later requested"
+      ],
+      "guide": [
+        "SAT scores are not used in admission, so GPA, course rigor, WAEC results, and essays carry more academic context.",
+        "Apply through the UC application rather than Common App.",
+        "Prepare for the full nonresident cost and search for external scholarships."
+      ],
+      "sources": [
+        {
+          "title": "Freshman application",
+          "url": "https://admissions.berkeley.edu/apply-to-berkeley/freshmen/"
+        },
+        {
+          "title": "International financial aid",
+          "url": "https://financialaid.berkeley.edu/apply-now/international-students/"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "ucla",
+      "name": "University of California, Los Angeles",
+      "city": "Los Angeles",
+      "state": "CA",
+      "region": "West",
+      "type": "Public",
+      "tags": [
+        "Flagship public",
+        "Test-free",
+        "Highly selective"
+      ],
+      "admission_rate": 9.4,
+      "sat_median": null,
+      "sat_low": null,
+      "sat_high": null,
+      "gpa_target": 3.95,
+      "waec_target": 1.6,
+      "test_policy": "Test-free: SAT/ACT not considered for admission",
+      "application_platform": "University of California application",
+      "application_url": "https://apply.universityofcalifornia.edu/",
+      "admissions_url": "https://admission.ucla.edu/apply/freshman",
+      "aid_url": "https://financialaid.ucla.edu/special-aid-programs/international-students",
+      "deadlines": [
+        {
+          "label": "UC application filing deadline",
+          "date": "2026-11-30"
+        }
+      ],
+      "aid_tags": [
+        "Limited international aid",
+        "Merit scholarships"
+      ],
+      "international_aid": "International students generally do not qualify for university, state, or federal need-based aid; limited scholarships may be available.",
+      "requirements": [
+        "UC application",
+        "Academic history and activities",
+        "Personal Insight Questions",
+        "English proficiency evidence when required",
+        "No SAT/ACT consideration"
+      ],
+      "guide": [
+        "Your SAT relationship is shown as test-free because UCLA does not use SAT/ACT in admission.",
+        "Use the Personal Insight Questions to provide context, contribution, and achievement.",
+        "Plan for nonresident tuition and external funding before applying."
+      ],
+      "sources": [
+        {
+          "title": "Freshman application",
+          "url": "https://admission.ucla.edu/apply/freshman"
+        },
+        {
+          "title": "International students and aid",
+          "url": "https://financialaid.ucla.edu/special-aid-programs/international-students"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "howard",
+      "name": "Howard University",
+      "city": "Washington",
+      "state": "DC",
+      "region": "South",
+      "type": "Private",
+      "tags": [
+        "HBCU",
+        "Merit scholarships"
+      ],
+      "admission_rate": 35.0,
+      "sat_median": 1190,
+      "sat_low": 1080,
+      "sat_high": 1290,
+      "gpa_target": 3.5,
+      "waec_target": 2.5,
+      "test_policy": "Test optional for 2026–27",
+      "application_platform": "Common Application",
+      "application_url": "https://www.commonapp.org/",
+      "admissions_url": "https://admission.howard.edu/undergraduate/intl-first-year",
+      "aid_url": "https://admission.howard.edu/undergraduate/intl-first-year#financial-aid",
+      "deadlines": [
+        {
+          "label": "Early Action / Early Decision",
+          "date": "2026-11-15"
+        },
+        {
+          "label": "Regular Decision",
+          "date": "2027-02-01"
+        },
+        {
+          "label": "Regular Decision documents / aid priority",
+          "date": "2027-02-15"
+        }
+      ],
+      "aid_tags": [
+        "Need-based aid",
+        "Merit scholarships",
+        "International aid available"
+      ],
+      "international_aid": "International applicants submit the HU International Student Financial Aid Application. Awards consider need and merit and depend on available funds.",
+      "requirements": [
+        "Common Application",
+        "Grades 9–12 academic records",
+        "WASSCE certificate or predicted/final results where applicable",
+        "SAT/ACT optional for most programs",
+        "English proficiency evidence when required"
+      ],
+      "guide": [
+        "Howard explicitly accepts WASSCE documentation submitted through a counselor.",
+        "Joint degree programs may have testing rules that differ from the general test-optional policy.",
+        "Submit the HU international aid form by the application priority date."
+      ],
+      "sources": [
+        {
+          "title": "International first-year admission",
+          "url": "https://admission.howard.edu/undergraduate/intl-first-year"
+        },
+        {
+          "title": "Application portal information",
+          "url": "https://admission.howard.edu/apply"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "morehouse",
+      "name": "Morehouse College",
+      "city": "Atlanta",
+      "state": "GA",
+      "region": "South",
+      "type": "Private",
+      "tags": [
+        "HBCU",
+        "Men’s college",
+        "Merit scholarships"
+      ],
+      "admission_rate": 60.0,
+      "sat_median": 1080,
+      "sat_low": 970,
+      "sat_high": 1170,
+      "gpa_target": 3.2,
+      "waec_target": 3.0,
+      "test_policy": "Test optional for international applicants; verify applicant-type rules",
+      "application_platform": "Common Application or Morehouse application",
+      "application_url": "https://www.commonapp.org/",
+      "admissions_url": "https://morehouse.edu/admissions/requirements-and-deadlines",
+      "aid_url": "https://morehouse.edu/admissions/financial-aid",
+      "deadlines": [
+        {
+          "label": "Early Decision",
+          "date": "2026-11-01"
+        },
+        {
+          "label": "Early Action",
+          "date": "2026-12-15"
+        },
+        {
+          "label": "Regular / International",
+          "date": "2027-02-01"
+        },
+        {
+          "label": "Financial aid priority",
+          "date": "2027-01-30"
+        }
+      ],
+      "aid_tags": [
+        "Need-based aid",
+        "Merit scholarships",
+        "International merit scholarships"
+      ],
+      "international_aid": "International applicants must document sufficient funds for the I-20. Scholarship availability is competitive and should be confirmed with Morehouse.",
+      "requirements": [
+        "Common App or Morehouse application",
+        "Official secondary certificate or national exam results",
+        "Two recommendations",
+        "English proficiency evidence when required",
+        "Financial documentation and passport copy for I-20"
+      ],
+      "guide": [
+        "International applicants should follow the international freshman checklist, even when Common App is used.",
+        "Apply early for scholarship consideration and prepare proof of funding.",
+        "Check whether your applicant type requires or permits optional SAT/ACT submission."
+      ],
+      "sources": [
+        {
+          "title": "Deadlines and requirements",
+          "url": "https://morehouse.edu/admissions/requirements-and-deadlines"
+        },
+        {
+          "title": "International freshmen",
+          "url": "https://morehouse.edu/admissions/apply/international-freshmen"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "spelman",
+      "name": "Spelman College",
+      "city": "Atlanta",
+      "state": "GA",
+      "region": "South",
+      "type": "Private",
+      "tags": [
+        "HBCU",
+        "Women’s college",
+        "Merit scholarships"
+      ],
+      "admission_rate": 34.0,
+      "sat_median": 1200,
+      "sat_low": 1090,
+      "sat_high": 1330,
+      "gpa_target": 3.6,
+      "waec_target": 2.3,
+      "test_policy": "Test optional",
+      "application_platform": "Common Application",
+      "application_url": "https://www.commonapp.org/",
+      "admissions_url": "https://www.spelman.edu/admissions/applying-to-spelman/first-time-student-applicant.html",
+      "aid_url": "https://www.spelman.edu/admissions/financial-aid.html",
+      "deadlines": [
+        {
+          "label": "Early Decision / Early Action — verify annual calendar",
+          "date": "2026-11-01"
+        },
+        {
+          "label": "Regular Decision — verify annual calendar",
+          "date": "2027-02-01"
+        }
+      ],
+      "aid_tags": [
+        "Merit scholarships",
+        "International merit scholarships"
+      ],
+      "international_aid": "Spelman states that international students are not eligible for need-based aid; a limited number of competitive merit scholarships are available.",
+      "requirements": [
+        "Common Application",
+        "Personal and supplemental essays",
+        "Two recommendations",
+        "Official school transcript",
+        "SAT/ACT optional",
+        "TOEFL where required"
+      ],
+      "guide": [
+        "International students should plan around merit aid and family/external funding rather than need-based aid.",
+        "Strong GPA, WAEC grades, leadership, and community engagement matter in merit review.",
+        "Confirm the current annual deadline because Spelman updates its cycle page."
+      ],
+      "sources": [
+        {
+          "title": "First-time applicant",
+          "url": "https://www.spelman.edu/admissions/applying-to-spelman/first-time-student-applicant.html"
+        },
+        {
+          "title": "International applicants",
+          "url": "https://www.spelman.edu/admissions/applying-to-spelman/international-students.html"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "alabama",
+      "name": "The University of Alabama",
+      "city": "Tuscaloosa",
+      "state": "AL",
+      "region": "South",
+      "type": "Public",
+      "tags": [
+        "Flagship public",
+        "Automatic merit possibilities"
+      ],
+      "admission_rate": 76.0,
+      "sat_median": 1220,
+      "sat_low": 1070,
+      "sat_high": 1370,
+      "gpa_target": 3.4,
+      "waec_target": 3.0,
+      "test_policy": "Test optional for admission; test score required for automatic merit consideration",
+      "application_platform": "UA application or Common Application",
+      "application_url": "https://apply.ua.edu/",
+      "admissions_url": "https://admissions.ua.edu/international/freshman/",
+      "aid_url": "https://afford.ua.edu/scholarships/international/",
+      "deadlines": [
+        {
+          "label": "Fall scholarship / priority date — verify cycle",
+          "date": "2026-12-05"
+        },
+        {
+          "label": "Admission after priority date",
+          "date": "2027-05-01",
+          "note": "Applications may remain open while space is available."
+        }
+      ],
+      "aid_tags": [
+        "Automatic merit scholarships",
+        "Competitive merit scholarships",
+        "International merit scholarships"
+      ],
+      "international_aid": "International freshmen can compete for automatic and competitive merit scholarships. SAT/ACT is optional for admission but required for automatic merit awards.",
+      "requirements": [
+        "UA or Common Application",
+        "Official school transcript",
+        "WASSCE result and scratch-card details for Nigerian applicants",
+        "English proficiency or approved waiver",
+        "Proof of funding and immigration documents"
+      ],
+      "guide": [
+        "For Nigerian applicants, submit WASSCE results plus the scratch-card serial number and PIN.",
+        "A higher SAT can directly improve automatic merit scholarship eligibility even though testing is optional for admission.",
+        "Apply by the published priority date and review scholarship tables for the exact entry year."
+      ],
+      "sources": [
+        {
+          "title": "International freshman admission",
+          "url": "https://admissions.ua.edu/international/freshman/"
+        },
+        {
+          "title": "International scholarships",
+          "url": "https://afford.ua.edu/scholarships/international/"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "asu",
+      "name": "Arizona State University",
+      "city": "Tempe",
+      "state": "AZ",
+      "region": "West",
+      "type": "Public",
+      "tags": [
+        "Large public",
+        "Merit scholarships"
+      ],
+      "admission_rate": 90.0,
+      "sat_median": 1210,
+      "sat_low": 1120,
+      "sat_high": 1370,
+      "gpa_target": 3.0,
+      "waec_target": 3.5,
+      "test_policy": "Test optional for admission in many cases; scores may support placement or scholarships",
+      "application_platform": "ASU application or Common Application",
+      "application_url": "https://admission.asu.edu/apply",
+      "admissions_url": "https://admission.asu.edu/apply/international/first-year",
+      "aid_url": "https://tuition.asu.edu/financial-aid/international",
+      "deadlines": [
+        {
+          "label": "Fall priority application",
+          "date": "2026-11-01"
+        },
+        {
+          "label": "Rolling/space-available consideration",
+          "date": "2027-01-15"
+        }
+      ],
+      "aid_tags": [
+        "Merit scholarships",
+        "International merit scholarships"
+      ],
+      "international_aid": "International students may be considered for selected merit scholarships; need-based U.S. federal aid is generally unavailable.",
+      "requirements": [
+        "ASU or Common Application",
+        "Official secondary records",
+        "English proficiency evidence",
+        "Program-specific competency requirements",
+        "Financial guarantee for immigration processing"
+      ],
+      "guide": [
+        "Check the admission requirements for the specific major because some programs are more selective.",
+        "Submit SAT scores when they strengthen scholarship or placement consideration.",
+        "Apply early to maximize program, housing, and scholarship options."
+      ],
+      "sources": [
+        {
+          "title": "International first-year admission",
+          "url": "https://admission.asu.edu/apply/international/first-year"
+        },
+        {
+          "title": "International financial aid",
+          "url": "https://tuition.asu.edu/financial-aid/international"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "uf",
+      "name": "University of Florida",
+      "city": "Gainesville",
+      "state": "FL",
+      "region": "South",
+      "type": "Public",
+      "tags": [
+        "Flagship public",
+        "Selective"
+      ],
+      "admission_rate": 24.0,
+      "sat_median": 1390,
+      "sat_low": 1330,
+      "sat_high": 1470,
+      "gpa_target": 3.8,
+      "waec_target": 2.0,
+      "test_policy": "SAT, ACT, or CLT required under Florida public-university rules",
+      "application_platform": "Common Application",
+      "application_url": "https://www.commonapp.org/",
+      "admissions_url": "https://admissions.ufl.edu/apply/freshman/",
+      "aid_url": "https://internationalcenter.ufl.edu/f-1-student/funding-your-education",
+      "deadlines": [
+        {
+          "label": "Freshman application priority deadline — verify cycle",
+          "date": "2026-11-01"
+        },
+        {
+          "label": "Materials deadline — verify cycle",
+          "date": "2026-12-01"
+        }
+      ],
+      "aid_tags": [
+        "Merit scholarships",
+        "Limited international aid"
+      ],
+      "international_aid": "Need-based aid for international students is limited. Some competitive scholarships may be available; applicants should prepare independent funding.",
+      "requirements": [
+        "Common Application",
+        "Self-reported academic record or official records as directed",
+        "Required SAT/ACT/CLT",
+        "English proficiency where required",
+        "Program-specific materials if applicable"
+      ],
+      "guide": [
+        "Florida public universities require an approved admission test, so plan an SAT date before the materials deadline.",
+        "Use the nonresident cost when building a budget.",
+        "Apply by the priority deadline and monitor the applicant portal for missing records."
+      ],
+      "sources": [
+        {
+          "title": "Freshman application",
+          "url": "https://admissions.ufl.edu/apply/freshman/"
+        },
+        {
+          "title": "Funding your education",
+          "url": "https://internationalcenter.ufl.edu/f-1-student/funding-your-education"
+        }
+      ]
+    },
+    {
+      "verified_date": "2026-08-06",
+      "data_note": "Recent institutional or federal admissions data; figures can change by entering class. Verify on the official school page before applying.",
+      "id": "usf",
+      "name": "University of South Florida",
+      "city": "Tampa",
+      "state": "FL",
+      "region": "South",
+      "type": "Public",
+      "tags": [
+        "Public research university",
+        "Merit scholarships"
+      ],
+      "admission_rate": 44.0,
+      "sat_median": 1240,
+      "sat_low": 1140,
+      "sat_high": 1330,
+      "gpa_target": 3.5,
+      "waec_target": 2.7,
+      "test_policy": "SAT, ACT, or CLT required for freshman admission",
+      "application_platform": "Common Application or USF application",
+      "application_url": "https://www.usf.edu/admissions/international/admission-information/undergraduate/first-year.aspx",
+      "admissions_url": "https://www.usf.edu/admissions/international/admission-information/undergraduate/first-year.aspx",
+      "aid_url": "https://www.usf.edu/admissions/international/undergraduate/cost-and-aid/scholarships.aspx",
+      "deadlines": [
+        {
+          "label": "Priority application / scholarship consideration — verify cycle",
+          "date": "2026-11-01"
+        },
+        {
+          "label": "Rolling consideration",
+          "date": "2027-03-01"
+        }
+      ],
+      "aid_tags": [
+        "Merit scholarships",
+        "International merit scholarships"
+      ],
+      "international_aid": "International first-year students may qualify for selected merit awards; U.S. federal need-based aid is generally unavailable.",
+      "requirements": [
+        "Common App or USF application",
+        "Official secondary records",
+        "Required SAT/ACT/CLT",
+        "English proficiency evidence",
+        "Proof of funding for immigration documents"
+      ],
+      "guide": [
+        "Submit testing early because an approved score is required for freshman admission.",
+        "Apply by the scholarship priority date rather than relying on rolling admission.",
+        "Compare Tampa, St. Petersburg, and Sarasota-Manatee program availability."
+      ],
+      "sources": [
+        {
+          "title": "International first-year admission",
+          "url": "https://www.usf.edu/admissions/international/admission-information/undergraduate/first-year.aspx"
+        },
+        {
+          "title": "International scholarships",
+          "url": "https://www.usf.edu/admissions/international/undergraduate/cost-and-aid/scholarships.aspx"
+        }
+      ]
+    }
+  ]
+}

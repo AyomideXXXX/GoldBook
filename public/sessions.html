@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Greenbook educator workspace demo">
+  <title>Educator Workspace - Greenbook</title>
+  <link rel="stylesheet" href="static/styles.css">
+  <script>document.documentElement.classList.add("auth-pending");</script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="static/js/auth.js"></script>
+</head>
+<body>
+  <div class="mobile-header">
+    <a href="dashboard.html" class="wordmark mobile-wordmark">GREEN<span>BOOK</span></a>
+    <button id="nav-toggle" class="icon-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </div>
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a href="dashboard.html" class="wordmark">GREEN<span>BOOK</span></a>
+        <button id="nav-close" class="icon-button nav-close" type="button" aria-label="Close navigation">×</button>
+      </div>
+      <div class="nav-eyebrow">Learning</div>
+      <a href="dashboard.html" class="nav-item"><span class="dot"></span>Dashboard</a>
+      <a href="diagnostic.html" class="nav-item"><span class="dot"></span>Diagnostic</a>
+      <a href="practice-test.html" class="nav-item"><span class="dot"></span>Practice Tests</a>
+      <a href="question-bank.html" class="nav-item"><span class="dot"></span>Question Bank</a>
+      <a href="revisitor.html" class="nav-item "><span class="dot"></span>Revisitor</a>
+      <a href="school-finder.html" class="nav-item"><span class="dot"></span>ScholarFind</a>
+      <a href="profile.html" class="nav-item"><span class="dot"></span>Profile</a>
+      <div class="nav-eyebrow">Educator</div>
+      <a href="sessions.html" class="nav-item active" data-role-only="educator" hidden><span class="dot"></span>Workspace</a>
+      <a href="assignments.html" class="nav-item"><span class="dot"></span>Assignments</a>
+      <a href="announcements.html" class="nav-item"><span class="dot"></span>Announcements</a>
+      <div class="nav-spacer"></div>
+      <div class="demo-note">
+        <strong>Educator account</strong>
+        <span>Class records, sessions, and learner progress are stored securely in PostgreSQL.</span>
+      </div>
+      <div class="nav-footer">
+        <a href="login.html" class="nav-item"><span class="dot"></span>Account</a>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <header class="page-header dashboard-header">
+        <div>
+          <div class="page-eyebrow">Educator workspace</div>
+          <h1 class="page-title">Class overview</h1>
+          <p class="page-sub"><span id="class-name">SAT Prep Cohort</span> combines a enrolled class roster with the actual assessment activity completed by enrolled students.</p>
+        </div>
+        <div class="header-actions">
+          <a class="btn ghost" href="assignments.html">Manage assignments</a>
+          <button class="btn" id="open-session-dialog" type="button">Schedule session</button>
+        </div>
+      </header>
+
+      <div class="notice">
+        This is an authenticated learning platform. The named learners and class analytics are simulated. If assessment work has been completed in this browser, a separate <strong>Enrolled learner</strong> row appears and updates automatically.
+      </div>
+
+      <section class="stat-grid" aria-label="Class summary">
+        <article class="stat">
+          <div class="stat-label">Learners</div>
+          <div class="stat-value" id="educator-student-count">0</div>
+          <div class="stat-delta" id="educator-student-detail">Simulated cohort</div>
+        </article>
+        <article class="stat">
+          <div class="stat-label">Average projected SAT</div>
+          <div class="stat-value" id="educator-average-score">—</div>
+          <div class="stat-delta" id="educator-score-detail">English + Math</div>
+        </article>
+        <article class="stat">
+          <div class="stat-label">Assignment completion</div>
+          <div class="stat-value success" id="educator-completion-rate">—</div>
+          <div class="stat-delta" id="educator-completion-detail">Across active work</div>
+        </article>
+        <article class="stat">
+          <div class="stat-label">Next session</div>
+          <div class="stat-value educator-date-value" id="educator-next-session">—</div>
+          <div class="stat-delta" id="educator-next-session-detail">Nothing scheduled</div>
+        </article>
+      </section>
+
+      <section class="grid-2 educator-summary-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <h2 class="panel-title">Projected score distribution</h2>
+            <p class="panel-sub">A quick view of where the class currently sits on the 400-1600 demo scale.</p>
+          </div>
+          <div id="score-distribution" class="educator-distribution"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading">
+            <h2 class="panel-title">Section snapshot</h2>
+            <p class="panel-sub">Class averages and the most common areas selected for review.</p>
+          </div>
+          <div class="educator-section-snapshot">
+            <div class="section-score-card">
+              <div><span class="section-label">English average</span><strong id="class-english-average">—</strong></div>
+              <div class="mini-track"><span id="class-english-bar"></span></div>
+            </div>
+            <div class="section-score-card">
+              <div><span class="section-label">Math average</span><strong id="class-math-average">—</strong></div>
+              <div class="mini-track"><span id="class-math-bar"></span></div>
+            </div>
+          </div>
+          <div class="focus-summary" id="focus-summary"></div>
+        </article>
+      </section>
+
+      <section class="panel educator-roster-panel">
+        <div class="panel-heading split-heading educator-table-heading">
+          <div>
+            <h2 class="panel-title">Learner progress</h2>
+            <p class="panel-sub">Search the demo cohort and identify learners who may need additional support.</p>
+          </div>
+          <div class="educator-inline-filters">
+            <label>
+              <span>Search</span>
+              <input id="student-search" type="search" placeholder="Learner or focus area">
+            </label>
+            <label>
+              <span>Performance</span>
+              <select id="student-performance-filter">
+                <option value="all">All learners</option>
+                <option value="high">1400 and above</option>
+                <option value="on-track">1200-1390</option>
+                <option value="support">Below 1200</option>
+                <option value="live">Enrolled learner</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="educator-table-wrap">
+          <table class="educator-table">
+            <thead>
+              <tr>
+                <th>Learner</th>
+                <th>Projected SAT</th>
+                <th>English / Math</th>
+                <th>Accuracy</th>
+                <th>Assignments</th>
+                <th>Priority area</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="student-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel educator-sessions-panel">
+        <div class="panel-heading split-heading">
+          <div>
+            <h2 class="panel-title">Sessions</h2>
+            <p class="panel-sub">Plan workshops, review meetings, and full-test debriefs.</p>
+          </div>
+          <button class="text-button" id="show-completed-sessions" type="button">Show completed</button>
+        </div>
+        <div id="session-list" class="educator-card-list"></div>
+      </section>
+
+      <div class="educator-footer-actions">
+        <button id="reset-educator-demo" class="text-button danger" type="button">Reset educator demo data</button>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="educator-dialog" id="session-dialog">
+    <form method="dialog" class="educator-dialog-shell" id="session-form">
+      <div class="educator-dialog-header">
+        <div>
+          <div class="page-eyebrow">New educator session</div>
+          <h2>Schedule a class session</h2>
+        </div>
+        <button class="icon-button" value="cancel" type="submit" aria-label="Close dialog">×</button>
+      </div>
+      <div class="educator-form-grid">
+        <label class="educator-field educator-field-wide">
+          <span>Session title</span>
+          <input name="title" required placeholder="Example: Math strategy workshop">
+        </label>
+        <label class="educator-field educator-field-wide">
+          <span>Focus</span>
+          <input name="focus" required placeholder="Topics, skills, or goals">
+        </label>
+        <label class="educator-field">
+          <span>Date and time</span>
+          <input name="startsAt" type="datetime-local" required>
+        </label>
+        <label class="educator-field">
+          <span>Duration</span>
+          <select name="duration">
+            <option value="30">30 minutes</option>
+            <option value="45">45 minutes</option>
+            <option value="60" selected>60 minutes</option>
+            <option value="75">75 minutes</option>
+            <option value="90">90 minutes</option>
+          </select>
+        </label>
+        <label class="educator-field">
+          <span>Format</span>
+          <select name="format">
+            <option>In person</option>
+            <option>Online</option>
+            <option>Hybrid</option>
+          </select>
+        </label>
+        <label class="educator-field educator-field-wide">
+          <span>Educator notes</span>
+          <textarea name="notes" rows="4" placeholder="Materials, preparation, or grouping notes"></textarea>
+        </label>
+      </div>
+      <div class="educator-dialog-actions">
+        <button class="btn ghost" value="cancel" type="submit">Cancel</button>
+        <button class="btn" id="save-session" value="default" type="button">Save session</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="nav-scrim" class="nav-scrim" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="static/js/common.js"></script>
+  <script src="static/js/sessions.js"></script>
+</body>
+</html>

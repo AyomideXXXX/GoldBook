@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your Greenbook profile and academic information">
+  <title>Profile - Greenbook</title>
+  <link rel="stylesheet" href="static/styles.css">
+  <script>document.documentElement.classList.add("auth-pending");</script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="static/js/auth.js"></script>
+</head>
+<body>
+  <div class="mobile-header"><a href="dashboard.html" class="wordmark mobile-wordmark">GREEN<span>BOOK</span></a><button id="nav-toggle" class="icon-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button></div>
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-top"><a href="dashboard.html" class="wordmark">GREEN<span>BOOK</span></a><button id="nav-close" class="icon-button nav-close" type="button" aria-label="Close navigation">×</button></div>
+      <div class="nav-eyebrow">Learning</div>
+      <a href="dashboard.html" class="nav-item"><span class="dot"></span>Dashboard</a>
+      <a href="diagnostic.html" class="nav-item"><span class="dot"></span>Diagnostic</a>
+      <a href="practice-test.html" class="nav-item"><span class="dot"></span>Practice Tests</a>
+      <a href="question-bank.html" class="nav-item"><span class="dot"></span>Question Bank</a>
+      <a href="revisitor.html" class="nav-item"><span class="dot"></span>Revisitor</a>
+      <a href="school-finder.html" class="nav-item"><span class="dot"></span>ScholarFind</a>
+      <a href="profile.html" class="nav-item active"><span class="dot"></span>Profile</a>
+      <div class="nav-eyebrow">Educator</div>
+      <a href="sessions.html" class="nav-item" data-role-only="educator" hidden><span class="dot"></span>Workspace</a>
+      <a href="assignments.html" class="nav-item"><span class="dot"></span>Assignments</a>
+      <a href="announcements.html" class="nav-item"><span class="dot"></span>Announcements</a>
+      <div class="nav-spacer"></div><div class="demo-note"></div><div class="nav-footer"></div>
+    </nav>
+    <main class="main-content">
+      <header class="page-header"><div><div class="page-eyebrow">Your account</div><h1 class="page-title">Profile</h1><p class="page-sub">Keep your academic profile current across devices. ScholarFind uses your GPA, WAEC grades, and projected SAT scores.</p></div></header>
+      <section class="stat-grid">
+        <article class="stat"><div class="stat-label">Projected SAT</div><div class="stat-value" id="profile-projected-score">—</div><div class="stat-delta">Current Greenbook projection</div></article>
+        <article class="stat"><div class="stat-label">English</div><div class="stat-value" id="profile-english-score">—</div><div class="stat-delta">Out of 800</div></article>
+        <article class="stat"><div class="stat-label">Math</div><div class="stat-value" id="profile-math-score">—</div><div class="stat-delta">Out of 800</div></article>
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><h2 class="panel-title">Account and academic details</h2><p class="panel-sub">Your email and role are managed by authentication. Other fields can be updated here.</p></div>
+        <form id="profile-form" class="educator-form-grid profile-form">
+          <label class="educator-field"><span>Full name</span><input name="name" required autocomplete="name"></label>
+          <label class="educator-field"><span>Email</span><input name="email" type="email" disabled></label>
+          <label class="educator-field"><span>Role</span><input name="role" disabled></label>
+          <label class="educator-field"><span>School</span><input name="schoolName" placeholder="Current school"></label>
+          <label class="educator-field"><span>Graduation year</span><input name="graduationYear" type="number" min="2024" max="2040"></label>
+          <label class="educator-field"><span>GPA (4.0 scale)</span><input name="gpa" type="number" min="0" max="4" step="0.01"></label>
+          <div class="educator-field educator-field-wide"><span>WAEC grades</span><div class="waec-grid profile-waec-grid">
+            <label><span>English</span><select name="waec1"><option value="">Not entered</option><option>A1</option><option>B2</option><option>B3</option><option>C4</option><option>C5</option><option>C6</option><option>D7</option><option>E8</option><option>F9</option></select></label>
+            <label><span>Mathematics</span><select name="waec2"><option value="">Not entered</option><option>A1</option><option>B2</option><option>B3</option><option>C4</option><option>C5</option><option>C6</option><option>D7</option><option>E8</option><option>F9</option></select></label>
+            <label><span>Subject 3</span><select name="waec3"><option value="">Not entered</option><option>A1</option><option>B2</option><option>B3</option><option>C4</option><option>C5</option><option>C6</option><option>D7</option><option>E8</option><option>F9</option></select></label>
+            <label><span>Subject 4</span><select name="waec4"><option value="">Not entered</option><option>A1</option><option>B2</option><option>B3</option><option>C4</option><option>C5</option><option>C6</option><option>D7</option><option>E8</option><option>F9</option></select></label>
+            <label><span>Subject 5</span><select name="waec5"><option value="">Not entered</option><option>A1</option><option>B2</option><option>B3</option><option>C4</option><option>C5</option><option>C6</option><option>D7</option><option>E8</option><option>F9</option></select></label>
+          </div></div>
+          <div class="educator-field educator-field-wide"><button class="btn" type="submit">Save profile</button></div>
+        </form>
+      </section>
+      <section class="panel" id="educator-access-panel" data-role-only="student" hidden>
+        <div class="panel-heading">
+          <h2 class="panel-title">Educator invitation</h2>
+          <p class="panel-sub">If this account was created with an educator invitation but still shows Student, enter the invitation code here to activate educator access.</p>
+        </div>
+        <form id="educator-access-form" class="educator-form-grid">
+          <label class="educator-field educator-field-wide"><span>Educator invite code</span><input name="inviteCode" type="password" autocomplete="off" required placeholder="Enter your educator invite code"></label>
+          <div class="educator-field educator-field-wide"><button class="btn" type="submit">Activate educator access</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <div id="nav-scrim" class="nav-scrim" hidden></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="static/js/common.js"></script><script src="static/js/profile.js"></script>
+</body>
+</html>

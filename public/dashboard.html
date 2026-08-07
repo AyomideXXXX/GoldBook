@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Greenbook local SAT-preparation demo">
+  <title>Dashboard — Greenbook</title>
+  <link rel="stylesheet" href="static/styles.css">
+  <script>document.documentElement.classList.add("auth-pending");</script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="static/js/auth.js"></script>
+  
+</head>
+<body class="">
+  <div class="mobile-header">
+    <a href="dashboard.html" class="wordmark mobile-wordmark">GREEN<span>BOOK</span></a>
+    <button id="nav-toggle" class="icon-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </div>
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a href="dashboard.html" class="wordmark">GREEN<span>BOOK</span></a>
+        <button id="nav-close" class="icon-button nav-close" type="button" aria-label="Close navigation">×</button>
+      </div>
+      <div class="nav-eyebrow">Learning</div>
+      <a href="dashboard.html" class="nav-item active"><span class="dot"></span>Dashboard</a>
+      <a href="diagnostic.html" class="nav-item "><span class="dot"></span>Diagnostic</a>
+      <a href="practice-test.html" class="nav-item "><span class="dot"></span>Practice Tests</a>
+      <a href="question-bank.html" class="nav-item "><span class="dot"></span>Question Bank</a>
+      <a href="revisitor.html" class="nav-item "><span class="dot"></span>Revisitor</a>
+      <a href="school-finder.html" class="nav-item "><span class="dot"></span>ScholarFind</a>
+      <a href="profile.html" class="nav-item"><span class="dot"></span>Profile</a>
+      <div class="nav-eyebrow">Educator</div>
+      <a href="sessions.html" class="nav-item " data-role-only="educator" hidden><span class="dot"></span>Workspace</a>
+      <a href="assignments.html" class="nav-item "><span class="dot"></span>Assignments</a>
+      <a href="announcements.html" class="nav-item "><span class="dot"></span>Announcements</a>
+      <div class="nav-spacer"></div>
+      <div class="demo-note">
+        <strong>Secure account</strong>
+        <span>Your progress and classroom data sync through Supabase/PostgreSQL.</span>
+      </div>
+      <div class="nav-footer">
+        <a href="login.html" class="nav-item"><span class="dot"></span>Account</a>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      
+<header class="page-header dashboard-header">
+  <div>
+    <div class="page-eyebrow">Personal training overview</div>
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-sub" id="dashboard-sub">Complete a diagnostic or practice activity to populate your personal dashboard.</p>
+  </div>
+  <div class="header-actions">
+    <a class="btn ghost" href="question-bank.html">Quick practice</a>
+    <a class="btn" href="diagnostic.html">Take diagnostic</a>
+  </div>
+</header>
+
+<div class="notice score-disclaimer">
+  Score projections use a simple demo conversion from accuracy to a 200–800 section scale. They are not official SAT scores.
+</div>
+
+<section class="stat-grid" aria-label="Training summary">
+  <article class="stat">
+    <div class="stat-label">Projected total</div>
+    <div class="stat-value" id="projected-total">—</div>
+    <div class="stat-delta" id="projected-detail">Needs English and Math activity</div>
+  </article>
+  <article class="stat">
+    <div class="stat-label">Questions correct</div>
+    <div class="stat-value success" id="questions-correct">0</div>
+    <div class="stat-delta" id="questions-attempted">of 0 attempted</div>
+  </article>
+  <article class="stat">
+    <div class="stat-label">Questions missed</div>
+    <div class="stat-value error" id="questions-missed">0</div>
+    <div class="stat-delta" id="weakest-area">No weak area yet</div>
+  </article>
+  <article class="stat">
+    <div class="stat-label">Correct rate</div>
+    <div class="stat-value" id="correct-rate">—</div>
+    <div class="stat-delta" id="activity-count">No completed activities</div>
+  </article>
+</section>
+
+<section class="grid-2 dashboard-grid">
+  <article class="panel">
+    <div class="panel-heading">
+      <div>
+        <h2 class="panel-title">Accuracy by domain</h2>
+        <p class="panel-sub">Updates after diagnostics, practice tests, and question-bank work.</p>
+      </div>
+    </div>
+    <div id="domain-bars" class="domain-bars">
+      <div class="empty-state compact">No answered questions yet.</div>
+    </div>
+  </article>
+
+  <article class="panel score-panel">
+    <div class="panel-heading">
+      <div>
+        <h2 class="panel-title">Projected section scores</h2>
+        <p class="panel-sub">Calculated from assessment activity securely saved to your account.</p>
+      </div>
+    </div>
+    <div class="section-score-list">
+      <div class="section-score-card">
+        <div>
+          <span class="section-label">English</span>
+          <strong id="english-score">—</strong>
+        </div>
+        <div class="mini-track"><span id="english-score-bar"></span></div>
+        <small id="english-accuracy">No attempts</small>
+      </div>
+      <div class="section-score-card">
+        <div>
+          <span class="section-label">Math</span>
+          <strong id="math-score">—</strong>
+        </div>
+        <div class="mini-track"><span id="math-score-bar"></span></div>
+        <small id="math-accuracy">No attempts</small>
+      </div>
+    </div>
+    <button id="clear-progress" class="text-button danger" type="button">Clear account progress</button>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-heading split-heading">
+    <div>
+      <h2 class="panel-title">Recent activity</h2>
+      <p class="panel-sub">Saved securely to your Greenbook account and available across devices.</p>
+    </div>
+    <a href="practice-test.html" class="text-link">View practice tests →</a>
+  </div>
+  <div id="recent-activity" class="activity-list">
+    <div class="empty-state compact">Nothing completed yet.</div>
+  </div>
+</section>
+
+<section class="action-grid">
+  <a class="action-card" href="diagnostic.html">
+    <span class="action-kicker">40 questions</span>
+    <strong>Start a diagnostic</strong>
+    <p>20 English and 20 Math questions with projected section scores.</p>
+  </a>
+  <a class="action-card" href="practice-test.html">
+    <span class="action-kicker">4 full tests</span>
+    <strong>Take a practice test</strong>
+    <p>Two English modules and two Math modules, scored out of 1600.</p>
+  </a>
+  <a class="action-card" href="question-bank.html">
+    <span class="action-kicker">Filter and drill</span>
+    <strong>Use the question bank</strong>
+    <p>Choose section, domain, topic, and difficulty.</p>
+  </a>
+  <a class="action-card" href="revisitor.html">
+    <span class="action-kicker">Review and master</span>
+    <strong>Open Revisitor</strong>
+    <p>Retry questions you previously missed and move them into your mastered list.</p>
+  </a>
+  <a class="action-card" href="school-finder.html">
+    <span class="action-kicker">SAT-responsive matching</span>
+    <strong>Explore ScholarFind</strong>
+    <p>Compare your projected SAT, GPA, and WAEC profile with a curated list of U.S. schools.</p>
+  </a>
+  <a class="action-card" href="sessions.html" data-role-only="educator" hidden>
+    <span class="action-kicker">Educator account</span>
+    <strong>Open educator workspace</strong>
+    <p>Review your cohort, create assignments, schedule sessions, and publish announcements.</p>
+  </a>
+</section>
+
+    </main>
+  </div>
+  <div id="nav-scrim" class="nav-scrim" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="static/js/common.js"></script>
+  <script src="static/js/dashboard.js"></script>
+</body>
+</html>
