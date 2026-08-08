@@ -533,123 +533,348 @@ def result_to_activity(result: dict[str, Any], details: list[dict[str, Any]]) ->
         "details": details,
     }
 
-
 @app.route("/api/activity", methods=["GET", "POST", "DELETE"])
 @require_auth
 def api_activity():
     _, profile = load_current_user()
     user_id = profile["id"]
+
+    # DELETE all saved assessment/activity history for this user
     if request.method == "DELETE":
         with connection() as conn:
-            conn.execute("update public.assignment_submissions set result_id = null where student_id = %s", (user_id,))
-            conn.execute("delete from public.assessment_results where user_id = %s", (user_id,))
-            conn.execute("update public.profiles set projected_english = null, projected_math = null where id = %s", (user_id,))
+            conn.execute(
+                "update public.assignment_submissions "
+                "set result_id = null "
+                "where student_id = %s",
+                (user_id,),
+            )
+
+            conn.execute(
+                "delete from public.assessment_results "
+                "where user_id = %s",
+                (user_id,),
+            )
+
+            conn.execute(
+                "update public.profiles "
+                "set projected_english = null, projected_math = null "
+                "where id = %s",
+                (user_id,),
+            )
+
         return jsonify(ok=True)
 
+    # GET saved activities
     if request.method == "GET":
-        limit = min(200, max(1, int(request.args.get("limit", "100"))))
+        limit = min(
+            200,
+            max(1, int(request.args.get("limit", "100"))),
+        )
+
         with connection() as conn:
             results = conn.execute(
-                "select * from public.assessment_results where user_id = %s order by completed_at desc limit %s",
+                """
+                select *
+                from public.assessment_results
+                where user_id = %s
+                order by completed_at desc
+                limit %s
+                """,
                 (user_id, limit),
             ).fetchall()
+
             result_ids = [row["id"] for row in results]
             attempts = []
+
             if result_ids:
                 attempts = conn.execute(
                     """
-                    select qa.result_id, qa.question_id,
-                           case when q.test = 'Reading and Writing' then 'English' else 'Math' end as section,
-                           q.domain, q.skill, q.difficulty, qa.selected_answer as submitted_answer, qa.correct
+                    select
+                        qa.result_id,
+                        qa.question_id,
+                        case
+                            when q.test = 'Reading and Writing'
+                            then 'English'
+                            else 'Math'
+                        end as section,
+                        q.domain,
+                        q.skill,
+                        q.difficulty,
+                        qa.selected_answer as submitted_answer,
+                        qa.correct
                     from public.question_attempts qa
-                    join public.questions q on q.question_id = qa.question_id
+                    join public.questions q
+                        on q.question_id = qa.question_id
                     where qa.result_id = any(%s)
                     order by qa.attempted_at, qa.id
                     """,
                     (result_ids,),
                 ).fetchall()
-        by_result: dict[str, list[dict[str, Any]]] = {}
-        for attempt in attempts:
-            by_result.setdefault(str(attempt["result_id"]), []).append({
-                "question_id": attempt["question_id"],
-                "section": attempt["section"],
-                "domain": attempt["domain"],
-                "skill": attempt["skill"],
-                "difficulty": attempt["difficulty"],
-                "submitted_answer": attempt["submitted_answer"],
-                "correct": attempt["correct"],
-            })
-        return jsonify(activities=[result_to_activity(dict(row), by_result.get(str(row["id"]), [])) for row in results])
 
+        by_result: dict[str, list[dict[str, Any]]] = {}
+
+        for attempt in attempts:
+            by_result.setdefault(
+                str(attempt["result_id"]),
+                [],
+            ).append(
+                {
+                    "question_id": attempt["question_id"],
+                    "section": attempt["section"],
+                    "domain": attempt["domain"],
+                    "skill": attempt["skill"],
+                    "difficulty": attempt["difficulty"],
+                    "submitted_answer": attempt["submitted_answer"],
+                    "correct": attempt["correct"],
+                }
+            )
+
+        return jsonify(
+            activities=[
+                result_to_activity(
+                    dict(row),
+                    by_result.get(str(row["id"]), []),
+                )
+                for row in results
+            ]
+        )
+
+    # POST a new activity
     body = json_body()
-    activity_type = str(body.get("type", "")).strip()
-    if activity_type not in {"diagnostic", "practice-test", "question-bank", "revisitor", "assignment"}:
+
+    activity_type = str(
+        body.get("type", "")
+    ).strip()
+
+    if activity_type not in {
+        "diagnostic",
+        "practice-test",
+        "question-bank",
+        "revisitor",
+        "assignment",
+    }:
         raise ValueError("Unsupported activity type")
-    title = str(body.get("title") or "Goldbook activity").strip()[:250]
+
+    title = str(
+        body.get("title") or "Goldbook activity"
+    ).strip()[:250]
+
     details_input = body.get("details")
+
     if not isinstance(details_input, list) or not details_input:
         raise ValueError("Activity details are required")
-    question_ids = [str(item.get("question_id", "")) for item in details_input if isinstance(item, dict)]
-    if not question_ids or any(not value for value in question_ids):
-        raise ValueError("Every activity detail must include question_id")
+
+    question_ids = [
+        str(item.get("question_id", ""))
+        for item in details_input
+        if isinstance(item, dict)
+    ]
+
+    if not question_ids or any(
+        not value for value in question_ids
+    ):
+        raise ValueError(
+            "Every activity detail must include question_id"
+        )
+
     if len(question_ids) > 200:
-        raise ValueError("Too many questions in one activity")
+        raise ValueError(
+            "Too many questions in one activity"
+        )
+
     if len(set(question_ids)) != len(question_ids):
-        raise ValueError("Activity details must not contain duplicate question IDs")
-    answers = {str(item["question_id"]): item.get("submitted_answer") for item in details_input if isinstance(item, dict)}
+        raise ValueError(
+            "Activity details must not contain duplicate question IDs"
+        )
+
+    answers = {
+        str(item["question_id"]): item.get("submitted_answer")
+        for item in details_input
+        if isinstance(item, dict)
+    }
+
     with connection() as conn:
-        rows = fetch_grade_rows(conn, question_ids)
-        grade = grade_rows(rows, question_ids, answers)
-        english_score = grade["section_summary"]["English"]["projected_score"] if activity_type in {"diagnostic", "practice-test"} else None
-        math_score = grade["section_summary"]["Math"]["projected_score"] if activity_type in {"diagnostic", "practice-test"} else None
-        total_score = grade["projected_total_score"] if english_score is not None and math_score is not None else None
+        rows = fetch_grade_rows(
+            conn,
+            question_ids,
+        )
+
+        grade = grade_rows(
+            rows,
+            question_ids,
+            answers,
+        )
+
+        english_score = (
+            grade["section_summary"]["English"]["projected_score"]
+            if activity_type in {
+                "diagnostic",
+                "practice-test",
+            }
+            else None
+        )
+
+        math_score = (
+            grade["section_summary"]["Math"]["projected_score"]
+            if activity_type in {
+                "diagnostic",
+                "practice-test",
+            }
+            else None
+        )
+
+        total_score = (
+            grade["projected_total_score"]
+            if english_score is not None
+            and math_score is not None
+            else None
+        )
+
         metadata = {
             "testId": body.get("testId"),
             "domainSummary": grade["domain_summary"],
-            "clientMetadata": body.get("metadata") if isinstance(body.get("metadata"), dict) else {},
+            "clientMetadata": (
+                body.get("metadata")
+                if isinstance(
+                    body.get("metadata"),
+                    dict,
+                )
+                else {}
+            ),
         }
+
         result = conn.execute(
             """
             insert into public.assessment_results
-              (user_id, assessment_type, title, correct_count, total_count, percentage,
-               english_score, math_score, total_score, duration_seconds, metadata)
-            values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s::jsonb)
+              (
+                user_id,
+                assessment_type,
+                title,
+                correct_count,
+                total_count,
+                percentage,
+                english_score,
+                math_score,
+                total_score,
+                duration_seconds,
+                metadata
+              )
+            values (
+                %s,
+                %s,
+                %s,
+                %s,
+                %s,
+                %s,
+                %s,
+                %s,
+                %s,
+                %s,
+                %s::jsonb
+            )
             returning *
             """,
             (
-                user_id, activity_type, title, grade["correct"], grade["total"], grade["percentage"],
-                english_score, math_score, total_score, safe_int(body.get("durationSeconds")), json.dumps(metadata),
+                user_id,
+                activity_type,
+                title,
+                grade["correct"],
+                grade["total"],
+                grade["percentage"],
+                english_score,
+                math_score,
+                total_score,
+                safe_int(
+                    body.get("durationSeconds")
+                ),
+                json.dumps(metadata),
             ),
         ).fetchone()
-with conn.cursor() as cur:
-    cur.executemany(
-        """
-        insert into public.question_attempts
-          (user_id, result_id, question_id, selected_answer, correct, activity_type)
-        values (%s, %s, %s, %s, %s, %s)
-        """,
-        [
-            (
-                user_id,
-                result["id"],
-                detail["question_id"],
-                detail["submitted_answer"],
-                detail["correct"],
-                activity_type,
+
+        # IMPORTANT FIX:
+        # executemany belongs to a cursor,
+        # not directly to the psycopg Connection.
+        with conn.cursor() as cur:
+            cur.executemany(
+                """
+                insert into public.question_attempts
+                  (
+                    user_id,
+                    result_id,
+                    question_id,
+                    selected_answer,
+                    correct,
+                    activity_type
+                  )
+                values (
+                    %s,
+                    %s,
+                    %s,
+                    %s,
+                    %s,
+                    %s
+                )
+                """,
+                [
+                    (
+                        user_id,
+                        result["id"],
+                        detail["question_id"],
+                        detail["submitted_answer"],
+                        detail["correct"],
+                        activity_type,
+                    )
+                    for detail in grade["details"]
+                ],
             )
+
+        if (
+            activity_type
+            in {
+                "diagnostic",
+                "practice-test",
+            }
+            and english_score is not None
+            and math_score is not None
+        ):
+            conn.execute(
+                """
+                update public.profiles
+                set
+                    projected_english = %s,
+                    projected_math = %s
+                where id = %s
+                """,
+                (
+                    english_score,
+                    math_score,
+                    user_id,
+                ),
+            )
+
+    activity = result_to_activity(
+        dict(result),
+        [
+            {
+                key: detail[key]
+                for key in (
+                    "question_id",
+                    "section",
+                    "domain",
+                    "skill",
+                    "difficulty",
+                    "submitted_answer",
+                    "correct",
+                )
+            }
             for detail in grade["details"]
         ],
     )
-        if activity_type in {"diagnostic", "practice-test"} and english_score is not None and math_score is not None:
-            conn.execute(
-                "update public.profiles set projected_english = %s, projected_math = %s where id = %s",
-                (english_score, math_score, user_id),
-            )
-    activity = result_to_activity(dict(result), [
-        {key: detail[key] for key in ("question_id", "section", "domain", "skill", "difficulty", "submitted_answer", "correct")}
-        for detail in grade["details"]
-    ])
-    return jsonify(activity=activity, grade=grade), 201
+
+    return jsonify(
+        activity=activity,
+        grade=grade,
+    ), 201
 
 
 @app.get("/api/dashboard")
