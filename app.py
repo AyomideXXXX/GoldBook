@@ -621,20 +621,25 @@ def api_activity():
                 english_score, math_score, total_score, safe_int(body.get("durationSeconds")), json.dumps(metadata),
             ),
         ).fetchone()
-        conn.executemany(
-            """
-            insert into public.question_attempts
-              (user_id, result_id, question_id, selected_answer, correct, activity_type)
-            values (%s, %s, %s, %s, %s, %s)
-            """,
-            [
-                (
-                    user_id, result["id"], detail["question_id"], detail["submitted_answer"],
-                    detail["correct"], activity_type,
-                )
-                for detail in grade["details"]
-            ],
-        )
+with conn.cursor() as cur:
+    cur.executemany(
+        """
+        insert into public.question_attempts
+          (user_id, result_id, question_id, selected_answer, correct, activity_type)
+        values (%s, %s, %s, %s, %s, %s)
+        """,
+        [
+            (
+                user_id,
+                result["id"],
+                detail["question_id"],
+                detail["submitted_answer"],
+                detail["correct"],
+                activity_type,
+            )
+            for detail in grade["details"]
+        ],
+    )
         if activity_type in {"diagnostic", "practice-test"} and english_score is not None and math_score is not None:
             conn.execute(
                 "update public.profiles set projected_english = %s, projected_math = %s where id = %s",
