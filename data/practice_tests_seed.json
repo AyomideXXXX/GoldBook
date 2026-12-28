@@ -3,7 +3,7 @@
     {
       "id": 1,
       "title": "Full Practice Test 1",
-      "description": "Four-module Greenbook practice test: 54 English questions and 44 Math questions.",
+      "description": "Four-module GoldBook practice test: 54 English questions and 44 Math questions.",
       "total_questions": 98,
       "max_score": 1600,
       "modules": [
@@ -146,7 +146,7 @@
     {
       "id": 2,
       "title": "Full Practice Test 2",
-      "description": "Four-module Greenbook practice test: 54 English questions and 44 Math questions.",
+      "description": "Four-module GoldBook practice test: 54 English questions and 44 Math questions.",
       "total_questions": 98,
       "max_score": 1600,
       "modules": [
@@ -289,7 +289,7 @@
     {
       "id": 3,
       "title": "Full Practice Test 3",
-      "description": "Four-module Greenbook practice test: 54 English questions and 44 Math questions.",
+      "description": "Four-module GoldBook practice test: 54 English questions and 44 Math questions.",
       "total_questions": 98,
       "max_score": 1600,
       "modules": [
@@ -432,7 +432,7 @@
     {
       "id": 4,
       "title": "Full Practice Test 4",
-      "description": "Four-module Greenbook practice test: 54 English questions and 44 Math questions.",
+      "description": "Four-module GoldBook practice test: 54 English questions and 44 Math questions.",
       "total_questions": 98,
       "max_score": 1600,
       "modules": [

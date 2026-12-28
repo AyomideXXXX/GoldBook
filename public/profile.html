@@ -57,6 +57,19 @@
           <div class="educator-field educator-field-wide"><button class="btn" type="submit">Save profile</button></div>
         </form>
       </section>
+      <section class="panel" id="whatsapp-panel">
+        <div class="panel-heading">
+          <h2 class="panel-title">Practise on WhatsApp</h2>
+          <p class="panel-sub">Answer SAT questions and take friends' challenges by text, with no laptop and very little data. Link this account so your WhatsApp answers count in your Revisitor and on leaderboards.</p>
+        </div>
+        <div id="wa-status" class="wa-status"><p class="fine-print">Checking…</p></div>
+        <div class="wa-actions">
+          <button class="btn" type="button" id="wa-link-btn">Get a link code</button>
+          <a class="btn ghost" id="wa-open" target="_blank" rel="noopener" hidden>Open GoldBook on WhatsApp</a>
+          <button class="btn ghost" type="button" id="wa-unlink" hidden>Unlink this account</button>
+        </div>
+        <div id="wa-code" class="wa-code" hidden></div>
+      </section>
       <section class="panel" id="educator-access-panel" data-role-only="student" hidden>
         <div class="panel-heading">
           <h2 class="panel-title">Educator invitation</h2>
@@ -70,6 +83,6 @@
     </main>
   </div>
   <div id="nav-scrim" class="nav-scrim" hidden></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="static/js/common.js"></script><script src="static/js/profile.js"></script>
+  <script src="static/js/common.js"></script><script src="static/js/profile.js"></script><script src="static/js/whatsapp-link.js"></script>
 </body>
 </html>

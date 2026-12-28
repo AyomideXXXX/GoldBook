@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import os
 import secrets
 import string
@@ -22,6 +23,7 @@ from greenbook.config import (
 from greenbook.db import close_request_connection, connection
 from greenbook.questions import balanced_sample, public_question, section_test_name
 from greenbook.scoring import grade_rows
+from greenbook import whatsapp
 
 app = Flask(__name__, static_folder=str(PUBLIC_DIR), static_url_path="")
 app.config["JSON_SORT_KEYS"] = False
@@ -1535,6 +1537,44 @@ def load_challenge(conn: Any, code: str) -> dict[str, Any] | None:
     return dict(row) if row else None
 
 
+def finish_challenge(conn: Any, row: dict[str, Any], attempt: dict[str, Any], user_id: Any, answers: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+    """Grade a challenge attempt, save it like any other activity and close the attempt.
+
+    Shared by the website and the WhatsApp bot so both rank attempts the same way."""
+    question_ids = list(row["question_ids"])
+    grade = grade_rows(fetch_grade_rows(conn, question_ids), question_ids, answers)
+    elapsed = int((datetime.now(timezone.utc) - attempt["started_at"]).total_seconds())
+    late = elapsed > row["time_limit_seconds"] + CHALLENGE_GRACE_SECONDS
+    duration = min(elapsed, row["time_limit_seconds"])
+    result = conn.execute(
+        """
+        insert into public.assessment_results
+          (user_id, assessment_type, title, correct_count, total_count, percentage, duration_seconds, metadata)
+        values (%s, 'challenge', %s, %s, %s, %s, %s, %s::jsonb)
+        returning id
+        """,
+        (user_id, f"Challenge: {row['title']}", grade["correct"], grade["total"], grade["percentage"], duration,
+         json.dumps({"challengeCode": row["code"], "domainSummary": grade["domain_summary"]})),
+    ).fetchone()
+    with conn.cursor() as cur:
+        cur.executemany(
+            """
+            insert into public.question_attempts (user_id, result_id, question_id, selected_answer, correct, activity_type)
+            values (%s, %s, %s, %s, %s, 'challenge')
+            """,
+            [(user_id, result["id"], d["question_id"], d["submitted_answer"], d["correct"]) for d in grade["details"]],
+        )
+    conn.execute(
+        """
+        update public.challenge_attempts
+        set submitted_at = now(), correct_count = %s, total_count = %s, duration_seconds = %s, late = %s, result_id = %s
+        where id = %s
+        """,
+        (grade["correct"], grade["total"], duration, late, result["id"], attempt["id"]),
+    )
+    return grade, late
+
+
 @app.route("/api/challenges", methods=["GET", "POST"])
 @require_auth
 def api_challenges():
@@ -1673,38 +1713,85 @@ def api_challenge_submit(code: str):
             return jsonify(error="Start the challenge before submitting."), 400
         if attempt["submitted_at"]:
             return jsonify(error="You have already submitted this challenge."), 409
-        question_ids = list(row["question_ids"])
-        grade = grade_rows(fetch_grade_rows(conn, question_ids), question_ids, answers)
-        elapsed = int((datetime.now(timezone.utc) - attempt["started_at"]).total_seconds())
-        late = elapsed > row["time_limit_seconds"] + CHALLENGE_GRACE_SECONDS
-        duration = min(elapsed, row["time_limit_seconds"])
-        result = conn.execute(
-            """
-            insert into public.assessment_results
-              (user_id, assessment_type, title, correct_count, total_count, percentage, duration_seconds, metadata)
-            values (%s, 'challenge', %s, %s, %s, %s, %s, %s::jsonb)
-            returning id
-            """,
-            (user_id, f"Challenge: {row['title']}", grade["correct"], grade["total"], grade["percentage"], duration,
-             json.dumps({"challengeCode": row["code"], "domainSummary": grade["domain_summary"]})),
-        ).fetchone()
-        with conn.cursor() as cur:
-            cur.executemany(
-                """
-                insert into public.question_attempts (user_id, result_id, question_id, selected_answer, correct, activity_type)
-                values (%s, %s, %s, %s, %s, 'challenge')
-                """,
-                [(user_id, result["id"], d["question_id"], d["submitted_answer"], d["correct"]) for d in grade["details"]],
-            )
-        conn.execute(
-            """
-            update public.challenge_attempts
-            set submitted_at = now(), correct_count = %s, total_count = %s, duration_seconds = %s, late = %s, result_id = %s
-            where id = %s
-            """,
-            (grade["correct"], grade["total"], duration, late, result["id"], attempt["id"]),
-        )
+        grade, late = finish_challenge(conn, row, attempt, user_id, answers)
         return jsonify(grade=grade, late=late, challenge=challenge_payload(conn, row, user_id))
+
+
+# ---------------------------------------------------------------------------
+# WhatsApp practice bot (see greenbook/whatsapp.py)
+# ---------------------------------------------------------------------------
+WHATSAPP_DISPLAY_NUMBER = re.sub(r"[^0-9]", "", os.environ.get("WHATSAPP_DISPLAY_NUMBER", ""))
+
+
+@app.get("/api/whatsapp/webhook")
+def api_whatsapp_verify():
+    if (
+        request.args.get("hub.mode") == "subscribe"
+        and whatsapp.VERIFY_TOKEN
+        and secrets.compare_digest(request.args.get("hub.verify_token", ""), whatsapp.VERIFY_TOKEN)
+    ):
+        return request.args.get("hub.challenge", ""), 200, {"Content-Type": "text/plain"}
+    return "Verification failed", 403
+
+
+@app.post("/api/whatsapp/webhook")
+def api_whatsapp_webhook():
+    raw = request.get_data()
+    if not whatsapp.valid_signature(raw, request.headers.get("X-Hub-Signature-256")):
+        return jsonify(error="Bad signature"), 403
+    if not whatsapp.configured():
+        return jsonify(ok=False, error="WhatsApp is not configured"), 200
+    try:
+        payload = json.loads(raw or b"{}")
+    except ValueError:
+        return jsonify(ok=False), 200
+    for message in whatsapp.incoming_messages(payload):
+        if not message["id"] or not message["phone"]:
+            continue
+        try:
+            with connection() as conn:
+                fresh = conn.execute(
+                    "insert into public.whatsapp_seen_messages (message_id) values (%s) on conflict do nothing returning message_id",
+                    (message["id"],),
+                ).fetchone()
+                if not fresh:
+                    continue
+                reply = whatsapp.Bot(conn, finish_challenge).handle(message["phone"], message["name"], message["text"])
+            whatsapp.send_text(message["phone"], reply)
+        except Exception:  # one bad message must not stop the rest, or make Meta retry forever
+            app.logger.exception("WhatsApp message failed")
+    # Always 200: Meta retries anything else, which would repeat replies.
+    return jsonify(ok=True), 200
+
+
+@app.route("/api/whatsapp/link", methods=["GET", "POST", "DELETE"])
+@require_auth
+def api_whatsapp_link():
+    _, profile = load_current_user()
+    with connection() as conn:
+        if request.method == "POST":
+            code = whatsapp.new_link_code(conn, profile["id"])
+            text = f"LINK {code}"
+            wa = f"https://wa.me/{WHATSAPP_DISPLAY_NUMBER}?text={text.replace(' ', '%20')}" if WHATSAPP_DISPLAY_NUMBER else None
+            return jsonify(code=code, expiresInMinutes=15, message=text, whatsappLink=wa,
+                           number=f"+{WHATSAPP_DISPLAY_NUMBER}" if WHATSAPP_DISPLAY_NUMBER else None)
+        if request.method == "DELETE":
+            conn.execute("update public.whatsapp_users set user_id = null, linked_at = null where user_id = %s", (profile["id"],))
+            return jsonify(ok=True)
+        row = conn.execute(
+            "select phone, linked_at, answered_count, correct_count from public.whatsapp_users where user_id = %s",
+            (profile["id"],),
+        ).fetchone()
+    return jsonify(
+        available=whatsapp.configured() and bool(WHATSAPP_DISPLAY_NUMBER),
+        number=f"+{WHATSAPP_DISPLAY_NUMBER}" if WHATSAPP_DISPLAY_NUMBER else None,
+        startLink=f"https://wa.me/{WHATSAPP_DISPLAY_NUMBER}?text=MENU" if WHATSAPP_DISPLAY_NUMBER else None,
+        linked=bool(row),
+        phone=("•••• " + row["phone"][-4:]) if row else None,
+        linkedAt=format_datetime(row["linked_at"]) if row else None,
+        answered=row["answered_count"] if row else 0,
+        correct=row["correct_count"] if row else 0,
+    )
 
 
 # Local Flask development serves public files. Vercel serves public/ through its CDN.

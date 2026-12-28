@@ -36,7 +36,7 @@ def main() -> None:
     public = ROOT / "public"
     for page in public.glob("*.html"):
         text = page.read_text(encoding="utf-8")
-        assert "@supabase/supabase-js@2" in text, f"Supabase client missing from {page.name}"
+        assert "static/js/vendor/supabase-" in text, f"Supabase client missing from {page.name}"
         for script in re.findall(r'src="(static/js/[^"]+)"', text):
             assert (public / script).is_file(), f"Missing {script} referenced by {page.name}"
     runtime_files = [

@@ -33,6 +33,23 @@ The original SQLite build is not modified by this package. Keep the earlier ZIP 
 - Results are saved like other activities, and wrong answers feed the Revisitor.
 - Needs `migrations/004_challenges.sql` (run `python scripts/migrate.py`, or paste that file into the Supabase SQL Editor).
 
+### WhatsApp practice bot (new)
+
+Students text GoldBook's WhatsApp number to practise with no laptop and very little data:
+`PRACTICE`, `PRACTICE MATH HARD`, `REVIEW` (questions they got wrong), a challenge code such as `CH-7KX2M9Q`, `SCORE`, `STOP`.
+Each message gets exactly one reply (verdict, short explanation and the next question together).
+A student links their phone from **Profile → Practise on WhatsApp**, which gives a code to send as `LINK 123456`; after that their WhatsApp answers count in the Revisitor and on challenge leaderboards.
+
+Setup (once):
+
+1. Run `migrations/005_whatsapp.sql` (or `python scripts/migrate.py`).
+2. At developers.facebook.com create an app with the WhatsApp use case. Add a phone number that is **not** already used in the WhatsApp app.
+3. In Business Settings → System users, create a system user and generate a permanent token with `whatsapp_business_messaging` and `whatsapp_business_management`.
+4. In Vercel add `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_APP_SECRET` (App settings → Basic), `WHATSAPP_VERIFY_TOKEN` (a long phrase you make up) and `WHATSAPP_DISPLAY_NUMBER` (e.g. `2348012345678`), then redeploy.
+5. In the app's WhatsApp → Configuration, set the callback URL to `https://YOUR-SITE/api/whatsapp/webhook`, paste the same verify token, and subscribe to the `messages` field.
+
+Costs: since 1 October 2026 Meta charges for replies after the first 1,000 service messages per number each month. The bot sends one reply per student message to keep within that.
+
 ### Educators
 
 - Protected educator role.
