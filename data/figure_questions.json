@@ -1,0 +1,8208 @@
+[
+ {
+  "question_id": "gbfig_a44b284c95c6",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Easy",
+  "passage": "The graph of a line in the xy-plane is shown.",
+  "prompt": "What is the slope of the line?",
+  "choice_a": "1/2",
+  "choice_b": "-1/2",
+  "choice_c": "2",
+  "choice_d": "3/2",
+  "correct_answer": "A",
+  "rationale": "The line passes through (0, 3) and (4, 5). Slope = (change in y)/(change in x) = (5 - 3)/(4 - 0) = 1/2.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -1.0
+      ],
+      [
+       8,
+       7.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": 3,
+     "label": "(0, 3)"
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "label": "(4, 5)"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_895c865e85fd",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Easy",
+  "passage": "The graph of a line in the xy-plane is shown.",
+  "prompt": "What is the slope of the line?",
+  "choice_a": "-1/3",
+  "choice_b": "3",
+  "choice_c": "4/3",
+  "choice_d": "1/3",
+  "correct_answer": "D",
+  "rationale": "The line passes through (0, -2) and (3, -1). Slope = (change in y)/(change in x) = (-1 + 2)/(3 - 0) = 1/3.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -4.666666666666667
+      ],
+      [
+       8,
+       0.6666666666666666
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": -2,
+     "label": "(0, -2)"
+    },
+    {
+     "x": 3,
+     "y": -1,
+     "label": "(3, -1)"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_1cb07338584d",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Easy",
+  "passage": "The graph of a line in the xy-plane is shown.",
+  "prompt": "What is the slope of the line?",
+  "choice_a": "-1/2",
+  "choice_b": "-2/3",
+  "choice_c": "-3/2",
+  "choice_d": "3/2",
+  "correct_answer": "C",
+  "rationale": "The line passes through (-4, 6) and (0, 0). Slope = (change in y)/(change in x) = (0 - 6)/(0 + 4) = -3/2.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       12.0
+      ],
+      [
+       8,
+       -12.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": -4,
+     "y": 6,
+     "label": "(-4, 6)"
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "label": "(0, 0)"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_5742ce5ac63c",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Medium",
+  "passage": "The graph of a line in the xy-plane is shown.",
+  "prompt": "What is the slope of the line?",
+  "choice_a": "-6",
+  "choice_b": "1/6",
+  "choice_c": "7",
+  "choice_d": "6",
+  "correct_answer": "D",
+  "rationale": "The line passes through (0, -3) and (1, 3). Slope = (change in y)/(change in x) = (3 + 3)/(1 - 0) = 6.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -51.0
+      ],
+      [
+       8,
+       45.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": -3,
+     "label": "(0, -3)"
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "label": "(1, 3)"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_97f4cf82fc5e",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Medium",
+  "passage": "The graph of a line in the xy-plane is shown.",
+  "prompt": "What is the slope of the line?",
+  "choice_a": "0",
+  "choice_b": "1",
+  "choice_c": "-1",
+  "choice_d": "2",
+  "correct_answer": "B",
+  "rationale": "The line passes through (-3, -5) and (0, -2). Slope = (change in y)/(change in x) = (-2 + 5)/(0 + 3) = 1.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -10.0
+      ],
+      [
+       8,
+       6.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": -3,
+     "y": -5,
+     "label": "(-3, -5)"
+    },
+    {
+     "x": 0,
+     "y": -2,
+     "label": "(0, -2)"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_e2a80fd48467",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Medium",
+  "passage": "The graph of a line in the xy-plane is shown.",
+  "prompt": "What is the slope of the line?",
+  "choice_a": "3/2",
+  "choice_b": "-2/3",
+  "choice_c": "2/3",
+  "choice_d": "5/3",
+  "correct_answer": "C",
+  "rationale": "The line passes through (-3, -4) and (3, 0). Slope = (change in y)/(change in x) = (0 + 4)/(3 + 3) = 2/3.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -7.333333333333333
+      ],
+      [
+       8,
+       3.3333333333333335
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": -3,
+     "y": -4,
+     "label": "(-3, -4)"
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": "(3, 0)"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_5287848a7246",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Medium",
+  "passage": "The graph of the linear function y = f(x) is shown.",
+  "prompt": "Which equation defines f?",
+  "choice_a": "y = -(3/2)x + 1",
+  "choice_b": "y = -(2/3)x",
+  "choice_c": "y = (3/2)x",
+  "choice_d": "y = -(3/2)x",
+  "correct_answer": "D",
+  "rationale": "The line crosses the y-axis at (0, 0), so the y-intercept is 0. From the marked points the slope is -3/2. So f(x) = -(3/2)x.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       12.0
+      ],
+      [
+       8,
+       -12.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "(0, 0)"
+    },
+    {
+     "x": -2,
+     "y": 3,
+     "label": "(-2, 3)"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_97e0e51d748b",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Medium",
+  "passage": "The graph of the linear function y = f(x) is shown.",
+  "prompt": "Which equation defines f?",
+  "choice_a": "y = -(1/3)x + 1",
+  "choice_b": "y = 3x + 1",
+  "choice_c": "y = -3x + 1",
+  "choice_d": "y = -3x - 1",
+  "correct_answer": "C",
+  "rationale": "The line crosses the y-axis at (0, 1), so the y-intercept is 1. From the marked points the slope is -3. So f(x) = -3x + 1.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       25.0
+      ],
+      [
+       8,
+       -23.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": 1,
+     "label": "(0, 1)"
+    },
+    {
+     "x": -2,
+     "y": 7,
+     "label": "(-2, 7)"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_d2ed87101add",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Medium",
+  "passage": "The graph of the linear function y = f(x) is shown.",
+  "prompt": "Which equation defines f?",
+  "choice_a": "y = -3x - 2",
+  "choice_b": "y = 3x - 2",
+  "choice_c": "y = (1/3)x - 2",
+  "choice_d": "y = 3x + 2",
+  "correct_answer": "B",
+  "rationale": "The line crosses the y-axis at (0, -2), so the y-intercept is -2. From the marked points the slope is 3. So f(x) = 3x - 2.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -26.0
+      ],
+      [
+       8,
+       22.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": -2,
+     "label": "(0, -2)"
+    },
+    {
+     "x": -1,
+     "y": -5,
+     "label": "(-1, -5)"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_7cb425710256",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Medium",
+  "passage": "The graph of the linear function y = f(x) is shown.",
+  "prompt": "Which equation defines f?",
+  "choice_a": "y = 2x + 5",
+  "choice_b": "y = 2x - 5",
+  "choice_c": "y = (1/2)x + 5",
+  "choice_d": "y = -2x + 5",
+  "correct_answer": "A",
+  "rationale": "The line crosses the y-axis at (0, 5), so the y-intercept is 5. From the marked points the slope is 2. So f(x) = 2x + 5.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -11.0
+      ],
+      [
+       8,
+       21.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": 5,
+     "label": "(0, 5)"
+    },
+    {
+     "x": -2,
+     "y": 1,
+     "label": "(-2, 1)"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_c1c0eae3a96b",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Hard",
+  "passage": "The graph of the linear function y = f(x) is shown.",
+  "prompt": "Which equation defines f?",
+  "choice_a": "y = -(1/2)x - 5",
+  "choice_b": "y = 2x - 5",
+  "choice_c": "y = -2x - 5",
+  "choice_d": "y = -2x + 5",
+  "correct_answer": "C",
+  "rationale": "The line crosses the y-axis at (0, -5), so the y-intercept is -5. From the marked points the slope is -2. So f(x) = -2x - 5.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       11.0
+      ],
+      [
+       8,
+       -21.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": -5,
+     "label": "(0, -5)"
+    },
+    {
+     "x": -2,
+     "y": -1,
+     "label": "(-2, -1)"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_9201b0ac9031",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Hard",
+  "passage": "The graph of the linear function y = f(x) is shown.",
+  "prompt": "Which equation defines f?",
+  "choice_a": "y = -4x + 2",
+  "choice_b": "y = 4x - 2",
+  "choice_c": "y = -(1/4)x - 2",
+  "choice_d": "y = -4x - 2",
+  "correct_answer": "D",
+  "rationale": "The line crosses the y-axis at (0, -2), so the y-intercept is -2. From the marked points the slope is -4. So f(x) = -4x - 2.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       30.0
+      ],
+      [
+       8,
+       -34.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": -2,
+     "label": "(0, -2)"
+    },
+    {
+     "x": -1,
+     "y": 2,
+     "label": "(-1, 2)"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_3cf256bd2f58",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Easy",
+  "passage": "The graph of y = f(x) is shown.",
+  "prompt": "What is the value of f(-3)?",
+  "choice_a": "2",
+  "choice_b": "-3",
+  "choice_c": "-2",
+  "choice_d": "-1",
+  "correct_answer": "C",
+  "rationale": "Find x = -3 on the graph and read the y-value: the line is at y = -2. Check with the equation y = x + 1: (-3) + 1 = -2.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -7.0
+      ],
+      [
+       8,
+       9.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": -4,
+     "y": -3
+    },
+    {
+     "x": -1,
+     "y": 0
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_694fb662fb16",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Easy",
+  "passage": "The graph of y = f(x) is shown.",
+  "prompt": "What is the value of f(-2)?",
+  "choice_a": "1",
+  "choice_b": "0",
+  "choice_c": "2",
+  "choice_d": "-1",
+  "correct_answer": "B",
+  "rationale": "Find x = -2 on the graph and read the y-value: the line is at y = 0. Check with the equation y = 2x + 4: 2(-2) + 4 = 0.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -12.0
+      ],
+      [
+       8,
+       20.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": 4
+    },
+    {
+     "x": 2,
+     "y": 8
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_cdfb3100b866",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Easy",
+  "passage": "The graph of y = f(x) is shown.",
+  "prompt": "What is the value of f(3)?",
+  "choice_a": "7",
+  "choice_b": "-6",
+  "choice_c": "6",
+  "choice_d": "5",
+  "correct_answer": "C",
+  "rationale": "Find x = 3 on the graph and read the y-value: the line is at y = 6. Check with the equation y = x + 3: (3) + 3 = 6.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -5.0
+      ],
+      [
+       8,
+       11.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": 3
+    },
+    {
+     "x": 4,
+     "y": 7
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_08388a903a3a",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Easy",
+  "passage": "The graph of y = f(x) is shown.",
+  "prompt": "What is the value of f(1)?",
+  "choice_a": "3",
+  "choice_b": "2",
+  "choice_c": "1",
+  "choice_d": "-2",
+  "correct_answer": "B",
+  "rationale": "Find x = 1 on the graph and read the y-value: the line is at y = 2. Check with the equation y = -x + 3: -(1) + 3 = 2.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       11.0
+      ],
+      [
+       8,
+       -5.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": -3,
+     "y": 6
+    },
+    {
+     "x": -1,
+     "y": 4
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_313575acf5bd",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Easy",
+  "passage": "The graph of y = f(x) is shown.",
+  "prompt": "What is the value of f(3)?",
+  "choice_a": "-4",
+  "choice_b": "-5",
+  "choice_c": "-6",
+  "choice_d": "5",
+  "correct_answer": "B",
+  "rationale": "Find x = 3 on the graph and read the y-value: the line is at y = -5. Check with the equation y = -2x + 1: -2(3) + 1 = -5.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       17.0
+      ],
+      [
+       8,
+       -15.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": -3,
+     "y": 7
+    },
+    {
+     "x": -2,
+     "y": 5
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_fa76371f562a",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Easy",
+  "passage": "The graph of y = f(x) is shown.",
+  "prompt": "What is the value of f(2)?",
+  "choice_a": "4",
+  "choice_b": "-4",
+  "choice_c": "-5",
+  "choice_d": "-3",
+  "correct_answer": "B",
+  "rationale": "Find x = 2 on the graph and read the y-value: the line is at y = -4. Check with the equation y = -x - 2: -(2) - 2 = -4.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       6.0
+      ],
+      [
+       8,
+       -10.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": -2
+    },
+    {
+     "x": 4,
+     "y": -6
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_bdc3d97a8f0c",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Systems of linear equations",
+  "difficulty": "Medium",
+  "passage": "The graphs of the equations y = x + 5 and y = 2x + 8 are shown.",
+  "prompt": "What is the solution (x, y) to the system of the two equations?",
+  "choice_a": "(3, 2)",
+  "choice_b": "(-3, -2)",
+  "choice_c": "(2, -3)",
+  "choice_d": "(-3, 2)",
+  "correct_answer": "D",
+  "rationale": "The solution is where the lines cross, (-3, 2). Check: (-3) + 5 = 2 and 2(-3) + 8 = 2.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -3.0
+      ],
+      [
+       8,
+       13.0
+      ]
+     ],
+     "label": "y = x + 5"
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -8.0
+      ],
+      [
+       8,
+       24.0
+      ]
+     ],
+     "label": "y = 2x + 8",
+     "dash": true
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_ca2b0613c467",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Systems of linear equations",
+  "difficulty": "Medium",
+  "passage": "The graphs of the equations y = 2x - 8 and y = x - 6 are shown.",
+  "prompt": "What is the solution (x, y) to the system of the two equations?",
+  "choice_a": "(2, -4)",
+  "choice_b": "(2, 4)",
+  "choice_c": "(-2, -4)",
+  "choice_d": "(-4, 2)",
+  "correct_answer": "A",
+  "rationale": "The solution is where the lines cross, (2, -4). Check: 2(2) - 8 = -4 and (2) - 6 = -4.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -24.0
+      ],
+      [
+       8,
+       8.0
+      ]
+     ],
+     "label": "y = 2x - 8"
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -14.0
+      ],
+      [
+       8,
+       2.0
+      ]
+     ],
+     "label": "y = x - 6",
+     "dash": true
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_0e0f21885ec3",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Systems of linear equations",
+  "difficulty": "Medium",
+  "passage": "The graphs of the equations y = 3x - 2 and y = 2x - 2 are shown.",
+  "prompt": "What is the solution (x, y) to the system of the two equations?",
+  "choice_a": "(-2, 0)",
+  "choice_b": "(0, -1)",
+  "choice_c": "(0, -2)",
+  "choice_d": "(0, 2)",
+  "correct_answer": "C",
+  "rationale": "The solution is where the lines cross, (0, -2). Check: 3(0) - 2 = -2 and 2(0) - 2 = -2.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -26.0
+      ],
+      [
+       8,
+       22.0
+      ]
+     ],
+     "label": "y = 3x - 2"
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -18.0
+      ],
+      [
+       8,
+       14.0
+      ]
+     ],
+     "label": "y = 2x - 2",
+     "dash": true
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_5b22fca3a24e",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Systems of linear equations",
+  "difficulty": "Medium",
+  "passage": "The graphs of the equations y = -x + 5 and y = -2x + 8 are shown.",
+  "prompt": "What is the solution (x, y) to the system of the two equations?",
+  "choice_a": "(-3, 2)",
+  "choice_b": "(3, 2)",
+  "choice_c": "(3, -2)",
+  "choice_d": "(2, 3)",
+  "correct_answer": "B",
+  "rationale": "The solution is where the lines cross, (3, 2). Check: -(3) + 5 = 2 and -2(3) + 8 = 2.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       13.0
+      ],
+      [
+       8,
+       -3.0
+      ]
+     ],
+     "label": "y = -x + 5"
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       24.0
+      ],
+      [
+       8,
+       -8.0
+      ]
+     ],
+     "label": "y = -2x + 8",
+     "dash": true
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_4d5bf4eaf26f",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Systems of linear equations",
+  "difficulty": "Medium",
+  "passage": "The graphs of the equations y = x - 4 and y = -(1/2)x - 4 are shown.",
+  "prompt": "What is the solution (x, y) to the system of the two equations?",
+  "choice_a": "(0, -3)",
+  "choice_b": "(0, -4)",
+  "choice_c": "(-4, 0)",
+  "choice_d": "(0, 4)",
+  "correct_answer": "B",
+  "rationale": "The solution is where the lines cross, (0, -4). Check: (0) - 4 = -4 and -1/2(0) - 4 = -4.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -12.0
+      ],
+      [
+       8,
+       4.0
+      ]
+     ],
+     "label": "y = x - 4"
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       0.0
+      ],
+      [
+       8,
+       -8.0
+      ]
+     ],
+     "label": "y = -(1/2)x - 4",
+     "dash": true
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_8961e05d0ea9",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Systems of linear equations",
+  "difficulty": "Hard",
+  "passage": "The graphs of the equations y = (1/2)x + 4 and y = x + 4 are shown.",
+  "prompt": "What is the solution (x, y) to the system of the two equations?",
+  "choice_a": "(4, 0)",
+  "choice_b": "(0, 5)",
+  "choice_c": "(0, 4)",
+  "choice_d": "(0, -4)",
+  "correct_answer": "C",
+  "rationale": "The solution is where the lines cross, (0, 4). Check: 1/2(0) + 4 = 4 and (0) + 4 = 4.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       0.0
+      ],
+      [
+       8,
+       8.0
+      ]
+     ],
+     "label": "y = (1/2)x + 4"
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -4.0
+      ],
+      [
+       8,
+       12.0
+      ]
+     ],
+     "label": "y = x + 4",
+     "dash": true
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_f71a4a7abc1c",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Systems of linear equations",
+  "difficulty": "Hard",
+  "passage": "The graphs of the equations y = -x - 5 and y = x - 1 are shown.",
+  "prompt": "What is the solution (x, y) to the system of the two equations?",
+  "choice_a": "(-2, 3)",
+  "choice_b": "(2, -3)",
+  "choice_c": "(-2, -3)",
+  "choice_d": "(-3, -2)",
+  "correct_answer": "C",
+  "rationale": "The solution is where the lines cross, (-2, -3). Check: -(-2) - 5 = -3 and (-2) - 1 = -3.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       3.0
+      ],
+      [
+       8,
+       -13.0
+      ]
+     ],
+     "label": "y = -x - 5"
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -9.0
+      ],
+      [
+       8,
+       7.0
+      ]
+     ],
+     "label": "y = x - 1",
+     "dash": true
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_2202437c4f8b",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Systems of linear equations",
+  "difficulty": "Hard",
+  "passage": "The graphs of the equations y = x and y = -x - 2 are shown.",
+  "prompt": "What is the solution (x, y) to the system of the two equations?",
+  "choice_a": "(-1, 1)",
+  "choice_b": "(-1, -1)",
+  "choice_c": "(1, -1)",
+  "choice_d": "(0, 0)",
+  "correct_answer": "B",
+  "rationale": "The solution is where the lines cross, (-1, -1). Check: (-1) = -1 and -(-1) - 2 = -1.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       -8.0
+      ],
+      [
+       8,
+       8.0
+      ]
+     ],
+     "label": "y = x"
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       -8,
+       6.0
+      ],
+      [
+       8,
+       -10.0
+      ]
+     ],
+     "label": "y = -x - 2",
+     "dash": true
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_81b1c6646372",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Easy",
+  "passage": "The table shows four values of x and their corresponding values of y for a linear relationship.",
+  "prompt": "Which equation represents this relationship?",
+  "choice_a": "y = 5x",
+  "choice_b": "y = 6x",
+  "choice_c": "y = -5x",
+  "choice_d": "y = x + 5",
+  "correct_answer": "A",
+  "rationale": "Each time x goes up by 1, y changes by 5, so the slope is 5. When x = 0, y = 0, so the y-intercept is 0 - 5(0) = 0.",
+  "figure": {
+   "type": "table",
+   "title": "Values of x and y",
+   "columns": [
+    "x",
+    "y"
+   ],
+   "rows": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "3",
+     "15"
+    ],
+    [
+     "5",
+     "25"
+    ],
+    [
+     "6",
+     "30"
+    ]
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_8c275229c981",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Easy",
+  "passage": "The table shows four values of x and their corresponding values of y for a linear relationship.",
+  "prompt": "Which equation represents this relationship?",
+  "choice_a": "y = -2x + 5",
+  "choice_b": "y = -2x - 5",
+  "choice_c": "y = 2x - 5",
+  "choice_d": "y = -5x - 2",
+  "correct_answer": "B",
+  "rationale": "Each time x goes up by 1, y changes by -2, so the slope is -2. When x = 1, y = -7, so the y-intercept is -7 + 2(1) = -5.",
+  "figure": {
+   "type": "table",
+   "title": "Values of x and y",
+   "columns": [
+    "x",
+    "y"
+   ],
+   "rows": [
+    [
+     "1",
+     "-7"
+    ],
+    [
+     "2",
+     "-9"
+    ],
+    [
+     "4",
+     "-13"
+    ],
+    [
+     "5",
+     "-15"
+    ]
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_4cfd725fde98",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Easy",
+  "passage": "The table shows four values of x and their corresponding values of y for a linear relationship.",
+  "prompt": "Which equation represents this relationship?",
+  "choice_a": "y = 6x - 3",
+  "choice_b": "y = -3x + 6",
+  "choice_c": "y = 3x + 6",
+  "choice_d": "y = -3x - 6",
+  "correct_answer": "B",
+  "rationale": "Each time x goes up by 1, y changes by -3, so the slope is -3. When x = 0, y = 6, so the y-intercept is 6 + 3(0) = 6.",
+  "figure": {
+   "type": "table",
+   "title": "Values of x and y",
+   "columns": [
+    "x",
+    "y"
+   ],
+   "rows": [
+    [
+     "0",
+     "6"
+    ],
+    [
+     "1",
+     "3"
+    ],
+    [
+     "3",
+     "-3"
+    ],
+    [
+     "6",
+     "-12"
+    ]
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_ceb68a5ed67f",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Easy",
+  "passage": "The table shows four values of x and their corresponding values of y for a linear relationship.",
+  "prompt": "Which equation represents this relationship?",
+  "choice_a": "y = -6x + 4",
+  "choice_b": "y = -4x - 6",
+  "choice_c": "y = 4x + 6",
+  "choice_d": "y = 4x - 6",
+  "correct_answer": "D",
+  "rationale": "Each time x goes up by 1, y changes by 4, so the slope is 4. When x = 0, y = -6, so the y-intercept is -6 - 4(0) = -6.",
+  "figure": {
+   "type": "table",
+   "title": "Values of x and y",
+   "columns": [
+    "x",
+    "y"
+   ],
+   "rows": [
+    [
+     "0",
+     "-6"
+    ],
+    [
+     "1",
+     "-2"
+    ],
+    [
+     "4",
+     "10"
+    ],
+    [
+     "6",
+     "18"
+    ]
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_b24e85ffabd5",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Medium",
+  "passage": "The table shows four values of x and their corresponding values of y for a linear relationship.",
+  "prompt": "Which equation represents this relationship?",
+  "choice_a": "y = x - 2",
+  "choice_b": "y = 2x + 1",
+  "choice_c": "y = -2x + 1",
+  "choice_d": "y = -2x - 1",
+  "correct_answer": "C",
+  "rationale": "Each time x goes up by 1, y changes by -2, so the slope is -2. When x = 2, y = -3, so the y-intercept is -3 + 2(2) = 1.",
+  "figure": {
+   "type": "table",
+   "title": "Values of x and y",
+   "columns": [
+    "x",
+    "y"
+   ],
+   "rows": [
+    [
+     "2",
+     "-3"
+    ],
+    [
+     "3",
+     "-5"
+    ],
+    [
+     "4",
+     "-7"
+    ],
+    [
+     "6",
+     "-11"
+    ]
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_707f5d12d96e",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Medium",
+  "passage": "The table shows four values of x and their corresponding values of y for a linear relationship.",
+  "prompt": "Which equation represents this relationship?",
+  "choice_a": "y = x + 5",
+  "choice_b": "y = -5x",
+  "choice_c": "y = 6x",
+  "choice_d": "y = 5x",
+  "correct_answer": "D",
+  "rationale": "Each time x goes up by 1, y changes by 5, so the slope is 5. When x = 0, y = 0, so the y-intercept is 0 - 5(0) = 0.",
+  "figure": {
+   "type": "table",
+   "title": "Values of x and y",
+   "columns": [
+    "x",
+    "y"
+   ],
+   "rows": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "5"
+    ],
+    [
+     "4",
+     "20"
+    ],
+    [
+     "6",
+     "30"
+    ]
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_191a55b731f3",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Medium",
+  "passage": "The table shows four values of x and their corresponding values of y for a linear relationship.",
+  "prompt": "Which equation represents this relationship?",
+  "choice_a": "y = 3x - 4",
+  "choice_b": "y = -3x + 4",
+  "choice_c": "y = -4x - 3",
+  "choice_d": "y = -3x - 4",
+  "correct_answer": "D",
+  "rationale": "Each time x goes up by 1, y changes by -3, so the slope is -3. When x = 1, y = -7, so the y-intercept is -7 + 3(1) = -4.",
+  "figure": {
+   "type": "table",
+   "title": "Values of x and y",
+   "columns": [
+    "x",
+    "y"
+   ],
+   "rows": [
+    [
+     "1",
+     "-7"
+    ],
+    [
+     "4",
+     "-16"
+    ],
+    [
+     "5",
+     "-19"
+    ],
+    [
+     "6",
+     "-22"
+    ]
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_cf9a1fc914ee",
+  "test": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Medium",
+  "passage": "The table shows four values of x and their corresponding values of y for a linear relationship.",
+  "prompt": "Which equation represents this relationship?",
+  "choice_a": "y = 2x - 5",
+  "choice_b": "y = 2x + 5",
+  "choice_c": "y = -2x - 5",
+  "choice_d": "y = -5x + 2",
+  "correct_answer": "A",
+  "rationale": "Each time x goes up by 1, y changes by 2, so the slope is 2. When x = 0, y = -5, so the y-intercept is -5 - 2(0) = -5.",
+  "figure": {
+   "type": "table",
+   "title": "Values of x and y",
+   "columns": [
+    "x",
+    "y"
+   ],
+   "rows": [
+    [
+     "0",
+     "-5"
+    ],
+    [
+     "1",
+     "-3"
+    ],
+    [
+     "2",
+     "-1"
+    ],
+    [
+     "5",
+     "5"
+    ]
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_b4f000ef595d",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Nonlinear functions",
+  "difficulty": "Easy",
+  "passage": "The graph of the quadratic function y = f(x) is shown.",
+  "prompt": "What are the coordinates of the vertex of the graph?",
+  "choice_a": "(4, -1)",
+  "choice_b": "(-4, -1)",
+  "choice_c": "(-1, -4)",
+  "choice_d": "(-4, 1)",
+  "correct_answer": "B",
+  "rationale": "The vertex is the lowest point of the parabola, at (-4, -1).",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       -8,
+       7.0
+      ],
+      [
+       -7.75,
+       6.031
+      ],
+      [
+       -7.5,
+       5.125
+      ],
+      [
+       -7.25,
+       4.281
+      ],
+      [
+       -7.0,
+       3.5
+      ],
+      [
+       -6.75,
+       2.781
+      ],
+      [
+       -6.5,
+       2.125
+      ],
+      [
+       -6.25,
+       1.531
+      ],
+      [
+       -6.0,
+       1.0
+      ],
+      [
+       -5.75,
+       0.531
+      ],
+      [
+       -5.5,
+       0.125
+      ],
+      [
+       -5.25,
+       -0.219
+      ],
+      [
+       -5.0,
+       -0.5
+      ],
+      [
+       -4.75,
+       -0.719
+      ],
+      [
+       -4.5,
+       -0.875
+      ],
+      [
+       -4.25,
+       -0.969
+      ],
+      [
+       -4.0,
+       -1.0
+      ],
+      [
+       -3.75,
+       -0.969
+      ],
+      [
+       -3.5,
+       -0.875
+      ],
+      [
+       -3.25,
+       -0.719
+      ],
+      [
+       -3.0,
+       -0.5
+      ],
+      [
+       -2.75,
+       -0.219
+      ],
+      [
+       -2.5,
+       0.125
+      ],
+      [
+       -2.25,
+       0.531
+      ],
+      [
+       -2.0,
+       1.0
+      ],
+      [
+       -1.75,
+       1.531
+      ],
+      [
+       -1.5,
+       2.125
+      ],
+      [
+       -1.25,
+       2.781
+      ],
+      [
+       -1.0,
+       3.5
+      ],
+      [
+       -0.75,
+       4.281
+      ],
+      [
+       -0.5,
+       5.125
+      ],
+      [
+       -0.25,
+       6.031
+      ],
+      [
+       0.0,
+       7.0
+      ],
+      [
+       0.25,
+       8.031
+      ],
+      [
+       0.5,
+       9.125
+      ],
+      [
+       0.75,
+       10.281
+      ],
+      [
+       1.0,
+       11.5
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": -4,
+     "y": -1
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_f321d82355de",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Nonlinear functions",
+  "difficulty": "Easy",
+  "passage": "The graph of the quadratic function y = f(x) is shown.",
+  "prompt": "What are the coordinates of the vertex of the graph?",
+  "choice_a": "(-1, 0)",
+  "choice_b": "(1, 0)",
+  "choice_c": "(0, -1)",
+  "choice_d": "(-1, 1)",
+  "correct_answer": "A",
+  "rationale": "The vertex is the highest point of the parabola, at (-1, 0).",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       -3.25,
+       -10.125
+      ],
+      [
+       -3.0,
+       -8.0
+      ],
+      [
+       -2.75,
+       -6.125
+      ],
+      [
+       -2.5,
+       -4.5
+      ],
+      [
+       -2.25,
+       -3.125
+      ],
+      [
+       -2.0,
+       -2.0
+      ],
+      [
+       -1.75,
+       -1.125
+      ],
+      [
+       -1.5,
+       -0.5
+      ],
+      [
+       -1.25,
+       -0.125
+      ],
+      [
+       -1.0,
+       0.0
+      ],
+      [
+       -0.75,
+       -0.125
+      ],
+      [
+       -0.5,
+       -0.5
+      ],
+      [
+       -0.25,
+       -1.125
+      ],
+      [
+       0.0,
+       -2.0
+      ],
+      [
+       0.25,
+       -3.125
+      ],
+      [
+       0.5,
+       -4.5
+      ],
+      [
+       0.75,
+       -6.125
+      ],
+      [
+       1.0,
+       -8.0
+      ],
+      [
+       1.25,
+       -10.125
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": -1,
+     "y": 0
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_20f38d14180f",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Nonlinear functions",
+  "difficulty": "Easy",
+  "passage": "The graph of the quadratic function y = f(x) is shown.",
+  "prompt": "What are the coordinates of the vertex of the graph?",
+  "choice_a": "(-3, 1)",
+  "choice_b": "(-3, -1)",
+  "choice_c": "(1, -3)",
+  "choice_d": "(3, 1)",
+  "correct_answer": "A",
+  "rationale": "The vertex is the highest point of the parabola, at (-3, 1).",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       -6.5,
+       -11.25
+      ],
+      [
+       -6.25,
+       -9.562
+      ],
+      [
+       -6.0,
+       -8.0
+      ],
+      [
+       -5.75,
+       -6.562
+      ],
+      [
+       -5.5,
+       -5.25
+      ],
+      [
+       -5.25,
+       -4.062
+      ],
+      [
+       -5.0,
+       -3.0
+      ],
+      [
+       -4.75,
+       -2.062
+      ],
+      [
+       -4.5,
+       -1.25
+      ],
+      [
+       -4.25,
+       -0.562
+      ],
+      [
+       -4.0,
+       0.0
+      ],
+      [
+       -3.75,
+       0.438
+      ],
+      [
+       -3.5,
+       0.75
+      ],
+      [
+       -3.25,
+       0.938
+      ],
+      [
+       -3.0,
+       1.0
+      ],
+      [
+       -2.75,
+       0.938
+      ],
+      [
+       -2.5,
+       0.75
+      ],
+      [
+       -2.25,
+       0.438
+      ],
+      [
+       -2.0,
+       0.0
+      ],
+      [
+       -1.75,
+       -0.562
+      ],
+      [
+       -1.5,
+       -1.25
+      ],
+      [
+       -1.25,
+       -2.062
+      ],
+      [
+       -1.0,
+       -3.0
+      ],
+      [
+       -0.75,
+       -4.062
+      ],
+      [
+       -0.5,
+       -5.25
+      ],
+      [
+       -0.25,
+       -6.562
+      ],
+      [
+       0.0,
+       -8.0
+      ],
+      [
+       0.25,
+       -9.562
+      ],
+      [
+       0.5,
+       -11.25
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": -3,
+     "y": 1
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_cddc1c3517e5",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Nonlinear functions",
+  "difficulty": "Medium",
+  "passage": "The graph of the quadratic function y = f(x) is shown.",
+  "prompt": "What are the coordinates of the vertex of the graph?",
+  "choice_a": "(-3, 1)",
+  "choice_b": "(-3, -1)",
+  "choice_c": "(3, 1)",
+  "choice_d": "(1, -3)",
+  "correct_answer": "A",
+  "rationale": "The vertex is the highest point of the parabola, at (-3, 1).",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       -6.5,
+       -11.25
+      ],
+      [
+       -6.25,
+       -9.562
+      ],
+      [
+       -6.0,
+       -8.0
+      ],
+      [
+       -5.75,
+       -6.562
+      ],
+      [
+       -5.5,
+       -5.25
+      ],
+      [
+       -5.25,
+       -4.062
+      ],
+      [
+       -5.0,
+       -3.0
+      ],
+      [
+       -4.75,
+       -2.062
+      ],
+      [
+       -4.5,
+       -1.25
+      ],
+      [
+       -4.25,
+       -0.562
+      ],
+      [
+       -4.0,
+       0.0
+      ],
+      [
+       -3.75,
+       0.438
+      ],
+      [
+       -3.5,
+       0.75
+      ],
+      [
+       -3.25,
+       0.938
+      ],
+      [
+       -3.0,
+       1.0
+      ],
+      [
+       -2.75,
+       0.938
+      ],
+      [
+       -2.5,
+       0.75
+      ],
+      [
+       -2.25,
+       0.438
+      ],
+      [
+       -2.0,
+       0.0
+      ],
+      [
+       -1.75,
+       -0.562
+      ],
+      [
+       -1.5,
+       -1.25
+      ],
+      [
+       -1.25,
+       -2.062
+      ],
+      [
+       -1.0,
+       -3.0
+      ],
+      [
+       -0.75,
+       -4.062
+      ],
+      [
+       -0.5,
+       -5.25
+      ],
+      [
+       -0.25,
+       -6.562
+      ],
+      [
+       0.0,
+       -8.0
+      ],
+      [
+       0.25,
+       -9.562
+      ],
+      [
+       0.5,
+       -11.25
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": -3,
+     "y": 1
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_4d0ce006414f",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Nonlinear functions",
+  "difficulty": "Medium",
+  "passage": "The graph of the quadratic function y = f(x) is shown.",
+  "prompt": "What are the coordinates of the vertex of the graph?",
+  "choice_a": "(1, -4)",
+  "choice_b": "(-1, -4)",
+  "choice_c": "(1, 4)",
+  "choice_d": "(-4, 1)",
+  "correct_answer": "A",
+  "rationale": "The vertex is the lowest point of the parabola, at (1, -4).",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       -1.75,
+       11.125
+      ],
+      [
+       -1.5,
+       8.5
+      ],
+      [
+       -1.25,
+       6.125
+      ],
+      [
+       -1.0,
+       4.0
+      ],
+      [
+       -0.75,
+       2.125
+      ],
+      [
+       -0.5,
+       0.5
+      ],
+      [
+       -0.25,
+       -0.875
+      ],
+      [
+       0.0,
+       -2.0
+      ],
+      [
+       0.25,
+       -2.875
+      ],
+      [
+       0.5,
+       -3.5
+      ],
+      [
+       0.75,
+       -3.875
+      ],
+      [
+       1.0,
+       -4.0
+      ],
+      [
+       1.25,
+       -3.875
+      ],
+      [
+       1.5,
+       -3.5
+      ],
+      [
+       1.75,
+       -2.875
+      ],
+      [
+       2.0,
+       -2.0
+      ],
+      [
+       2.25,
+       -0.875
+      ],
+      [
+       2.5,
+       0.5
+      ],
+      [
+       2.75,
+       2.125
+      ],
+      [
+       3.0,
+       4.0
+      ],
+      [
+       3.25,
+       6.125
+      ],
+      [
+       3.5,
+       8.5
+      ],
+      [
+       3.75,
+       11.125
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 1,
+     "y": -4
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_3d2ffd80191e",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Nonlinear functions",
+  "difficulty": "Medium",
+  "passage": "The graph of y = g(x) is shown in the xy-plane.",
+  "prompt": "What is the sum of the x-coordinates of the x-intercepts of the graph?",
+  "choice_a": "6",
+  "choice_b": "-6",
+  "choice_c": "8",
+  "choice_d": "2",
+  "correct_answer": "A",
+  "rationale": "The graph crosses the x-axis at x = 2 and x = 4. Their sum is 2 + 4 = 6.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       -0.5,
+       11.25
+      ],
+      [
+       -0.25,
+       9.562
+      ],
+      [
+       0.0,
+       8.0
+      ],
+      [
+       0.25,
+       6.562
+      ],
+      [
+       0.5,
+       5.25
+      ],
+      [
+       0.75,
+       4.062
+      ],
+      [
+       1.0,
+       3.0
+      ],
+      [
+       1.25,
+       2.062
+      ],
+      [
+       1.5,
+       1.25
+      ],
+      [
+       1.75,
+       0.562
+      ],
+      [
+       2.0,
+       -0.0
+      ],
+      [
+       2.25,
+       -0.438
+      ],
+      [
+       2.5,
+       -0.75
+      ],
+      [
+       2.75,
+       -0.938
+      ],
+      [
+       3.0,
+       -1.0
+      ],
+      [
+       3.25,
+       -0.938
+      ],
+      [
+       3.5,
+       -0.75
+      ],
+      [
+       3.75,
+       -0.438
+      ],
+      [
+       4.0,
+       0.0
+      ],
+      [
+       4.25,
+       0.562
+      ],
+      [
+       4.5,
+       1.25
+      ],
+      [
+       4.75,
+       2.062
+      ],
+      [
+       5.0,
+       3.0
+      ],
+      [
+       5.25,
+       4.062
+      ],
+      [
+       5.5,
+       5.25
+      ],
+      [
+       5.75,
+       6.562
+      ],
+      [
+       6.0,
+       8.0
+      ],
+      [
+       6.25,
+       9.562
+      ],
+      [
+       6.5,
+       11.25
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 4,
+     "y": 0
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_0834e29e744e",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Nonlinear functions",
+  "difficulty": "Medium",
+  "passage": "The graph of y = g(x) is shown in the xy-plane.",
+  "prompt": "What is the sum of the x-coordinates of the x-intercepts of the graph?",
+  "choice_a": "1",
+  "choice_b": "0",
+  "choice_c": "10",
+  "choice_d": "-25",
+  "correct_answer": "B",
+  "rationale": "The graph crosses the x-axis at x = -5 and x = 5. Their sum is -5 + 5 = 0.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       -7.0,
+       12.0
+      ],
+      [
+       -6.75,
+       10.281
+      ],
+      [
+       -6.5,
+       8.625
+      ],
+      [
+       -6.25,
+       7.031
+      ],
+      [
+       -6.0,
+       5.5
+      ],
+      [
+       -5.75,
+       4.031
+      ],
+      [
+       -5.5,
+       2.625
+      ],
+      [
+       -5.25,
+       1.281
+      ],
+      [
+       -5.0,
+       -0.0
+      ],
+      [
+       -4.75,
+       -1.219
+      ],
+      [
+       -4.5,
+       -2.375
+      ],
+      [
+       -4.25,
+       -3.469
+      ],
+      [
+       -4.0,
+       -4.5
+      ],
+      [
+       -3.75,
+       -5.469
+      ],
+      [
+       -3.5,
+       -6.375
+      ],
+      [
+       -3.25,
+       -7.219
+      ],
+      [
+       -3.0,
+       -8.0
+      ],
+      [
+       -2.75,
+       -8.719
+      ],
+      [
+       -2.5,
+       -9.375
+      ],
+      [
+       -2.25,
+       -9.969
+      ],
+      [
+       -2.0,
+       -10.5
+      ],
+      [
+       -1.75,
+       -10.969
+      ],
+      [
+       -1.5,
+       -11.375
+      ],
+      [
+       -1.25,
+       -11.719
+      ],
+      [
+       -1.0,
+       -12.0
+      ],
+      [
+       1.0,
+       -12.0
+      ],
+      [
+       1.25,
+       -11.719
+      ],
+      [
+       1.5,
+       -11.375
+      ],
+      [
+       1.75,
+       -10.969
+      ],
+      [
+       2.0,
+       -10.5
+      ],
+      [
+       2.25,
+       -9.969
+      ],
+      [
+       2.5,
+       -9.375
+      ],
+      [
+       2.75,
+       -8.719
+      ],
+      [
+       3.0,
+       -8.0
+      ],
+      [
+       3.25,
+       -7.219
+      ],
+      [
+       3.5,
+       -6.375
+      ],
+      [
+       3.75,
+       -5.469
+      ],
+      [
+       4.0,
+       -4.5
+      ],
+      [
+       4.25,
+       -3.469
+      ],
+      [
+       4.5,
+       -2.375
+      ],
+      [
+       4.75,
+       -1.219
+      ],
+      [
+       5.0,
+       0.0
+      ],
+      [
+       5.25,
+       1.281
+      ],
+      [
+       5.5,
+       2.625
+      ],
+      [
+       5.75,
+       4.031
+      ],
+      [
+       6.0,
+       5.5
+      ],
+      [
+       6.25,
+       7.031
+      ],
+      [
+       6.5,
+       8.625
+      ],
+      [
+       6.75,
+       10.281
+      ],
+      [
+       7.0,
+       12.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": -5,
+     "y": 0
+    },
+    {
+     "x": 5,
+     "y": 0
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_058bd7e3a831",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Nonlinear functions",
+  "difficulty": "Medium",
+  "passage": "The graph of y = g(x) is shown in the xy-plane.",
+  "prompt": "What is the sum of the x-coordinates of the x-intercepts of the graph?",
+  "choice_a": "-5",
+  "choice_b": "5",
+  "choice_c": "1",
+  "choice_d": "6",
+  "correct_answer": "B",
+  "rationale": "The graph crosses the x-axis at x = 2 and x = 3. Their sum is 2 + 3 = 5.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       -1.0,
+       -12.0
+      ],
+      [
+       -0.75,
+       -10.312
+      ],
+      [
+       -0.5,
+       -8.75
+      ],
+      [
+       -0.25,
+       -7.312
+      ],
+      [
+       0.0,
+       -6.0
+      ],
+      [
+       0.25,
+       -4.812
+      ],
+      [
+       0.5,
+       -3.75
+      ],
+      [
+       0.75,
+       -2.812
+      ],
+      [
+       1.0,
+       -2.0
+      ],
+      [
+       1.25,
+       -1.312
+      ],
+      [
+       1.5,
+       -0.75
+      ],
+      [
+       1.75,
+       -0.312
+      ],
+      [
+       2.0,
+       0.0
+      ],
+      [
+       2.25,
+       0.188
+      ],
+      [
+       2.5,
+       0.25
+      ],
+      [
+       2.75,
+       0.188
+      ],
+      [
+       3.0,
+       -0.0
+      ],
+      [
+       3.25,
+       -0.312
+      ],
+      [
+       3.5,
+       -0.75
+      ],
+      [
+       3.75,
+       -1.312
+      ],
+      [
+       4.0,
+       -2.0
+      ],
+      [
+       4.25,
+       -2.812
+      ],
+      [
+       4.5,
+       -3.75
+      ],
+      [
+       4.75,
+       -4.812
+      ],
+      [
+       5.0,
+       -6.0
+      ],
+      [
+       5.25,
+       -7.312
+      ],
+      [
+       5.5,
+       -8.75
+      ],
+      [
+       5.75,
+       -10.312
+      ],
+      [
+       6.0,
+       -12.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 0
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_a32151e18001",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Nonlinear functions",
+  "difficulty": "Medium",
+  "passage": "The graph of y = g(x) is shown in the xy-plane.",
+  "prompt": "What is the sum of the x-coordinates of the x-intercepts of the graph?",
+  "choice_a": "6",
+  "choice_b": "-4",
+  "choice_c": "-5",
+  "choice_d": "4",
+  "correct_answer": "D",
+  "rationale": "The graph crosses the x-axis at x = -1 and x = 5. Their sum is -1 + 5 = 4.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       -2.5,
+       11.25
+      ],
+      [
+       -2.25,
+       9.062
+      ],
+      [
+       -2.0,
+       7.0
+      ],
+      [
+       -1.75,
+       5.062
+      ],
+      [
+       -1.5,
+       3.25
+      ],
+      [
+       -1.25,
+       1.562
+      ],
+      [
+       -1.0,
+       -0.0
+      ],
+      [
+       -0.75,
+       -1.438
+      ],
+      [
+       -0.5,
+       -2.75
+      ],
+      [
+       -0.25,
+       -3.938
+      ],
+      [
+       0.0,
+       -5.0
+      ],
+      [
+       0.25,
+       -5.938
+      ],
+      [
+       0.5,
+       -6.75
+      ],
+      [
+       0.75,
+       -7.438
+      ],
+      [
+       1.0,
+       -8.0
+      ],
+      [
+       1.25,
+       -8.438
+      ],
+      [
+       1.5,
+       -8.75
+      ],
+      [
+       1.75,
+       -8.938
+      ],
+      [
+       2.0,
+       -9.0
+      ],
+      [
+       2.25,
+       -8.938
+      ],
+      [
+       2.5,
+       -8.75
+      ],
+      [
+       2.75,
+       -8.438
+      ],
+      [
+       3.0,
+       -8.0
+      ],
+      [
+       3.25,
+       -7.438
+      ],
+      [
+       3.5,
+       -6.75
+      ],
+      [
+       3.75,
+       -5.938
+      ],
+      [
+       4.0,
+       -5.0
+      ],
+      [
+       4.25,
+       -3.938
+      ],
+      [
+       4.5,
+       -2.75
+      ],
+      [
+       4.75,
+       -1.438
+      ],
+      [
+       5.0,
+       0.0
+      ],
+      [
+       5.25,
+       1.562
+      ],
+      [
+       5.5,
+       3.25
+      ],
+      [
+       5.75,
+       5.062
+      ],
+      [
+       6.0,
+       7.0
+      ],
+      [
+       6.25,
+       9.062
+      ],
+      [
+       6.5,
+       11.25
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": -1,
+     "y": 0
+    },
+    {
+     "x": 5,
+     "y": 0
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_013809e55c38",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Nonlinear functions",
+  "difficulty": "Medium",
+  "passage": "The graph of y = g(x) is shown in the xy-plane.",
+  "prompt": "What is the sum of the x-coordinates of the x-intercepts of the graph?",
+  "choice_a": "2",
+  "choice_b": "1",
+  "choice_c": "-1",
+  "choice_d": "0",
+  "correct_answer": "D",
+  "rationale": "The graph crosses the x-axis at x = -1 and x = 1. Their sum is -1 + 1 = 0.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       -3.5,
+       11.25
+      ],
+      [
+       -3.25,
+       9.562
+      ],
+      [
+       -3.0,
+       8.0
+      ],
+      [
+       -2.75,
+       6.562
+      ],
+      [
+       -2.5,
+       5.25
+      ],
+      [
+       -2.25,
+       4.062
+      ],
+      [
+       -2.0,
+       3.0
+      ],
+      [
+       -1.75,
+       2.062
+      ],
+      [
+       -1.5,
+       1.25
+      ],
+      [
+       -1.25,
+       0.562
+      ],
+      [
+       -1.0,
+       -0.0
+      ],
+      [
+       -0.75,
+       -0.438
+      ],
+      [
+       -0.5,
+       -0.75
+      ],
+      [
+       -0.25,
+       -0.938
+      ],
+      [
+       0.0,
+       -1.0
+      ],
+      [
+       0.25,
+       -0.938
+      ],
+      [
+       0.5,
+       -0.75
+      ],
+      [
+       0.75,
+       -0.438
+      ],
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.25,
+       0.562
+      ],
+      [
+       1.5,
+       1.25
+      ],
+      [
+       1.75,
+       2.062
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       2.25,
+       4.062
+      ],
+      [
+       2.5,
+       5.25
+      ],
+      [
+       2.75,
+       6.562
+      ],
+      [
+       3.0,
+       8.0
+      ],
+      [
+       3.25,
+       9.562
+      ],
+      [
+       3.5,
+       11.25
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": -1,
+     "y": 0
+    },
+    {
+     "x": 1,
+     "y": 0
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_a994e9a4717c",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Nonlinear functions",
+  "difficulty": "Easy",
+  "passage": "The graph of y = f(x), where f is a quadratic function, is shown.",
+  "prompt": "What is the value of f(0)?",
+  "choice_a": "-6",
+  "choice_b": "-2",
+  "choice_c": "6",
+  "choice_d": "7",
+  "correct_answer": "C",
+  "rationale": "f(0) is the y-value where the graph crosses the y-axis. The parabola crosses at (0, 6), so f(0) = 6.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       -4.5,
+       10.5
+      ],
+      [
+       -4.25,
+       8.125
+      ],
+      [
+       -4.0,
+       6.0
+      ],
+      [
+       -3.75,
+       4.125
+      ],
+      [
+       -3.5,
+       2.5
+      ],
+      [
+       -3.25,
+       1.125
+      ],
+      [
+       -3.0,
+       0.0
+      ],
+      [
+       -2.75,
+       -0.875
+      ],
+      [
+       -2.5,
+       -1.5
+      ],
+      [
+       -2.25,
+       -1.875
+      ],
+      [
+       -2.0,
+       -2.0
+      ],
+      [
+       -1.75,
+       -1.875
+      ],
+      [
+       -1.5,
+       -1.5
+      ],
+      [
+       -1.25,
+       -0.875
+      ],
+      [
+       -1.0,
+       0.0
+      ],
+      [
+       -0.75,
+       1.125
+      ],
+      [
+       -0.5,
+       2.5
+      ],
+      [
+       -0.25,
+       4.125
+      ],
+      [
+       0.0,
+       6.0
+      ],
+      [
+       0.25,
+       8.125
+      ],
+      [
+       0.5,
+       10.5
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": 6
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_970bb75b9b9a",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Nonlinear functions",
+  "difficulty": "Easy",
+  "passage": "The graph of y = f(x), where f is a quadratic function, is shown.",
+  "prompt": "What is the value of f(0)?",
+  "choice_a": "3",
+  "choice_b": "0",
+  "choice_c": "-1",
+  "choice_d": "1",
+  "correct_answer": "B",
+  "rationale": "f(0) is the y-value where the graph crosses the y-axis. The parabola crosses at (0, 0), so f(0) = 0.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       -3.25,
+       10.562
+      ],
+      [
+       -3.0,
+       9.0
+      ],
+      [
+       -2.75,
+       7.562
+      ],
+      [
+       -2.5,
+       6.25
+      ],
+      [
+       -2.25,
+       5.062
+      ],
+      [
+       -2.0,
+       4.0
+      ],
+      [
+       -1.75,
+       3.062
+      ],
+      [
+       -1.5,
+       2.25
+      ],
+      [
+       -1.25,
+       1.562
+      ],
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       -0.75,
+       0.562
+      ],
+      [
+       -0.5,
+       0.25
+      ],
+      [
+       -0.25,
+       0.062
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.25,
+       0.062
+      ],
+      [
+       0.5,
+       0.25
+      ],
+      [
+       0.75,
+       0.562
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.25,
+       1.562
+      ],
+      [
+       1.5,
+       2.25
+      ],
+      [
+       1.75,
+       3.062
+      ],
+      [
+       2.0,
+       4.0
+      ],
+      [
+       2.25,
+       5.062
+      ],
+      [
+       2.5,
+       6.25
+      ],
+      [
+       2.75,
+       7.562
+      ],
+      [
+       3.0,
+       9.0
+      ],
+      [
+       3.25,
+       10.562
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": 0
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_95c8a29740a9",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Nonlinear functions",
+  "difficulty": "Easy",
+  "passage": "The graph of y = f(x), where f is a quadratic function, is shown.",
+  "prompt": "What is the value of f(0)?",
+  "choice_a": "2",
+  "choice_b": "-1",
+  "choice_c": "0",
+  "choice_d": "-2",
+  "correct_answer": "D",
+  "rationale": "f(0) is the y-value where the graph crosses the y-axis. The parabola crosses at (0, -2), so f(0) = -2.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       -3.0,
+       -11.0
+      ],
+      [
+       -2.75,
+       -9.562
+      ],
+      [
+       -2.5,
+       -8.25
+      ],
+      [
+       -2.25,
+       -7.062
+      ],
+      [
+       -2.0,
+       -6.0
+      ],
+      [
+       -1.75,
+       -5.062
+      ],
+      [
+       -1.5,
+       -4.25
+      ],
+      [
+       -1.25,
+       -3.562
+      ],
+      [
+       -1.0,
+       -3.0
+      ],
+      [
+       -0.75,
+       -2.562
+      ],
+      [
+       -0.5,
+       -2.25
+      ],
+      [
+       -0.25,
+       -2.062
+      ],
+      [
+       0.0,
+       -2.0
+      ],
+      [
+       0.25,
+       -2.062
+      ],
+      [
+       0.5,
+       -2.25
+      ],
+      [
+       0.75,
+       -2.562
+      ],
+      [
+       1.0,
+       -3.0
+      ],
+      [
+       1.25,
+       -3.562
+      ],
+      [
+       1.5,
+       -4.25
+      ],
+      [
+       1.75,
+       -5.062
+      ],
+      [
+       2.0,
+       -6.0
+      ],
+      [
+       2.25,
+       -7.062
+      ],
+      [
+       2.5,
+       -8.25
+      ],
+      [
+       2.75,
+       -9.562
+      ],
+      [
+       3.0,
+       -11.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": -2
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_af09df51a2c5",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Nonlinear functions",
+  "difficulty": "Easy",
+  "passage": "The graph of y = f(x), where f is a quadratic function, is shown.",
+  "prompt": "What is the value of f(0)?",
+  "choice_a": "0",
+  "choice_b": "-2",
+  "choice_c": "3",
+  "choice_d": "-3",
+  "correct_answer": "D",
+  "rationale": "f(0) is the y-value where the graph crosses the y-axis. The parabola crosses at (0, -3), so f(0) = -3.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": -8,
+    "max": 8,
+    "step": 1,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       -3.0,
+       -12.0
+      ],
+      [
+       -2.75,
+       -10.562
+      ],
+      [
+       -2.5,
+       -9.25
+      ],
+      [
+       -2.25,
+       -8.062
+      ],
+      [
+       -2.0,
+       -7.0
+      ],
+      [
+       -1.75,
+       -6.062
+      ],
+      [
+       -1.5,
+       -5.25
+      ],
+      [
+       -1.25,
+       -4.562
+      ],
+      [
+       -1.0,
+       -4.0
+      ],
+      [
+       -0.75,
+       -3.562
+      ],
+      [
+       -0.5,
+       -3.25
+      ],
+      [
+       -0.25,
+       -3.062
+      ],
+      [
+       0.0,
+       -3.0
+      ],
+      [
+       0.25,
+       -3.062
+      ],
+      [
+       0.5,
+       -3.25
+      ],
+      [
+       0.75,
+       -3.562
+      ],
+      [
+       1.0,
+       -4.0
+      ],
+      [
+       1.25,
+       -4.562
+      ],
+      [
+       1.5,
+       -5.25
+      ],
+      [
+       1.75,
+       -6.062
+      ],
+      [
+       2.0,
+       -7.0
+      ],
+      [
+       2.25,
+       -8.062
+      ],
+      [
+       2.5,
+       -9.25
+      ],
+      [
+       2.75,
+       -10.562
+      ],
+      [
+       3.0,
+       -12.0
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": -3
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_9a37615eb880",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Exponential functions",
+  "difficulty": "Medium",
+  "passage": "The graph shows an exponential relationship between x and y. Three points on the graph are labelled.",
+  "prompt": "Which equation could define this relationship?",
+  "choice_a": "y = 4(3)ˣ",
+  "choice_b": "y = 3x + 4",
+  "choice_c": "y = 12x",
+  "choice_d": "y = 3(4)ˣ",
+  "correct_answer": "A",
+  "rationale": "At x = 0, y = 4, so the starting value is 4. Each time x increases by 1, y is multiplied by 3 (4 → 12). So y = 4(3)ˣ.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": 0,
+    "max": 50,
+    "step": 10,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       0.0,
+       4.0
+      ],
+      [
+       0.125,
+       4.589
+      ],
+      [
+       0.25,
+       5.264
+      ],
+      [
+       0.375,
+       6.039
+      ],
+      [
+       0.5,
+       6.928
+      ],
+      [
+       0.625,
+       7.948
+      ],
+      [
+       0.75,
+       9.118
+      ],
+      [
+       0.875,
+       10.46
+      ],
+      [
+       1.0,
+       12.0
+      ],
+      [
+       1.125,
+       13.766
+      ],
+      [
+       1.25,
+       15.793
+      ],
+      [
+       1.375,
+       18.118
+      ],
+      [
+       1.5,
+       20.785
+      ],
+      [
+       1.625,
+       23.844
+      ],
+      [
+       1.75,
+       27.354
+      ],
+      [
+       1.875,
+       31.381
+      ],
+      [
+       2.0,
+       36.0
+      ],
+      [
+       2.125,
+       41.299
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": 4,
+     "label": "(0, 4)"
+    },
+    {
+     "x": 1,
+     "y": 12,
+     "label": "(1, 12)"
+    },
+    {
+     "x": 2,
+     "y": 36,
+     "label": "(2, 36)"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_81bf61b294f8",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Exponential functions",
+  "difficulty": "Medium",
+  "passage": "The graph shows an exponential relationship between x and y. Three points on the graph are labelled.",
+  "prompt": "Which equation could define this relationship?",
+  "choice_a": "y = 2x + 1",
+  "choice_b": "y = 2x",
+  "choice_c": "y = 3ˣ",
+  "choice_d": "y = 2ˣ",
+  "correct_answer": "D",
+  "rationale": "At x = 0, y = 1, so the starting value is 1. Each time x increases by 1, y is multiplied by 2 (1 → 2). So y = 2ˣ.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": 0,
+    "max": 15,
+    "step": 5,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       0.0,
+       1.0
+      ],
+      [
+       0.125,
+       1.091
+      ],
+      [
+       0.25,
+       1.189
+      ],
+      [
+       0.375,
+       1.297
+      ],
+      [
+       0.5,
+       1.414
+      ],
+      [
+       0.625,
+       1.542
+      ],
+      [
+       0.75,
+       1.682
+      ],
+      [
+       0.875,
+       1.834
+      ],
+      [
+       1.0,
+       2.0
+      ],
+      [
+       1.125,
+       2.181
+      ],
+      [
+       1.25,
+       2.378
+      ],
+      [
+       1.375,
+       2.594
+      ],
+      [
+       1.5,
+       2.828
+      ],
+      [
+       1.625,
+       3.084
+      ],
+      [
+       1.75,
+       3.364
+      ],
+      [
+       1.875,
+       3.668
+      ],
+      [
+       2.0,
+       4.0
+      ],
+      [
+       2.125,
+       4.362
+      ],
+      [
+       2.25,
+       4.757
+      ],
+      [
+       2.375,
+       5.187
+      ],
+      [
+       2.5,
+       5.657
+      ],
+      [
+       2.625,
+       6.169
+      ],
+      [
+       2.75,
+       6.727
+      ],
+      [
+       2.875,
+       7.336
+      ],
+      [
+       3.0,
+       8.0
+      ],
+      [
+       3.125,
+       8.724
+      ],
+      [
+       3.25,
+       9.514
+      ],
+      [
+       3.375,
+       10.375
+      ],
+      [
+       3.5,
+       11.314
+      ],
+      [
+       3.625,
+       12.338
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": 1,
+     "label": "(0, 1)"
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "label": "(1, 2)"
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "label": "(2, 4)"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_4767b2ed972e",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Exponential functions",
+  "difficulty": "Medium",
+  "passage": "The graph shows an exponential relationship between x and y. Three points on the graph are labelled.",
+  "prompt": "Which equation could define this relationship?",
+  "choice_a": "y = 4x",
+  "choice_b": "y = 3ˣ",
+  "choice_c": "y = 2x + 2",
+  "choice_d": "y = 2(2)ˣ",
+  "correct_answer": "D",
+  "rationale": "At x = 0, y = 2, so the starting value is 2. Each time x increases by 1, y is multiplied by 2 (2 → 4). So y = 2(2)ˣ.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": 0,
+    "max": 25,
+    "step": 5,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       0.0,
+       2.0
+      ],
+      [
+       0.125,
+       2.181
+      ],
+      [
+       0.25,
+       2.378
+      ],
+      [
+       0.375,
+       2.594
+      ],
+      [
+       0.5,
+       2.828
+      ],
+      [
+       0.625,
+       3.084
+      ],
+      [
+       0.75,
+       3.364
+      ],
+      [
+       0.875,
+       3.668
+      ],
+      [
+       1.0,
+       4.0
+      ],
+      [
+       1.125,
+       4.362
+      ],
+      [
+       1.25,
+       4.757
+      ],
+      [
+       1.375,
+       5.187
+      ],
+      [
+       1.5,
+       5.657
+      ],
+      [
+       1.625,
+       6.169
+      ],
+      [
+       1.75,
+       6.727
+      ],
+      [
+       1.875,
+       7.336
+      ],
+      [
+       2.0,
+       8.0
+      ],
+      [
+       2.125,
+       8.724
+      ],
+      [
+       2.25,
+       9.514
+      ],
+      [
+       2.375,
+       10.375
+      ],
+      [
+       2.5,
+       11.314
+      ],
+      [
+       2.625,
+       12.338
+      ],
+      [
+       2.75,
+       13.454
+      ],
+      [
+       2.875,
+       14.672
+      ],
+      [
+       3.0,
+       16.0
+      ],
+      [
+       3.125,
+       17.448
+      ],
+      [
+       3.25,
+       19.027
+      ],
+      [
+       3.375,
+       20.749
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": 2,
+     "label": "(0, 2)"
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "label": "(1, 4)"
+    },
+    {
+     "x": 2,
+     "y": 8,
+     "label": "(2, 8)"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_3a5bd8c20f81",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Exponential functions",
+  "difficulty": "Hard",
+  "passage": "The graph shows an exponential relationship between x and y. Three points on the graph are labelled.",
+  "prompt": "Which equation could define this relationship?",
+  "choice_a": "y = 4ˣ",
+  "choice_b": "y = 3(3)ˣ",
+  "choice_c": "y = 3x + 3",
+  "choice_d": "y = 9x",
+  "correct_answer": "B",
+  "rationale": "At x = 0, y = 3, so the starting value is 3. Each time x increases by 1, y is multiplied by 3 (3 → 9). So y = 3(3)ˣ.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": 0,
+    "max": 35,
+    "step": 5,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       0.0,
+       3.0
+      ],
+      [
+       0.125,
+       3.442
+      ],
+      [
+       0.25,
+       3.948
+      ],
+      [
+       0.375,
+       4.529
+      ],
+      [
+       0.5,
+       5.196
+      ],
+      [
+       0.625,
+       5.961
+      ],
+      [
+       0.75,
+       6.839
+      ],
+      [
+       0.875,
+       7.845
+      ],
+      [
+       1.0,
+       9.0
+      ],
+      [
+       1.125,
+       10.325
+      ],
+      [
+       1.25,
+       11.845
+      ],
+      [
+       1.375,
+       13.588
+      ],
+      [
+       1.5,
+       15.588
+      ],
+      [
+       1.625,
+       17.883
+      ],
+      [
+       1.75,
+       20.516
+      ],
+      [
+       1.875,
+       23.536
+      ],
+      [
+       2.0,
+       27.0
+      ],
+      [
+       2.125,
+       30.974
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": 3,
+     "label": "(0, 3)"
+    },
+    {
+     "x": 1,
+     "y": 9,
+     "label": "(1, 9)"
+    },
+    {
+     "x": 2,
+     "y": 27,
+     "label": "(2, 27)"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_5cf6ff940c4c",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Exponential functions",
+  "difficulty": "Hard",
+  "passage": "The graph shows an exponential relationship between x and y. Three points on the graph are labelled.",
+  "prompt": "Which equation could define this relationship?",
+  "choice_a": "y = 6x",
+  "choice_b": "y = 2(3)ˣ",
+  "choice_c": "y = 3(2)ˣ",
+  "choice_d": "y = 2x + 3",
+  "correct_answer": "C",
+  "rationale": "At x = 0, y = 3, so the starting value is 3. Each time x increases by 1, y is multiplied by 2 (3 → 6). So y = 3(2)ˣ.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": 0,
+    "max": 30,
+    "step": 5,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       0.0,
+       3.0
+      ],
+      [
+       0.125,
+       3.272
+      ],
+      [
+       0.25,
+       3.568
+      ],
+      [
+       0.375,
+       3.891
+      ],
+      [
+       0.5,
+       4.243
+      ],
+      [
+       0.625,
+       4.627
+      ],
+      [
+       0.75,
+       5.045
+      ],
+      [
+       0.875,
+       5.502
+      ],
+      [
+       1.0,
+       6.0
+      ],
+      [
+       1.125,
+       6.543
+      ],
+      [
+       1.25,
+       7.135
+      ],
+      [
+       1.375,
+       7.781
+      ],
+      [
+       1.5,
+       8.485
+      ],
+      [
+       1.625,
+       9.253
+      ],
+      [
+       1.75,
+       10.091
+      ],
+      [
+       1.875,
+       11.004
+      ],
+      [
+       2.0,
+       12.0
+      ],
+      [
+       2.125,
+       13.086
+      ],
+      [
+       2.25,
+       14.27
+      ],
+      [
+       2.375,
+       15.562
+      ],
+      [
+       2.5,
+       16.971
+      ],
+      [
+       2.625,
+       18.507
+      ],
+      [
+       2.75,
+       20.182
+      ],
+      [
+       2.875,
+       22.008
+      ],
+      [
+       3.0,
+       24.0
+      ],
+      [
+       3.125,
+       26.172
+      ],
+      [
+       3.25,
+       28.541
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": 3,
+     "label": "(0, 3)"
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "label": "(1, 6)"
+    },
+    {
+     "x": 2,
+     "y": 12,
+     "label": "(2, 12)"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_4ff8894bd7fd",
+  "test": "Math",
+  "domain": "Advanced Math",
+  "skill": "Exponential functions",
+  "difficulty": "Hard",
+  "passage": "The graph shows an exponential relationship between x and y. Three points on the graph are labelled.",
+  "prompt": "Which equation could define this relationship?",
+  "choice_a": "y = 3x + 3",
+  "choice_b": "y = 4ˣ",
+  "choice_c": "y = 9x",
+  "choice_d": "y = 3(3)ˣ",
+  "correct_answer": "D",
+  "rationale": "At x = 0, y = 3, so the starting value is 3. Each time x increases by 1, y is multiplied by 3 (3 → 9). So y = 3(3)ˣ.",
+  "figure": {
+   "type": "chart",
+   "x": {
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "label": "x"
+   },
+   "y": {
+    "min": 0,
+    "max": 35,
+    "step": 5,
+    "label": "y"
+   },
+   "series": [
+    {
+     "kind": "curve",
+     "points": [
+      [
+       0.0,
+       3.0
+      ],
+      [
+       0.125,
+       3.442
+      ],
+      [
+       0.25,
+       3.948
+      ],
+      [
+       0.375,
+       4.529
+      ],
+      [
+       0.5,
+       5.196
+      ],
+      [
+       0.625,
+       5.961
+      ],
+      [
+       0.75,
+       6.839
+      ],
+      [
+       0.875,
+       7.845
+      ],
+      [
+       1.0,
+       9.0
+      ],
+      [
+       1.125,
+       10.325
+      ],
+      [
+       1.25,
+       11.845
+      ],
+      [
+       1.375,
+       13.588
+      ],
+      [
+       1.5,
+       15.588
+      ],
+      [
+       1.625,
+       17.883
+      ],
+      [
+       1.75,
+       20.516
+      ],
+      [
+       1.875,
+       23.536
+      ],
+      [
+       2.0,
+       27.0
+      ],
+      [
+       2.125,
+       30.974
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": 3,
+     "label": "(0, 3)"
+    },
+    {
+     "x": 1,
+     "y": 9,
+     "label": "(1, 9)"
+    },
+    {
+     "x": 2,
+     "y": 27,
+     "label": "(2, 27)"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_fe23af8ce7a6",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Data analysis",
+  "difficulty": "Easy",
+  "passage": "The scatterplot shows test score against hours studied for 14 cases, with a line of best fit.",
+  "prompt": "Based on the line of best fit, which value is closest to the predicted test score when hours studied is 4?",
+  "choice_a": "55",
+  "choice_b": "65",
+  "choice_c": "75",
+  "choice_d": "85",
+  "correct_answer": "B",
+  "rationale": "Go up from 4 on the x-axis to the line of best fit, then across to the y-axis: the line is at about 65, so the closest choice is 65.",
+  "figure": {
+   "type": "chart",
+   "title": "Test score and hours studied",
+   "x": {
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "label": "Hours studied"
+   },
+   "y": {
+    "min": 40,
+    "max": 100,
+    "step": 10,
+    "label": "Test score"
+   },
+   "series": [
+    {
+     "kind": "points",
+     "points": [
+      [
+       6.3,
+       75.4
+      ],
+      [
+       8.2,
+       82.0
+      ],
+      [
+       3.6,
+       61.0
+      ],
+      [
+       5.8,
+       76.5
+      ],
+      [
+       7.5,
+       85.2
+      ],
+      [
+       7.3,
+       79.4
+      ],
+      [
+       9.4,
+       93.7
+      ],
+      [
+       3.3,
+       60.3
+      ],
+      [
+       3.6,
+       64.8
+      ],
+      [
+       8.3,
+       82.5
+      ],
+      [
+       6.2,
+       74.6
+      ],
+      [
+       1.5,
+       48.5
+      ],
+      [
+       8.4,
+       88.7
+      ],
+      [
+       7.1,
+       77.1
+      ]
+     ]
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       0,
+       45.0
+      ],
+      [
+       10,
+       95.0
+      ]
+     ],
+     "label": "line of best fit"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_8810a47a5c9f",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Data analysis",
+  "difficulty": "Medium",
+  "passage": "The scatterplot shows drinks sold against temperature (°c), with a line of best fit.",
+  "prompt": "Which statement best describes the line of best fit?",
+  "choice_a": "For each increase of 1 in temperature, the predicted drinks sold increases by about 5.",
+  "choice_b": "For each increase of 1 in temperature, the predicted drinks sold decreases by about 10.",
+  "choice_c": "For each increase of 1 in drinks sold, the predicted temperature decreases by about 5.",
+  "choice_d": "For each increase of 1 in temperature, the predicted drinks sold decreases by about 5.",
+  "correct_answer": "D",
+  "rationale": "The line goes down from left to right. Over 4 units of x it changes by about 20, so the slope is about 5: the prediction decreases by 5 per unit.",
+  "figure": {
+   "type": "chart",
+   "title": "Drinks sold and temperature",
+   "x": {
+    "min": 20,
+    "max": 40,
+    "step": 2,
+    "label": "Temperature (°C)"
+   },
+   "y": {
+    "min": 0,
+    "max": 120,
+    "step": 20,
+    "label": "Drinks sold"
+   },
+   "series": [
+    {
+     "kind": "points",
+     "points": [
+      [
+       29.3,
+       59.1
+      ],
+      [
+       23.0,
+       101.0
+      ],
+      [
+       30.5,
+       60.3
+      ],
+      [
+       29.8,
+       56.8
+      ],
+      [
+       29.8,
+       55.2
+      ],
+      [
+       38.9,
+       16.3
+      ],
+      [
+       25.0,
+       82.4
+      ],
+      [
+       30.1,
+       61.3
+      ],
+      [
+       22.2,
+       94.2
+      ],
+      [
+       28.0,
+       62.1
+      ],
+      [
+       38.8,
+       17.7
+      ],
+      [
+       35.3,
+       34.1
+      ],
+      [
+       35.6,
+       37.8
+      ],
+      [
+       23.6,
+       98.7
+      ]
+     ]
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       20,
+       110.0
+      ],
+      [
+       40,
+       10.0
+      ]
+     ],
+     "label": "line of best fit"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_ef75f2a64776",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Data analysis",
+  "difficulty": "Easy",
+  "passage": "The scatterplot shows travel time (minutes) against distance from school (km) for 14 cases, with a line of best fit.",
+  "prompt": "Based on the line of best fit, which value is closest to the predicted travel time when distance from school is 6?",
+  "choice_a": "40",
+  "choice_b": "50",
+  "choice_c": "60",
+  "choice_d": "70",
+  "correct_answer": "B",
+  "rationale": "Go up from 6 on the x-axis to the line of best fit, then across to the y-axis: the line is at about 50, so the closest choice is 50.",
+  "figure": {
+   "type": "chart",
+   "title": "Travel time (minutes) and distance from school",
+   "x": {
+    "min": 0,
+    "max": 20,
+    "step": 2,
+    "label": "Distance from school (km)"
+   },
+   "y": {
+    "min": 0,
+    "max": 80,
+    "step": 10,
+    "label": "Travel time (minutes)"
+   },
+   "series": [
+    {
+     "kind": "points",
+     "points": [
+      [
+       1.7,
+       64.4
+      ],
+      [
+       3.7,
+       50.7
+      ],
+      [
+       9.3,
+       46.6
+      ],
+      [
+       12.9,
+       27.9
+      ],
+      [
+       5.0,
+       51.2
+      ],
+      [
+       4.0,
+       60.0
+      ],
+      [
+       9.6,
+       43.5
+      ],
+      [
+       4.2,
+       53.6
+      ],
+      [
+       18.2,
+       16.5
+      ],
+      [
+       1.2,
+       61.2
+      ],
+      [
+       7.0,
+       45.6
+      ],
+      [
+       15.0,
+       26.0
+      ],
+      [
+       2.2,
+       63.9
+      ],
+      [
+       1.4,
+       62.8
+      ]
+     ]
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       0,
+       65.0
+      ],
+      [
+       20,
+       15.0
+      ]
+     ],
+     "label": "line of best fit"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_545a4c5971a8",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Data analysis",
+  "difficulty": "Medium",
+  "passage": "The scatterplot shows value (thousands of naira) against age of car (years), with a line of best fit.",
+  "prompt": "Which statement best describes the line of best fit?",
+  "choice_a": "For each increase of 1 in age of car, the predicted value increases by about 250.",
+  "choice_b": "For each increase of 1 in value, the predicted age of car decreases by about 250.",
+  "choice_c": "For each increase of 1 in age of car, the predicted value decreases by about 250.",
+  "choice_d": "For each increase of 1 in age of car, the predicted value decreases by about 500.",
+  "correct_answer": "C",
+  "rationale": "The line goes down from left to right. Over 2 units of x it changes by about 500, so the slope is about 250: the prediction decreases by 250 per unit.",
+  "figure": {
+   "type": "chart",
+   "title": "Value (thousands of naira) and age of car",
+   "x": {
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "label": "Age of car (years)"
+   },
+   "y": {
+    "min": 0,
+    "max": 5000,
+    "step": 500,
+    "label": "Value (thousands of naira)"
+   },
+   "series": [
+    {
+     "kind": "points",
+     "points": [
+      [
+       1.3,
+       3685.8
+      ],
+      [
+       9.0,
+       1363.1
+      ],
+      [
+       7.2,
+       1813.1
+      ],
+      [
+       8.6,
+       1756.8
+      ],
+      [
+       6.2,
+       2434.0
+      ],
+      [
+       6.8,
+       2004.1
+      ],
+      [
+       1.3,
+       3127.2
+      ],
+      [
+       5.6,
+       2161.7
+      ],
+      [
+       0.8,
+       3250.2
+      ],
+      [
+       3.2,
+       3115.9
+      ],
+      [
+       8.4,
+       1968.5
+      ],
+      [
+       9.4,
+       1426.7
+      ],
+      [
+       5.4,
+       2470.7
+      ],
+      [
+       7.4,
+       2133.1
+      ]
+     ]
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       0,
+       3750.0
+      ],
+      [
+       10,
+       1250.0
+      ]
+     ],
+     "label": "line of best fit"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_1f30c3e809e5",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Data analysis",
+  "difficulty": "Easy",
+  "passage": "The scatterplot shows test score against hours studied for 14 cases, with a line of best fit.",
+  "prompt": "Based on the line of best fit, which value is closest to the predicted test score when hours studied is 4?",
+  "choice_a": "65",
+  "choice_b": "75",
+  "choice_c": "95",
+  "choice_d": "85",
+  "correct_answer": "B",
+  "rationale": "Go up from 4 on the x-axis to the line of best fit, then across to the y-axis: the line is at about 75, so the closest choice is 75.",
+  "figure": {
+   "type": "chart",
+   "title": "Test score and hours studied",
+   "x": {
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "label": "Hours studied"
+   },
+   "y": {
+    "min": 40,
+    "max": 100,
+    "step": 10,
+    "label": "Test score"
+   },
+   "series": [
+    {
+     "kind": "points",
+     "points": [
+      [
+       1.5,
+       84.2
+      ],
+      [
+       3.8,
+       80.1
+      ],
+      [
+       3.9,
+       72.2
+      ],
+      [
+       1.9,
+       84.7
+      ],
+      [
+       6.3,
+       60.6
+      ],
+      [
+       1.2,
+       91.7
+      ],
+      [
+       2.6,
+       85.8
+      ],
+      [
+       0.5,
+       95.0
+      ],
+      [
+       2.6,
+       85.8
+      ],
+      [
+       2.0,
+       88.2
+      ],
+      [
+       8.1,
+       52.2
+      ],
+      [
+       7.1,
+       58.2
+      ],
+      [
+       4.8,
+       74.5
+      ],
+      [
+       2.2,
+       82.1
+      ]
+     ]
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       0,
+       95.0
+      ],
+      [
+       10,
+       45.0
+      ]
+     ],
+     "label": "line of best fit"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_d5419db07f23",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Data analysis",
+  "difficulty": "Medium",
+  "passage": "The scatterplot shows drinks sold against temperature (°c), with a line of best fit.",
+  "prompt": "Which statement best describes the line of best fit?",
+  "choice_a": "For each increase of 1 in temperature, the predicted drinks sold decreases by about 10.",
+  "choice_b": "For each increase of 1 in temperature, the predicted drinks sold decreases by about 5.",
+  "choice_c": "For each increase of 1 in temperature, the predicted drinks sold increases by about 5.",
+  "choice_d": "For each increase of 1 in drinks sold, the predicted temperature decreases by about 5.",
+  "correct_answer": "B",
+  "rationale": "The line goes down from left to right. Over 4 units of x it changes by about 20, so the slope is about 5: the prediction decreases by 5 per unit.",
+  "figure": {
+   "type": "chart",
+   "title": "Drinks sold and temperature",
+   "x": {
+    "min": 20,
+    "max": 40,
+    "step": 2,
+    "label": "Temperature (°C)"
+   },
+   "y": {
+    "min": 0,
+    "max": 120,
+    "step": 20,
+    "label": "Drinks sold"
+   },
+   "series": [
+    {
+     "kind": "points",
+     "points": [
+      [
+       35.9,
+       34.4
+      ],
+      [
+       24.4,
+       87.9
+      ],
+      [
+       23.2,
+       90.0
+      ],
+      [
+       36.5,
+       21.7
+      ],
+      [
+       32.7,
+       41.7
+      ],
+      [
+       27.5,
+       68.5
+      ],
+      [
+       28.7,
+       58.7
+      ],
+      [
+       38.3,
+       11.2
+      ],
+      [
+       27.7,
+       74.3
+      ],
+      [
+       22.0,
+       98.4
+      ],
+      [
+       31.8,
+       47.7
+      ],
+      [
+       30.5,
+       63.7
+      ],
+      [
+       21.3,
+       105.4
+      ],
+      [
+       21.4,
+       95.5
+      ]
+     ]
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       20,
+       110.0
+      ],
+      [
+       40,
+       10.0
+      ]
+     ],
+     "label": "line of best fit"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_4ffe9317cf65",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Data analysis",
+  "difficulty": "Medium",
+  "passage": "The scatterplot shows travel time (minutes) against distance from school (km) for 14 cases, with a line of best fit.",
+  "prompt": "Based on the line of best fit, which value is closest to the predicted travel time when distance from school is 12?",
+  "choice_a": "25",
+  "choice_b": "35",
+  "choice_c": "55",
+  "choice_d": "45",
+  "correct_answer": "B",
+  "rationale": "Go up from 12 on the x-axis to the line of best fit, then across to the y-axis: the line is at about 35, so the closest choice is 35.",
+  "figure": {
+   "type": "chart",
+   "title": "Travel time (minutes) and distance from school",
+   "x": {
+    "min": 0,
+    "max": 20,
+    "step": 2,
+    "label": "Distance from school (km)"
+   },
+   "y": {
+    "min": 0,
+    "max": 80,
+    "step": 10,
+    "label": "Travel time (minutes)"
+   },
+   "series": [
+    {
+     "kind": "points",
+     "points": [
+      [
+       3.7,
+       52.2
+      ],
+      [
+       15.0,
+       24.4
+      ],
+      [
+       1.9,
+       58.8
+      ],
+      [
+       2.3,
+       63.1
+      ],
+      [
+       12.3,
+       32.1
+      ],
+      [
+       11.8,
+       40.5
+      ],
+      [
+       11.0,
+       40.3
+      ],
+      [
+       8.8,
+       38.5
+      ],
+      [
+       7.0,
+       42.4
+      ],
+      [
+       18.3,
+       22.1
+      ],
+      [
+       13.2,
+       28.1
+      ],
+      [
+       8.2,
+       41.6
+      ],
+      [
+       10.8,
+       41.3
+      ],
+      [
+       14.8,
+       25.7
+      ]
+     ]
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       0,
+       65.0
+      ],
+      [
+       20,
+       15.0
+      ]
+     ],
+     "label": "line of best fit"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_e3e5d5b14762",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Data analysis",
+  "difficulty": "Medium",
+  "passage": "The scatterplot shows value (thousands of naira) against age of car (years), with a line of best fit.",
+  "prompt": "Which statement best describes the line of best fit?",
+  "choice_a": "For each increase of 1 in age of car, the predicted value decreases by about 250.",
+  "choice_b": "For each increase of 1 in age of car, the predicted value increases by about 250.",
+  "choice_c": "For each increase of 1 in age of car, the predicted value decreases by about 500.",
+  "choice_d": "For each increase of 1 in value, the predicted age of car decreases by about 250.",
+  "correct_answer": "A",
+  "rationale": "The line goes down from left to right. Over 2 units of x it changes by about 500, so the slope is about 250: the prediction decreases by 250 per unit.",
+  "figure": {
+   "type": "chart",
+   "title": "Value (thousands of naira) and age of car",
+   "x": {
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "label": "Age of car (years)"
+   },
+   "y": {
+    "min": 0,
+    "max": 5000,
+    "step": 500,
+    "label": "Value (thousands of naira)"
+   },
+   "series": [
+    {
+     "kind": "points",
+     "points": [
+      [
+       3.2,
+       3036.8
+      ],
+      [
+       3.9,
+       2565.9
+      ],
+      [
+       0.8,
+       3332.4
+      ],
+      [
+       0.9,
+       3663.9
+      ],
+      [
+       1.0,
+       3731.4
+      ],
+      [
+       4.1,
+       2739.0
+      ],
+      [
+       1.1,
+       3248.7
+      ],
+      [
+       7.2,
+       2089.0
+      ],
+      [
+       3.0,
+       3208.5
+      ],
+      [
+       8.6,
+       1307.0
+      ],
+      [
+       8.6,
+       1674.8
+      ],
+      [
+       5.6,
+       2329.4
+      ],
+      [
+       3.4,
+       2917.6
+      ],
+      [
+       8.5,
+       1281.5
+      ]
+     ]
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       0,
+       3750.0
+      ],
+      [
+       10,
+       1250.0
+      ]
+     ],
+     "label": "line of best fit"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_2b296f72cf57",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Data analysis",
+  "difficulty": "Medium",
+  "passage": "The scatterplot shows test score against hours studied for 14 cases, with a line of best fit.",
+  "prompt": "Based on the line of best fit, which value is closest to the predicted test score when hours studied is 7?",
+  "choice_a": "80",
+  "choice_b": "100",
+  "choice_c": "70",
+  "choice_d": "90",
+  "correct_answer": "A",
+  "rationale": "Go up from 7 on the x-axis to the line of best fit, then across to the y-axis: the line is at about 80, so the closest choice is 80.",
+  "figure": {
+   "type": "chart",
+   "title": "Test score and hours studied",
+   "x": {
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "label": "Hours studied"
+   },
+   "y": {
+    "min": 40,
+    "max": 100,
+    "step": 10,
+    "label": "Test score"
+   },
+   "series": [
+    {
+     "kind": "points",
+     "points": [
+      [
+       4.1,
+       65.3
+      ],
+      [
+       1.1,
+       52.9
+      ],
+      [
+       4.1,
+       63.0
+      ],
+      [
+       4.5,
+       67.5
+      ],
+      [
+       2.4,
+       54.0
+      ],
+      [
+       3.1,
+       58.2
+      ],
+      [
+       6.1,
+       75.1
+      ],
+      [
+       5.6,
+       73.7
+      ],
+      [
+       0.8,
+       49.8
+      ],
+      [
+       2.6,
+       56.7
+      ],
+      [
+       3.5,
+       58.9
+      ],
+      [
+       3.4,
+       65.5
+      ],
+      [
+       6.3,
+       79.4
+      ],
+      [
+       6.7,
+       76.9
+      ]
+     ]
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       0,
+       45.0
+      ],
+      [
+       10,
+       95.0
+      ]
+     ],
+     "label": "line of best fit"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_b98e7a467c7c",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Data analysis",
+  "difficulty": "Hard",
+  "passage": "The scatterplot shows drinks sold against temperature (°c), with a line of best fit.",
+  "prompt": "Which statement best describes the line of best fit?",
+  "choice_a": "For each increase of 1 in drinks sold, the predicted temperature increases by about 5.",
+  "choice_b": "For each increase of 1 in temperature, the predicted drinks sold decreases by about 5.",
+  "choice_c": "For each increase of 1 in temperature, the predicted drinks sold increases by about 5.",
+  "choice_d": "For each increase of 1 in temperature, the predicted drinks sold increases by about 10.",
+  "correct_answer": "C",
+  "rationale": "The line goes up from left to right. Over 4 units of x it changes by about 20, so the slope is about 5: the prediction increases by 5 per unit.",
+  "figure": {
+   "type": "chart",
+   "title": "Drinks sold and temperature",
+   "x": {
+    "min": 20,
+    "max": 40,
+    "step": 2,
+    "label": "Temperature (°C)"
+   },
+   "y": {
+    "min": 0,
+    "max": 120,
+    "step": 20,
+    "label": "Drinks sold"
+   },
+   "series": [
+    {
+     "kind": "points",
+     "points": [
+      [
+       27.8,
+       48.7
+      ],
+      [
+       33.0,
+       69.3
+      ],
+      [
+       21.6,
+       19.7
+      ],
+      [
+       32.0,
+       73.2
+      ],
+      [
+       25.9,
+       35.6
+      ],
+      [
+       27.5,
+       47.9
+      ],
+      [
+       27.5,
+       54.1
+      ],
+      [
+       28.1,
+       50.1
+      ],
+      [
+       33.4,
+       76.4
+      ],
+      [
+       28.1,
+       48.6
+      ],
+      [
+       35.4,
+       88.7
+      ],
+      [
+       29.1,
+       53.6
+      ],
+      [
+       24.1,
+       23.0
+      ],
+      [
+       37.2,
+       89.3
+      ]
+     ]
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       20,
+       10.0
+      ],
+      [
+       40,
+       110.0
+      ]
+     ],
+     "label": "line of best fit"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_0bd9ff87f605",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Data analysis",
+  "difficulty": "Medium",
+  "passage": "The scatterplot shows travel time (minutes) against distance from school (km) for 14 cases, with a line of best fit.",
+  "prompt": "Based on the line of best fit, which value is closest to the predicted travel time when distance from school is 14?",
+  "choice_a": "50",
+  "choice_b": "20",
+  "choice_c": "40",
+  "choice_d": "30",
+  "correct_answer": "D",
+  "rationale": "Go up from 14 on the x-axis to the line of best fit, then across to the y-axis: the line is at about 30, so the closest choice is 30.",
+  "figure": {
+   "type": "chart",
+   "title": "Travel time (minutes) and distance from school",
+   "x": {
+    "min": 0,
+    "max": 20,
+    "step": 2,
+    "label": "Distance from school (km)"
+   },
+   "y": {
+    "min": 0,
+    "max": 80,
+    "step": 10,
+    "label": "Travel time (minutes)"
+   },
+   "series": [
+    {
+     "kind": "points",
+     "points": [
+      [
+       9.4,
+       42.2
+      ],
+      [
+       2.0,
+       55.0
+      ],
+      [
+       9.2,
+       40.6
+      ],
+      [
+       3.1,
+       52.1
+      ],
+      [
+       17.7,
+       18.5
+      ],
+      [
+       2.6,
+       56.2
+      ],
+      [
+       8.7,
+       39.3
+      ],
+      [
+       15.2,
+       23.1
+      ],
+      [
+       11.7,
+       30.2
+      ],
+      [
+       15.5,
+       23.1
+      ],
+      [
+       15.4,
+       24.8
+      ],
+      [
+       3.6,
+       50.7
+      ],
+      [
+       12.6,
+       29.7
+      ],
+      [
+       17.7,
+       17.2
+      ]
+     ]
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       0,
+       65.0
+      ],
+      [
+       20,
+       15.0
+      ]
+     ],
+     "label": "line of best fit"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_32792f89e534",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Data analysis",
+  "difficulty": "Hard",
+  "passage": "The scatterplot shows value (thousands of naira) against age of car (years), with a line of best fit.",
+  "prompt": "Which statement best describes the line of best fit?",
+  "choice_a": "For each increase of 1 in age of car, the predicted value increases by about 250.",
+  "choice_b": "For each increase of 1 in value, the predicted age of car decreases by about 250.",
+  "choice_c": "For each increase of 1 in age of car, the predicted value decreases by about 250.",
+  "choice_d": "For each increase of 1 in age of car, the predicted value decreases by about 500.",
+  "correct_answer": "C",
+  "rationale": "The line goes down from left to right. Over 2 units of x it changes by about 500, so the slope is about 250: the prediction decreases by 250 per unit.",
+  "figure": {
+   "type": "chart",
+   "title": "Value (thousands of naira) and age of car",
+   "x": {
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "label": "Age of car (years)"
+   },
+   "y": {
+    "min": 0,
+    "max": 5000,
+    "step": 500,
+    "label": "Value (thousands of naira)"
+   },
+   "series": [
+    {
+     "kind": "points",
+     "points": [
+      [
+       5.6,
+       2444.8
+      ],
+      [
+       3.6,
+       2728.6
+      ],
+      [
+       7.2,
+       1669.5
+      ],
+      [
+       3.6,
+       2998.7
+      ],
+      [
+       5.2,
+       2418.9
+      ],
+      [
+       5.8,
+       2511.9
+      ],
+      [
+       2.6,
+       3413.8
+      ],
+      [
+       3.4,
+       3003.9
+      ],
+      [
+       5.3,
+       2640.1
+      ],
+      [
+       4.5,
+       2406.3
+      ],
+      [
+       3.5,
+       2851.6
+      ],
+      [
+       3.7,
+       2593.9
+      ],
+      [
+       8.3,
+       1790.2
+      ],
+      [
+       1.3,
+       3727.1
+      ]
+     ]
+    },
+    {
+     "kind": "line",
+     "points": [
+      [
+       0,
+       3750.0
+      ],
+      [
+       10,
+       1250.0
+      ]
+     ],
+     "label": "line of best fit"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_5c1e2d3d7251",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Data analysis",
+  "difficulty": "Easy",
+  "passage": "The bar graph shows students in each club.",
+  "prompt": "How many more students are shown for the Coding club than for the Drama club?",
+  "choice_a": "10",
+  "choice_b": "5",
+  "choice_c": "20",
+  "choice_d": "50",
+  "correct_answer": "A",
+  "rationale": "The bar for the Coding club shows 30 and the bar for the Drama club shows 20. The difference is 30 - 20 = 10.",
+  "figure": {
+   "type": "bar",
+   "title": "Students in each club",
+   "categories": [
+    "Debate",
+    "Chess",
+    "Coding",
+    "Drama",
+    "Press"
+   ],
+   "values": [
+    60,
+    80,
+    30,
+    20,
+    60
+   ],
+   "y": {
+    "min": 0,
+    "max": 100,
+    "step": 10,
+    "label": "Number of students"
+   },
+   "x_label": "Club"
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_ea0f08e8ad03",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Measures of center and spread",
+  "difficulty": "Medium",
+  "passage": "The bar graph shows rainfall in Lagos by month.",
+  "prompt": "What is the mean (average) of the values shown?",
+  "choice_a": "1400",
+  "choice_b": "200",
+  "choice_c": "280",
+  "choice_d": "330",
+  "correct_answer": "C",
+  "rationale": "Add the bars: 150 + 450 + 150 + 200 + 450 = 1400. Divide by 5: 1400/5 = 280.",
+  "figure": {
+   "type": "bar",
+   "title": "Rainfall in Lagos by month",
+   "categories": [
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul"
+   ],
+   "values": [
+    150,
+    450,
+    150,
+    200,
+    450
+   ],
+   "y": {
+    "min": 0,
+    "max": 550,
+    "step": 50,
+    "label": "Rainfall (mm)"
+   },
+   "x_label": "Month"
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_b3e93f321c8f",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Percentages",
+  "difficulty": "Hard",
+  "passage": "The bar graph shows books borrowed in one week.",
+  "prompt": "The value for Wed is what percent greater than the value for Mon?",
+  "choice_a": "33.3%",
+  "choice_b": "50%",
+  "choice_c": "150%",
+  "choice_d": "30%",
+  "correct_answer": "B",
+  "rationale": "Percent greater = (difference ÷ smaller value) × 100 = (90 - 60) ÷ 60 × 100 = 50%.",
+  "figure": {
+   "type": "bar",
+   "title": "Books borrowed in one week",
+   "categories": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri"
+   ],
+   "values": [
+    60,
+    80,
+    90,
+    90,
+    60
+   ],
+   "y": {
+    "min": 0,
+    "max": 110,
+    "step": 10,
+    "label": "Books"
+   },
+   "x_label": "Day"
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_81a7ab4e1808",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Data analysis",
+  "difficulty": "Easy",
+  "passage": "The bar graph shows bags of rice sold.",
+  "prompt": "How many more bags are shown for shop D than for shop C?",
+  "choice_a": "190",
+  "choice_b": "10",
+  "choice_c": "5",
+  "choice_d": "20",
+  "correct_answer": "B",
+  "rationale": "The bar for shop D shows 100 and the bar for shop C shows 90. The difference is 100 - 90 = 10.",
+  "figure": {
+   "type": "bar",
+   "title": "Bags of rice sold",
+   "categories": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "values": [
+    20,
+    90,
+    90,
+    100
+   ],
+   "y": {
+    "min": 0,
+    "max": 120,
+    "step": 10,
+    "label": "Bags"
+   },
+   "x_label": "Shop"
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_a31946cfc9b1",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Measures of center and spread",
+  "difficulty": "Medium",
+  "passage": "The bar graph shows students in each club.",
+  "prompt": "What is the mean (average) of the values shown?",
+  "choice_a": "76",
+  "choice_b": "66",
+  "choice_c": "330",
+  "choice_d": "70",
+  "correct_answer": "B",
+  "rationale": "Add the bars: 60 + 70 + 50 + 70 + 80 = 330. Divide by 5: 330/5 = 66.",
+  "figure": {
+   "type": "bar",
+   "title": "Students in each club",
+   "categories": [
+    "Debate",
+    "Chess",
+    "Coding",
+    "Drama",
+    "Press"
+   ],
+   "values": [
+    60,
+    70,
+    50,
+    70,
+    80
+   ],
+   "y": {
+    "min": 0,
+    "max": 100,
+    "step": 10,
+    "label": "Number of students"
+   },
+   "x_label": "Club"
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_99d384efc1c7",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Percentages",
+  "difficulty": "Hard",
+  "passage": "The bar graph shows rainfall in Lagos by month.",
+  "prompt": "The value for Jul is what percent greater than the value for May?",
+  "choice_a": "112.5%",
+  "choice_b": "11.1%",
+  "choice_c": "50%",
+  "choice_d": "12.5%",
+  "correct_answer": "D",
+  "rationale": "Percent greater = (difference ÷ smaller value) × 100 = (450 - 400) ÷ 400 × 100 = 12.5% (rounded).",
+  "figure": {
+   "type": "bar",
+   "title": "Rainfall in Lagos by month",
+   "categories": [
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul"
+   ],
+   "values": [
+    250,
+    350,
+    400,
+    200,
+    450
+   ],
+   "y": {
+    "min": 0,
+    "max": 550,
+    "step": 50,
+    "label": "Rainfall (mm)"
+   },
+   "x_label": "Month"
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_a00b82b4167a",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Data analysis",
+  "difficulty": "Easy",
+  "passage": "The bar graph shows books borrowed in one week.",
+  "prompt": "How many more books are shown for Mon than for Tue?",
+  "choice_a": "20",
+  "choice_b": "5",
+  "choice_c": "110",
+  "choice_d": "10",
+  "correct_answer": "D",
+  "rationale": "The bar for Tue shows 50 and the bar for Mon shows 60. The difference is 60 - 50 = 10.",
+  "figure": {
+   "type": "bar",
+   "title": "Books borrowed in one week",
+   "categories": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri"
+   ],
+   "values": [
+    60,
+    50,
+    40,
+    30,
+    60
+   ],
+   "y": {
+    "min": 0,
+    "max": 80,
+    "step": 10,
+    "label": "Books"
+   },
+   "x_label": "Day"
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_80e1ef1876f3",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Measures of center and spread",
+  "difficulty": "Medium",
+  "passage": "The bar graph shows bags of rice sold.",
+  "prompt": "What is the mean (average) of the values shown?",
+  "choice_a": "70",
+  "choice_b": "240",
+  "choice_c": "80",
+  "choice_d": "60",
+  "correct_answer": "D",
+  "rationale": "Add the bars: 50 + 80 + 90 + 20 = 240. Divide by 4: 240/4 = 60.",
+  "figure": {
+   "type": "bar",
+   "title": "Bags of rice sold",
+   "categories": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "values": [
+    50,
+    80,
+    90,
+    20
+   ],
+   "y": {
+    "min": 0,
+    "max": 110,
+    "step": 10,
+    "label": "Bags"
+   },
+   "x_label": "Shop"
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_87a5ea465058",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Percentages",
+  "difficulty": "Hard",
+  "passage": "The bar graph shows students in each club.",
+  "prompt": "The value for the Coding club is what percent greater than the value for the Debate club?",
+  "choice_a": "350%",
+  "choice_b": "77.8%",
+  "choice_c": "70%",
+  "choice_d": "450%",
+  "correct_answer": "A",
+  "rationale": "Percent greater = (difference ÷ smaller value) × 100 = (90 - 20) ÷ 20 × 100 = 350%.",
+  "figure": {
+   "type": "bar",
+   "title": "Students in each club",
+   "categories": [
+    "Debate",
+    "Chess",
+    "Coding",
+    "Drama",
+    "Press"
+   ],
+   "values": [
+    20,
+    60,
+    90,
+    80,
+    60
+   ],
+   "y": {
+    "min": 0,
+    "max": 110,
+    "step": 10,
+    "label": "Number of students"
+   },
+   "x_label": "Club"
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_56f6dc567e83",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Data analysis",
+  "difficulty": "Easy",
+  "passage": "The bar graph shows rainfall in Lagos by month.",
+  "prompt": "How many more millimetres of rain are shown for Apr than for Mar?",
+  "choice_a": "650",
+  "choice_b": "300",
+  "choice_c": "200",
+  "choice_d": "250",
+  "correct_answer": "D",
+  "rationale": "The bar for Mar shows 200 and the bar for Apr shows 450. The difference is 450 - 200 = 250.",
+  "figure": {
+   "type": "bar",
+   "title": "Rainfall in Lagos by month",
+   "categories": [
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul"
+   ],
+   "values": [
+    200,
+    450,
+    100,
+    350,
+    200
+   ],
+   "y": {
+    "min": 0,
+    "max": 550,
+    "step": 50,
+    "label": "Rainfall (mm)"
+   },
+   "x_label": "Month"
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_3d8a295c08f0",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Measures of center and spread",
+  "difficulty": "Medium",
+  "passage": "The bar graph shows books borrowed in one week.",
+  "prompt": "What is the mean (average) of the values shown?",
+  "choice_a": "80",
+  "choice_b": "72",
+  "choice_c": "360",
+  "choice_d": "82",
+  "correct_answer": "B",
+  "rationale": "Add the bars: 80 + 80 + 90 + 50 + 60 = 360. Divide by 5: 360/5 = 72.",
+  "figure": {
+   "type": "bar",
+   "title": "Books borrowed in one week",
+   "categories": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri"
+   ],
+   "values": [
+    80,
+    80,
+    90,
+    50,
+    60
+   ],
+   "y": {
+    "min": 0,
+    "max": 110,
+    "step": 10,
+    "label": "Books"
+   },
+   "x_label": "Day"
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_c1c6d61f09ea",
+  "test": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Percentages",
+  "difficulty": "Hard",
+  "passage": "The bar graph shows bags of rice sold.",
+  "prompt": "The value for shop B is what percent greater than the value for shop A?",
+  "choice_a": "28.6%",
+  "choice_b": "20%",
+  "choice_c": "140%",
+  "choice_d": "40%",
+  "correct_answer": "D",
+  "rationale": "Percent greater = (difference ÷ smaller value) × 100 = (70 - 50) ÷ 50 × 100 = 40%.",
+  "figure": {
+   "type": "bar",
+   "title": "Bags of rice sold",
+   "categories": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "values": [
+    50,
+    70,
+    30,
+    20
+   ],
+   "y": {
+    "min": 0,
+    "max": 90,
+    "step": 10,
+    "label": "Bags"
+   },
+   "x_label": "Shop"
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_df6def40d884",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Right triangles",
+  "difficulty": "Easy",
+  "passage": "The figure shows a right triangle with legs of the lengths given.",
+  "prompt": "What is the value of x?",
+  "choice_a": "1",
+  "choice_b": "5",
+  "choice_c": "7",
+  "choice_d": "6",
+  "correct_answer": "B",
+  "rationale": "x is the hypotenuse. By the Pythagorean theorem, x² = 3² + 4² = 25, so x = 5.",
+  "figure": {
+   "type": "shape",
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     6.0,
+     0
+    ],
+    [
+     6.0,
+     4.5
+    ]
+   ],
+   "right_angle": [
+    6.0,
+    0
+   ],
+   "labels": [
+    {
+     "at": [
+      3.0,
+      -0.45
+     ],
+     "text": "4"
+    },
+    {
+     "at": [
+      6.5,
+      2.25
+     ],
+     "text": "3"
+    },
+    {
+     "at": [
+      2.5,
+      2.65
+     ],
+     "text": "x"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_d45d67c2ce4a",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Right triangles",
+  "difficulty": "Easy",
+  "passage": "The figure shows a right triangle with legs of the lengths given.",
+  "prompt": "What is the value of x?",
+  "choice_a": "13",
+  "choice_b": "14",
+  "choice_c": "7",
+  "choice_d": "17",
+  "correct_answer": "A",
+  "rationale": "x is the hypotenuse. By the Pythagorean theorem, x² = 5² + 12² = 169, so x = 13.",
+  "figure": {
+   "type": "shape",
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     6.0,
+     0
+    ],
+    [
+     6.0,
+     2.5
+    ]
+   ],
+   "right_angle": [
+    6.0,
+    0
+   ],
+   "labels": [
+    {
+     "at": [
+      3.0,
+      -0.45
+     ],
+     "text": "12"
+    },
+    {
+     "at": [
+      6.5,
+      1.25
+     ],
+     "text": "5"
+    },
+    {
+     "at": [
+      2.5,
+      1.65
+     ],
+     "text": "x"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_da9383d5368d",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Right triangles",
+  "difficulty": "Medium",
+  "passage": "The figure shows a right triangle with legs of the lengths given.",
+  "prompt": "What is the value of x?",
+  "choice_a": "2",
+  "choice_b": "11",
+  "choice_c": "10",
+  "choice_d": "14",
+  "correct_answer": "C",
+  "rationale": "x is the hypotenuse. By the Pythagorean theorem, x² = 6² + 8² = 100, so x = 10.",
+  "figure": {
+   "type": "shape",
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     6.0,
+     0
+    ],
+    [
+     6.0,
+     4.5
+    ]
+   ],
+   "right_angle": [
+    6.0,
+    0
+   ],
+   "labels": [
+    {
+     "at": [
+      3.0,
+      -0.45
+     ],
+     "text": "8"
+    },
+    {
+     "at": [
+      6.5,
+      2.25
+     ],
+     "text": "6"
+    },
+    {
+     "at": [
+      2.5,
+      2.65
+     ],
+     "text": "x"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_8e5483b134d3",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Right triangles",
+  "difficulty": "Medium",
+  "passage": "The figure shows a right triangle with legs of the lengths given.",
+  "prompt": "What is the value of x?",
+  "choice_a": "18",
+  "choice_b": "17",
+  "choice_c": "23",
+  "choice_d": "7",
+  "correct_answer": "B",
+  "rationale": "x is the hypotenuse. By the Pythagorean theorem, x² = 8² + 15² = 289, so x = 17.",
+  "figure": {
+   "type": "shape",
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     6.0,
+     0
+    ],
+    [
+     6.0,
+     3.2
+    ]
+   ],
+   "right_angle": [
+    6.0,
+    0
+   ],
+   "labels": [
+    {
+     "at": [
+      3.0,
+      -0.45
+     ],
+     "text": "15"
+    },
+    {
+     "at": [
+      6.5,
+      1.6
+     ],
+     "text": "8"
+    },
+    {
+     "at": [
+      2.5,
+      2.0
+     ],
+     "text": "x"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_218aaf64093f",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Right triangles",
+  "difficulty": "Medium",
+  "passage": "In the right triangle shown, θ is the angle at the bottom left vertex.",
+  "prompt": "What is the value of cos θ?",
+  "choice_a": "5/3",
+  "choice_b": "4/5",
+  "choice_c": "3/5",
+  "choice_d": "4/3",
+  "correct_answer": "B",
+  "rationale": "For angle θ, the opposite side is 9, the adjacent side is 12 and the hypotenuse is 15. cos θ = adjacent/hypotenuse = 4/5.",
+  "figure": {
+   "type": "shape",
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     6.0,
+     0
+    ],
+    [
+     6.0,
+     4.5
+    ]
+   ],
+   "right_angle": [
+    6.0,
+    0
+   ],
+   "labels": [
+    {
+     "at": [
+      3.0,
+      -0.45
+     ],
+     "text": "12"
+    },
+    {
+     "at": [
+      6.5,
+      2.25
+     ],
+     "text": "9"
+    },
+    {
+     "at": [
+      2.5,
+      2.65
+     ],
+     "text": "15"
+    },
+    {
+     "at": [
+      0.9,
+      0.3
+     ],
+     "text": "θ"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_9ca8725bc7fa",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Right triangles",
+  "difficulty": "Medium",
+  "passage": "In the right triangle shown, θ is the angle at the bottom left vertex.",
+  "prompt": "What is the value of sin θ?",
+  "choice_a": "25/7",
+  "choice_b": "24/25",
+  "choice_c": "7/25",
+  "choice_d": "24/7",
+  "correct_answer": "C",
+  "rationale": "For angle θ, the opposite side is 7, the adjacent side is 24 and the hypotenuse is 25. sin θ = opposite/hypotenuse = 7/25.",
+  "figure": {
+   "type": "shape",
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     6.0,
+     0
+    ],
+    [
+     6.0,
+     1.75
+    ]
+   ],
+   "right_angle": [
+    6.0,
+    0
+   ],
+   "labels": [
+    {
+     "at": [
+      3.0,
+      -0.45
+     ],
+     "text": "24"
+    },
+    {
+     "at": [
+      6.5,
+      0.875
+     ],
+     "text": "7"
+    },
+    {
+     "at": [
+      2.5,
+      1.275
+     ],
+     "text": "25"
+    },
+    {
+     "at": [
+      0.9,
+      0.3
+     ],
+     "text": "θ"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_809cc0814a64",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Right triangles",
+  "difficulty": "Hard",
+  "passage": "In the right triangle shown, θ is the angle at the bottom left vertex.",
+  "prompt": "What is the value of cos θ?",
+  "choice_a": "5/3",
+  "choice_b": "3/5",
+  "choice_c": "4/3",
+  "choice_d": "4/5",
+  "correct_answer": "D",
+  "rationale": "For angle θ, the opposite side is 12, the adjacent side is 16 and the hypotenuse is 20. cos θ = adjacent/hypotenuse = 4/5.",
+  "figure": {
+   "type": "shape",
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     6.0,
+     0
+    ],
+    [
+     6.0,
+     4.5
+    ]
+   ],
+   "right_angle": [
+    6.0,
+    0
+   ],
+   "labels": [
+    {
+     "at": [
+      3.0,
+      -0.45
+     ],
+     "text": "16"
+    },
+    {
+     "at": [
+      6.5,
+      2.25
+     ],
+     "text": "12"
+    },
+    {
+     "at": [
+      2.5,
+      2.65
+     ],
+     "text": "20"
+    },
+    {
+     "at": [
+      0.9,
+      0.3
+     ],
+     "text": "θ"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_a3a2f1b686e5",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Right triangles",
+  "difficulty": "Hard",
+  "passage": "In the right triangle shown, θ is the angle at the bottom left vertex.",
+  "prompt": "What is the value of sin θ?",
+  "choice_a": "20/29",
+  "choice_b": "21/20",
+  "choice_c": "21/29",
+  "choice_d": "29/20",
+  "correct_answer": "A",
+  "rationale": "For angle θ, the opposite side is 20, the adjacent side is 21 and the hypotenuse is 29. sin θ = opposite/hypotenuse = 20/29.",
+  "figure": {
+   "type": "shape",
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     6.0,
+     0
+    ],
+    [
+     6.0,
+     5.7142857142857135
+    ]
+   ],
+   "right_angle": [
+    6.0,
+    0
+   ],
+   "labels": [
+    {
+     "at": [
+      3.0,
+      -0.45
+     ],
+     "text": "21"
+    },
+    {
+     "at": [
+      6.5,
+      2.8571428571428568
+     ],
+     "text": "20"
+    },
+    {
+     "at": [
+      2.5,
+      3.2571428571428567
+     ],
+     "text": "29"
+    },
+    {
+     "at": [
+      0.9,
+      0.3
+     ],
+     "text": "θ"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_8e984c0178ed",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Circles",
+  "difficulty": "Easy",
+  "passage": "The figure shows a circle with center O. The radius shown has length 7.",
+  "prompt": "What is the area of the circle?",
+  "choice_a": "14π",
+  "choice_b": "196π",
+  "choice_c": "49π",
+  "choice_d": "7π",
+  "correct_answer": "C",
+  "rationale": "The radius is 7. Area = πr² = π(7)² = 49π.",
+  "figure": {
+   "type": "shape",
+   "circle": {
+    "cx": 0,
+    "cy": 0,
+    "r": 3
+   },
+   "segment": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "labels": [
+    {
+     "at": [
+      1.5,
+      0.4
+     ],
+     "text": "7"
+    }
+   ],
+   "dot": [
+    0,
+    0
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_4eae3f4ceed4",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Circles",
+  "difficulty": "Easy",
+  "passage": "The figure shows a circle with center O. The diameter shown has length 8.",
+  "prompt": "What is the area of the circle?",
+  "choice_a": "4π",
+  "choice_b": "64π",
+  "choice_c": "16π",
+  "choice_d": "8π",
+  "correct_answer": "C",
+  "rationale": "The radius is 4 (half the diameter). Area = πr² = π(4)² = 16π.",
+  "figure": {
+   "type": "shape",
+   "circle": {
+    "cx": 0,
+    "cy": 0,
+    "r": 3
+   },
+   "segment": [
+    [
+     -3,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "labels": [
+    {
+     "at": [
+      0,
+      0.4
+     ],
+     "text": "8"
+    }
+   ],
+   "dot": [
+    0,
+    0
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_1074c3867fcd",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Circles",
+  "difficulty": "Easy",
+  "passage": "The figure shows a circle with center O. The radius shown has length 9.",
+  "prompt": "What is the area of the circle?",
+  "choice_a": "18π",
+  "choice_b": "81π",
+  "choice_c": "9π",
+  "choice_d": "324π",
+  "correct_answer": "B",
+  "rationale": "The radius is 9. Area = πr² = π(9)² = 81π.",
+  "figure": {
+   "type": "shape",
+   "circle": {
+    "cx": 0,
+    "cy": 0,
+    "r": 3
+   },
+   "segment": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "labels": [
+    {
+     "at": [
+      1.5,
+      0.4
+     ],
+     "text": "9"
+    }
+   ],
+   "dot": [
+    0,
+    0
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_9cf32401d162",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Circles",
+  "difficulty": "Medium",
+  "passage": "The figure shows a circle with center O. The diameter shown has length 18.",
+  "prompt": "What is the circumference of the circle?",
+  "choice_a": "36π",
+  "choice_b": "18π",
+  "choice_c": "81π",
+  "choice_d": "9π",
+  "correct_answer": "B",
+  "rationale": "Circumference = 2πr = 2π(9) = 18π.",
+  "figure": {
+   "type": "shape",
+   "circle": {
+    "cx": 0,
+    "cy": 0,
+    "r": 3
+   },
+   "segment": [
+    [
+     -3,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "labels": [
+    {
+     "at": [
+      0,
+      0.4
+     ],
+     "text": "18"
+    }
+   ],
+   "dot": [
+    0,
+    0
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_350892189dfd",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Circles",
+  "difficulty": "Medium",
+  "passage": "The figure shows a circle with center O. The radius shown has length 10.",
+  "prompt": "What is the circumference of the circle?",
+  "choice_a": "100π",
+  "choice_b": "10π",
+  "choice_c": "40π",
+  "choice_d": "20π",
+  "correct_answer": "D",
+  "rationale": "Circumference = 2πr = 2π(10) = 20π.",
+  "figure": {
+   "type": "shape",
+   "circle": {
+    "cx": 0,
+    "cy": 0,
+    "r": 3
+   },
+   "segment": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "labels": [
+    {
+     "at": [
+      1.5,
+      0.4
+     ],
+     "text": "10"
+    }
+   ],
+   "dot": [
+    0,
+    0
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_7a5c3f32cdf7",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Circles",
+  "difficulty": "Medium",
+  "passage": "The figure shows a circle with center O. The diameter shown has length 8.",
+  "prompt": "What is the circumference of the circle?",
+  "choice_a": "16π",
+  "choice_b": "4π",
+  "choice_c": "8π",
+  "choice_d": "32π",
+  "correct_answer": "C",
+  "rationale": "Circumference = 2πr = 2π(4) = 8π.",
+  "figure": {
+   "type": "shape",
+   "circle": {
+    "cx": 0,
+    "cy": 0,
+    "r": 3
+   },
+   "segment": [
+    [
+     -3,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "labels": [
+    {
+     "at": [
+      0,
+      0.4
+     ],
+     "text": "8"
+    }
+   ],
+   "dot": [
+    0,
+    0
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_b40573407976",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Area and perimeter",
+  "difficulty": "Medium",
+  "passage": "The figure is a 11-by-6 rectangle with a 5-by-2 rectangle cut from one corner. All angles are right angles.",
+  "prompt": "What is the area of the figure?",
+  "choice_a": "56",
+  "choice_b": "66",
+  "choice_c": "61",
+  "choice_d": "34",
+  "correct_answer": "A",
+  "rationale": "Area of the full rectangle: 11 × 6 = 66. Subtract the cut-out corner: 5 × 2 = 10. Area = 66 - 10 = 56.",
+  "figure": {
+   "type": "shape",
+   "polygon": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     6.0,
+     2.1818181818181817
+    ],
+    [
+     3.2727272727272725,
+     2.1818181818181817
+    ],
+    [
+     3.2727272727272725,
+     3.2727272727272725
+    ],
+    [
+     0.0,
+     3.2727272727272725
+    ]
+   ],
+   "labels": [
+    {
+     "at": [
+      3.0,
+      -0.45
+     ],
+     "text": "11"
+    },
+    {
+     "at": [
+      -0.55,
+      1.6363636363636362
+     ],
+     "text": "6"
+    },
+    {
+     "at": [
+      4.636363636363636,
+      2.5318181818181817
+     ],
+     "text": "5"
+    },
+    {
+     "at": [
+      3.7227272727272727,
+      2.727272727272727
+     ],
+     "text": "2"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_cd3558a53017",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Area and perimeter",
+  "difficulty": "Medium",
+  "passage": "The figure is a 8-by-7 rectangle with a 3-by-2 rectangle cut from one corner. All angles are right angles.",
+  "prompt": "What is the area of the figure?",
+  "choice_a": "56",
+  "choice_b": "53",
+  "choice_c": "50",
+  "choice_d": "30",
+  "correct_answer": "C",
+  "rationale": "Area of the full rectangle: 8 × 7 = 56. Subtract the cut-out corner: 3 × 2 = 6. Area = 56 - 6 = 50.",
+  "figure": {
+   "type": "shape",
+   "polygon": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     6.0,
+     3.75
+    ],
+    [
+     3.75,
+     3.75
+    ],
+    [
+     3.75,
+     5.25
+    ],
+    [
+     0.0,
+     5.25
+    ]
+   ],
+   "labels": [
+    {
+     "at": [
+      3.0,
+      -0.45
+     ],
+     "text": "8"
+    },
+    {
+     "at": [
+      -0.55,
+      2.625
+     ],
+     "text": "7"
+    },
+    {
+     "at": [
+      4.875,
+      4.1
+     ],
+     "text": "3"
+    },
+    {
+     "at": [
+      4.2,
+      4.5
+     ],
+     "text": "2"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_f76ec436732c",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Area and perimeter",
+  "difficulty": "Medium",
+  "passage": "The figure is a 12-by-7 rectangle with a 3-by-2 rectangle cut from one corner. All angles are right angles.",
+  "prompt": "What is the area of the figure?",
+  "choice_a": "38",
+  "choice_b": "78",
+  "choice_c": "84",
+  "choice_d": "81",
+  "correct_answer": "B",
+  "rationale": "Area of the full rectangle: 12 × 7 = 84. Subtract the cut-out corner: 3 × 2 = 6. Area = 84 - 6 = 78.",
+  "figure": {
+   "type": "shape",
+   "polygon": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     6.0,
+     2.5
+    ],
+    [
+     4.5,
+     2.5
+    ],
+    [
+     4.5,
+     3.5
+    ],
+    [
+     0.0,
+     3.5
+    ]
+   ],
+   "labels": [
+    {
+     "at": [
+      3.0,
+      -0.45
+     ],
+     "text": "12"
+    },
+    {
+     "at": [
+      -0.55,
+      1.75
+     ],
+     "text": "7"
+    },
+    {
+     "at": [
+      5.25,
+      2.85
+     ],
+     "text": "3"
+    },
+    {
+     "at": [
+      4.95,
+      3.0
+     ],
+     "text": "2"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_a71aa035b30a",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Area and perimeter",
+  "difficulty": "Medium",
+  "passage": "The figure is a 14-by-6 rectangle with a 8-by-2 rectangle cut from one corner. All angles are right angles.",
+  "prompt": "What is the area of the figure?",
+  "choice_a": "76",
+  "choice_b": "40",
+  "choice_c": "84",
+  "choice_d": "68",
+  "correct_answer": "D",
+  "rationale": "Area of the full rectangle: 14 × 6 = 84. Subtract the cut-out corner: 8 × 2 = 16. Area = 84 - 16 = 68.",
+  "figure": {
+   "type": "shape",
+   "polygon": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.7142857142857142
+    ],
+    [
+     2.571428571428571,
+     1.7142857142857142
+    ],
+    [
+     2.571428571428571,
+     2.571428571428571
+    ],
+    [
+     0.0,
+     2.571428571428571
+    ]
+   ],
+   "labels": [
+    {
+     "at": [
+      3.0,
+      -0.45
+     ],
+     "text": "14"
+    },
+    {
+     "at": [
+      -0.55,
+      1.2857142857142856
+     ],
+     "text": "6"
+    },
+    {
+     "at": [
+      4.285714285714286,
+      2.064285714285714
+     ],
+     "text": "8"
+    },
+    {
+     "at": [
+      3.0214285714285714,
+      2.142857142857143
+     ],
+     "text": "2"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_b60f77dd9875",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Area and perimeter",
+  "difficulty": "Medium",
+  "passage": "The figure is a 8-by-8 rectangle with a 3-by-4 rectangle cut from one corner. All angles are right angles.",
+  "prompt": "What is the area of the figure?",
+  "choice_a": "52",
+  "choice_b": "58",
+  "choice_c": "64",
+  "choice_d": "32",
+  "correct_answer": "A",
+  "rationale": "Area of the full rectangle: 8 × 8 = 64. Subtract the cut-out corner: 3 × 4 = 12. Area = 64 - 12 = 52.",
+  "figure": {
+   "type": "shape",
+   "polygon": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     6.0,
+     3.0
+    ],
+    [
+     3.75,
+     3.0
+    ],
+    [
+     3.75,
+     6.0
+    ],
+    [
+     0.0,
+     6.0
+    ]
+   ],
+   "labels": [
+    {
+     "at": [
+      3.0,
+      -0.45
+     ],
+     "text": "8"
+    },
+    {
+     "at": [
+      -0.55,
+      3.0
+     ],
+     "text": "8"
+    },
+    {
+     "at": [
+      4.875,
+      3.35
+     ],
+     "text": "3"
+    },
+    {
+     "at": [
+      4.2,
+      4.5
+     ],
+     "text": "4"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_a73c130f1448",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Area and perimeter",
+  "difficulty": "Hard",
+  "passage": "The figure is a 9-by-6 rectangle with a 4-by-3 rectangle cut from one corner. All angles are right angles.",
+  "prompt": "What is the perimeter of the figure?",
+  "choice_a": "42",
+  "choice_b": "37",
+  "choice_c": "23",
+  "choice_d": "30",
+  "correct_answer": "D",
+  "rationale": "Cutting a rectangular corner moves two edges inward without changing their total length, so the perimeter equals the full rectangle's: 2(9 + 6) = 30.",
+  "figure": {
+   "type": "shape",
+   "polygon": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     6.0,
+     2.0
+    ],
+    [
+     3.333333333333333,
+     2.0
+    ],
+    [
+     3.333333333333333,
+     4.0
+    ],
+    [
+     0.0,
+     4.0
+    ]
+   ],
+   "labels": [
+    {
+     "at": [
+      3.0,
+      -0.45
+     ],
+     "text": "9"
+    },
+    {
+     "at": [
+      -0.55,
+      2.0
+     ],
+     "text": "6"
+    },
+    {
+     "at": [
+      4.666666666666666,
+      2.35
+     ],
+     "text": "4"
+    },
+    {
+     "at": [
+      3.783333333333333,
+      3.0
+     ],
+     "text": "3"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_0f7e9e0ea8f0",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Area and perimeter",
+  "difficulty": "Hard",
+  "passage": "The figure is a 10-by-10 rectangle with a 3-by-4 rectangle cut from one corner. All angles are right angles.",
+  "prompt": "What is the perimeter of the figure?",
+  "choice_a": "47",
+  "choice_b": "33",
+  "choice_c": "40",
+  "choice_d": "88",
+  "correct_answer": "C",
+  "rationale": "Cutting a rectangular corner moves two edges inward without changing their total length, so the perimeter equals the full rectangle's: 2(10 + 10) = 40.",
+  "figure": {
+   "type": "shape",
+   "polygon": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     6.0,
+     3.5999999999999996
+    ],
+    [
+     4.2,
+     3.5999999999999996
+    ],
+    [
+     4.2,
+     6.0
+    ],
+    [
+     0.0,
+     6.0
+    ]
+   ],
+   "labels": [
+    {
+     "at": [
+      3.0,
+      -0.45
+     ],
+     "text": "10"
+    },
+    {
+     "at": [
+      -0.55,
+      3.0
+     ],
+     "text": "10"
+    },
+    {
+     "at": [
+      5.1,
+      3.9499999999999997
+     ],
+     "text": "3"
+    },
+    {
+     "at": [
+      4.65,
+      4.8
+     ],
+     "text": "4"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ },
+ {
+  "question_id": "gbfig_49b669032cc1",
+  "test": "Math",
+  "domain": "Geometry and Trigonometry",
+  "skill": "Area and perimeter",
+  "difficulty": "Hard",
+  "passage": "The figure is a 11-by-9 rectangle with a 4-by-5 rectangle cut from one corner. All angles are right angles.",
+  "prompt": "What is the perimeter of the figure?",
+  "choice_a": "79",
+  "choice_b": "31",
+  "choice_c": "49",
+  "choice_d": "40",
+  "correct_answer": "D",
+  "rationale": "Cutting a rectangular corner moves two edges inward without changing their total length, so the perimeter equals the full rectangle's: 2(11 + 9) = 40.",
+  "figure": {
+   "type": "shape",
+   "polygon": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     6.0,
+     2.1818181818181817
+    ],
+    [
+     3.818181818181818,
+     2.1818181818181817
+    ],
+    [
+     3.818181818181818,
+     4.909090909090908
+    ],
+    [
+     0.0,
+     4.909090909090908
+    ]
+   ],
+   "labels": [
+    {
+     "at": [
+      3.0,
+      -0.45
+     ],
+     "text": "11"
+    },
+    {
+     "at": [
+      -0.55,
+      2.454545454545454
+     ],
+     "text": "9"
+    },
+    {
+     "at": [
+      4.909090909090908,
+      2.5318181818181817
+     ],
+     "text": "4"
+    },
+    {
+     "at": [
+      4.268181818181818,
+      3.545454545454545
+     ],
+     "text": "5"
+    }
+   ]
+  },
+  "source_file": "generate_figure_questions.py"
+ }
+]

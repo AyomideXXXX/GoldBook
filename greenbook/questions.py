@@ -32,6 +32,7 @@ def public_question(row: dict[str, Any]) -> dict[str, Any]:
             "C": row["choice_c"],
             "D": row["choice_d"],
         },
+        "figure": row.get("figure"),
     }
 
 

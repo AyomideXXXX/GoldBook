@@ -354,6 +354,34 @@ html.auth-pending::after {
   .action-grid { grid-template-columns: 1fr; }
 }
 
+/* ---------- question figures (graphs, tables, shapes) ---------- */
+.question-figure { margin: 0 0 22px; padding: 14px 12px 10px; background: var(--paper-raised); border: 1px solid var(--rule); border-radius: 10px; }
+.question-figure .figure-svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+.question-figure text { font-family: var(--font-body); fill: var(--ink); }
+.question-figure .fig-title { font-size: 14px; font-weight: 600; }
+.question-figure .fig-tick { font-size: 12px; fill: var(--graphite); }
+.question-figure .fig-axis-name { font-size: 13px; font-style: italic; fill: var(--graphite); }
+.question-figure .fig-mark { font-size: 12.5px; font-weight: 600; }
+.question-figure .fig-shape-label { font-size: 15px; font-weight: 600; font-style: italic; }
+.fig-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; margin-top: 6px; font-size: 13px; color: var(--graphite); }
+.fig-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.fig-legend i { display: inline-block; width: 26px; }
+.fig-note { margin: 6px 0 0; font-size: 12.5px; color: var(--graphite); text-align: center; }
+.fig-table-wrap { overflow-x: auto; }
+.fig-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.fig-table caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 2px 8px; }
+.fig-table th, .fig-table td { padding: 7px 10px; border: 1px solid var(--rule-dark); text-align: left; vertical-align: top; }
+.fig-table thead th { background: var(--brass-dim); font-weight: 600; }
+.fig-table tbody th { font-weight: 500; }
+@media (max-width: 820px) {
+  .question-figure { padding: 10px 6px 8px; margin-left: -4px; margin-right: -4px; }
+  .fig-table { font-size: 13.5px; }
+  .question-figure .fig-tick, .question-figure .fig-mark { font-size: 15px; }
+  .question-figure .fig-axis-name { font-size: 15px; }
+  .question-figure .fig-title { font-size: 16px; }
+  .fig-table th, .fig-table td { padding: 6px 7px; }
+}
+
 @media (max-width: 820px) {
   .mobile-header { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; height: 62px; padding: 0 18px; border-bottom: 1px solid var(--rule); background: rgba(255,254,251,.96); backdrop-filter: blur(8px); }
   .mobile-wordmark { padding: 0; }

@@ -14,10 +14,10 @@ def main() -> None:
     with gzip.open(ROOT / "data" / "questions_seed.csv.gz", "rt", encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
     ids = {row["question_id"] for row in rows}
-    assert len(rows) == 2065, len(rows)
+    assert len(rows) == 2165, len(rows)
     assert len(ids) == len(rows), "Duplicate question IDs"
     assert sum(row["test"] == "Reading and Writing" for row in rows) == 1535
-    assert sum(row["test"] == "Math" for row in rows) == 530
+    assert sum(row["test"] == "Math" for row in rows) == 630
     assert all(row["correct_answer"] in {"A", "B", "C", "D"} for row in rows)
 
     tests = json.loads((ROOT / "data" / "practice_tests_seed.json").read_text(encoding="utf-8"))["tests"]
@@ -55,7 +55,10 @@ def main() -> None:
             assert "class_id" not in classes_policy, "classes_manage policy references a nonexistent class_id column"
 
     print("Greenbook project validation passed.")
-    print("Questions: 2,065 (1,535 English; 530 Math)")
+    figures = [json.loads(row["figure"]) for row in rows if row.get("figure")]
+    assert len(figures) == 126 and all(f.get("type") in {"chart", "bar", "table", "shape"} for f in figures)
+    hidden = sum(row.get("hidden") == "true" for row in rows)
+    print(f"Questions: 2,165 (1,535 English; 630 Math); {len(figures)} with figures; {hidden} hidden")
     print("Practice tests: 4 x 98 questions; 392 unique assigned questions")
 
 

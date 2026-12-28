@@ -32,7 +32,7 @@ app.config["MAX_CONTENT_LENGTH"] = 2_000_000
 QUESTION_GRADE_COLUMNS = "question_id, test, domain, skill, difficulty, correct_answer, rationale"
 QUESTION_PUBLIC_COLUMNS = (
     "question_id, test, domain, skill, difficulty, passage, prompt, "
-    "choice_a, choice_b, choice_c, choice_d"
+    "choice_a, choice_b, choice_c, choice_d, figure"
 )
 
 
@@ -160,7 +160,7 @@ def api_health():
         return jsonify(status="configuration-required", missing=missing), 503
     with connection() as conn:
         counts = conn.execute(
-            "select test, count(*)::int as count from public.questions group by test order by test"
+            "select test, count(*)::int as count from public.questions where not hidden group by test order by test"
         ).fetchall()
     return jsonify(status="ok", database="postgresql", questions={row["test"]: row["count"] for row in counts})
 
@@ -273,7 +273,7 @@ def api_claim_educator():
 @require_auth
 def api_meta():
     with connection() as conn:
-        counts = conn.execute("select test, count(*)::int as count from public.questions group by test").fetchall()
+        counts = conn.execute("select test, count(*)::int as count from public.questions where not hidden group by test").fetchall()
     by_test = {row["test"]: row["count"] for row in counts}
     return jsonify(
         sections={"English": by_test.get("Reading and Writing", 0), "Math": by_test.get("Math", 0)},
@@ -288,9 +288,9 @@ def api_meta():
 def api_filters():
     test_name = section_test_name(request.args.get("section"))
     params: list[Any] = []
-    where = ""
+    where = "where not hidden"
     if test_name:
-        where = "where test = %s"
+        where = "where not hidden and test = %s"
         params.append(test_name)
     with connection() as conn:
         rows = conn.execute(
@@ -339,7 +339,7 @@ def api_random_question():
     test_name = section_test_name(request.args.get("section", "English"))
     if test_name is None:
         return jsonify(error="section must be English or Math"), 400
-    conditions = ["test = %s"]
+    conditions = ["test = %s", "not hidden"]
     params: list[Any] = [test_name]
     for field in ("domain", "skill", "difficulty"):
         value = request.args.get(field, "").strip()
@@ -362,8 +362,8 @@ def api_random_question():
 @require_auth
 def api_diagnostic():
     with connection() as conn:
-        english_rows = conn.execute(f"select {QUESTION_PUBLIC_COLUMNS} from public.questions where test = 'Reading and Writing'").fetchall()
-        math_rows = conn.execute(f"select {QUESTION_PUBLIC_COLUMNS} from public.questions where test = 'Math'").fetchall()
+        english_rows = conn.execute(f"select {QUESTION_PUBLIC_COLUMNS} from public.questions where test = 'Reading and Writing' and not hidden").fetchall()
+        math_rows = conn.execute(f"select {QUESTION_PUBLIC_COLUMNS} from public.questions where test = 'Math' and not hidden").fetchall()
     return jsonify(
         title="40-Question Diagnostic",
         score_note="Projected section scores use a transparent 200–800 GoldBook scale and are not official SAT scores.",
@@ -834,7 +834,7 @@ def api_revisitor():
                      max(qa.attempted_at) filter (where not qa.correct) over (partition by qa.question_id) as last_wrong_at
               from public.question_attempts qa
               join public.questions q on q.question_id = qa.question_id
-              where qa.user_id = %s and qa.selected_answer is not null
+              where qa.user_id = %s and qa.selected_answer is not null and not q.hidden
             )
             select question_id, section, domain, skill, difficulty, wrong_count,
                    first_wrong_at, last_wrong_at, attempted_at as latest_attempt_at, correct as latest_correct
@@ -1609,7 +1609,7 @@ def api_challenges():
     title = str(body.get("title") or "").strip()[:80] or f"{subject} challenge"
 
     tests = CHALLENGE_SUBJECTS[subject]
-    conditions = ["test = any(%s)"]
+    conditions = ["test = any(%s)", "not hidden"]
     params: list[Any] = [tests]
     if difficulty != "Mixed":
         conditions.append("difficulty = %s")

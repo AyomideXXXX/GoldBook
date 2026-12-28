@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 QUESTION_COLUMNS = [
     "question_id", "test", "domain", "skill", "difficulty", "passage", "prompt",
     "choice_a", "choice_b", "choice_c", "choice_d", "correct_answer", "rationale",
-    "source_file", "raw_json", "updated_at",
+    "source_file", "raw_json", "updated_at", "figure", "hidden",
 ]
 
 

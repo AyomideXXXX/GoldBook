@@ -99,6 +99,7 @@
 
   function createChoiceButtons(container, question, selectedAnswer, onSelect, reveal = null) {
     container.innerHTML = "";
+    if (window.GoldBookFigures) window.GoldBookFigures.attach(container, question);
     Object.entries(question.choices).forEach(([letter, text]) => {
       const button = document.createElement("button");
       button.type = "button";

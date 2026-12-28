@@ -358,3 +358,12 @@ MIGRATION_REPORT.md            Conversion summary
 #   G o l d B o o k 
  
  
+## Question figures (graphs, tables, diagrams)
+
+Questions can carry a `figure` (JSON) that `public/static/js/figures.js` draws as SVG on every question page — no image files. Types: `chart` (lines, curves, scatterplots with a best-fit line), `bar`, `table` and `shape` (triangles, circles, composite rectangles).
+
+- `data/figure_questions.json` — 100 original Math questions with figures, made by `scripts/generate_figure_questions.py`. Every answer is computed from the numbers drawn.
+- `data/rebuilt_tables.json` — 26 English data tables rebuilt from the numbers in each question.
+- Questions whose graph was lost in the export are kept but marked `hidden`, so they never appear in the bank, diagnostic, challenges, Revisitor or WhatsApp.
+- On WhatsApp, tables are sent as text; graph and diagram questions are skipped (or, inside a challenge, the bot says to open them on the website).
+- `scripts/build_question_fixes.py` produced migrations 007–009 and the updated seed from the original export (it refuses to run twice on the same seed).

@@ -143,12 +143,30 @@ def clip(text: str, limit: int) -> str:
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
+def table_text(fig: dict[str, Any]) -> str:
+    """A small table as text lines, e.g. 'Canada – 1995: 0.73 · 2020: 0.59'."""
+    cols = fig.get("columns") or []
+    lines = [f"*{fig.get('title', 'Table')}*"]
+    for row in fig.get("rows") or []:
+        rest = " · ".join(f"{c}: {v}" for c, v in zip(cols[1:], row[1:]))
+        lines.append(f"• {row[0]} – {rest}" if rest else f"• {row[0]}")
+    if fig.get("note"):
+        lines.append(fig["note"])
+    return "\n".join(lines)
+
+
 def format_question(q: dict[str, Any], header: str, room: int = MAX_MESSAGE) -> str:
     choices = "\n".join(f"*{letter})* {clip(q[f'choice_{letter.lower()}'], 400)}" for letter in "ABCD")
     meta = f"{section_label(q['test'])} · {q['domain']} · {q['difficulty']}"
     tail = f"*{clip(q['prompt'], 600)}*\n\n{choices}\n\nReply A, B, C or D · SKIP · STOP"
-    passage = clip(q.get("passage") or "", max(0, room - len(header) - len(meta) - len(tail) - 20))
+    fig = q.get("figure") or {}
+    table = clip(table_text(fig), 1500) if fig.get("type") == "table" else ""
+    passage = clip(q.get("passage") or "", max(0, room - len(header) - len(meta) - len(tail) - len(table) - 20))
     parts = [f"*{header}* · {meta}"]
+    if table:
+        parts.append(table)
+    elif fig:
+        parts.append("_This question has a graph or diagram. Open it on the GoldBook website to see it, or reply SKIP._")
     if passage:
         parts.append(passage)
     parts.append(tail)
@@ -203,7 +221,9 @@ class Bot:
         return dict(row) if row else None
 
     def pick_question(self, state: dict[str, Any], user_id: Any) -> dict[str, Any] | None:
-        conditions, params = [], []
+        # Graphs and shapes can't be shown in a text message, so the bot skips those questions.
+        conditions = ["not hidden", "(figure is null or figure->>'type' = 'table')"]
+        params: list[Any] = []
         if state.get("test"):
             conditions.append("test = %s")
             params.append(state["test"])
