@@ -48,6 +48,15 @@ Setup (once):
 4. In Vercel add `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_APP_SECRET` (App settings → Basic), `WHATSAPP_VERIFY_TOKEN` (a long phrase you make up) and `WHATSAPP_DISPLAY_NUMBER` (e.g. `2348012345678`), then redeploy.
 5. In the app's WhatsApp → Configuration, set the callback URL to `https://YOUR-SITE/api/whatsapp/webhook`, paste the same verify token, and subscribe to the `messages` field.
 
+#### Daily questions
+
+Students send `DAILY ON` (English by default; `DAILY MATH`, `DAILY MIXED`, `DAILY OFF`). Vercel Cron (see `vercel.json`) calls `/api/cron/daily-question` at about 07:00 and 18:00 Lagos time; on the free Hobby plan each run can arrive up to an hour late.
+
+- If the student has written to GoldBook in the last 23.5 hours, the question itself is sent (an ordinary message).
+- Otherwise the morning run sends the approved template `WHATSAPP_DAILY_TEMPLATE`, and the question follows when they reply GO. The evening run skips them, so nobody gets more than one paid message a day.
+- Create the template in WhatsApp Manager → Message templates: name `goldbook_daily_question`, category Marketing, language English, body *"Your GoldBook question of the day is ready. Reply GO to get it, or DAILY OFF to stop these messages."*, with Quick reply buttons **GO** and **DAILY OFF**.
+- Add `CRON_SECRET` (any long random text) and `WHATSAPP_DAILY_TEMPLATE=goldbook_daily_question` in Vercel, then run `migrations/006_whatsapp_daily.sql`.
+
 Costs: since 1 October 2026 Meta charges for replies after the first 1,000 service messages per number each month. The bot sends one reply per student message to keep within that.
 
 ### Educators

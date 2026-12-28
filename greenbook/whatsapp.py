@@ -27,6 +27,10 @@ PHONE_NUMBER_ID = os.environ.get("WHATSAPP_PHONE_NUMBER_ID", "").strip()
 APP_SECRET = os.environ.get("WHATSAPP_APP_SECRET", "").strip()
 GRAPH_VERSION = os.environ.get("WHATSAPP_GRAPH_VERSION", "v23.0").strip()
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
+# Approved template used to start a conversation when a student's 24-hour window is closed.
+DAILY_TEMPLATE = os.environ.get("WHATSAPP_DAILY_TEMPLATE", "").strip()
+DAILY_TEMPLATE_LANG = os.environ.get("WHATSAPP_DAILY_TEMPLATE_LANG", "en").strip()
+DAILY_LIMIT_PER_RUN = int(os.environ.get("WHATSAPP_DAILY_LIMIT", "300") or 300)
 
 MAX_MESSAGE = 3900          # WhatsApp allows 4096 characters; keep a margin
 MAX_RATIONALE = 700
@@ -50,12 +54,25 @@ def valid_signature(raw_body: bytes, header: str | None) -> bool:
 
 
 def send_text(phone: str, body: str) -> None:
-    payload = json.dumps({
+    _send({
         "messaging_product": "whatsapp",
         "to": phone,
         "type": "text",
         "text": {"body": body[:4096], "preview_url": False},
-    }).encode()
+    })
+
+
+def send_template(phone: str, name: str, language: str = "en") -> None:
+    _send({
+        "messaging_product": "whatsapp",
+        "to": phone,
+        "type": "template",
+        "template": {"name": name, "language": {"code": language}},
+    })
+
+
+def _send(message: dict[str, Any]) -> None:
+    payload = json.dumps(message).encode()
     req = Request(
         f"https://graph.facebook.com/{GRAPH_VERSION}/{PHONE_NUMBER_ID}/messages",
         data=payload,
@@ -110,6 +127,7 @@ MENU = (
     "*REVIEW* – questions you got wrong before (linked accounts)\n"
     "*CH-XXXXXXX* – send a friend's challenge code to take it\n"
     "*SCORE* – your totals\n"
+    "*DAILY ON* – get an English question every morning and evening (*DAILY MATH* or *DAILY MIXED* to change, *DAILY OFF* to stop)\n"
     "*LINK 123456* – connect your GoldBook account (get the code on your Profile page)\n"
     "*STOP* – end what you're doing\n\n"
     "Answer each question with A, B, C or D."
@@ -165,8 +183,9 @@ class Bot:
     def load_user(self, phone: str, name: str) -> dict[str, Any]:
         row = self.conn.execute(
             """
-            insert into public.whatsapp_users (phone, display_name) values (%s, %s)
-            on conflict (phone) do update set display_name = coalesce(nullif(excluded.display_name, ''), whatsapp_users.display_name)
+            insert into public.whatsapp_users (phone, display_name, last_inbound_at) values (%s, %s, now())
+            on conflict (phone) do update set display_name = coalesce(nullif(excluded.display_name, ''), whatsapp_users.display_name),
+              last_inbound_at = now()
             returning *
             """,
             (phone, name or None),
@@ -241,6 +260,17 @@ class Bot:
         if state.get("mode") == "challenge":
             return self.challenge_turn(user, state, upper)
 
+        if first == "DAILY" or upper in {"STOP DAILY", "DAILY STOP"}:
+            return self.daily_setting(user, words)
+        if state.get("pending_daily") and first in {"GO", "YES", "OK", "READY", "START", "Y"}:
+            return self.serve_daily(user, state.get("slot") or "morning")
+        if state.get("mode") == "daily":
+            letter = upper.strip(" .)").replace("OPTION ", "")
+            if letter in {"A", "B", "C", "D"}:
+                return self.daily_answer(user, state, letter)
+            if first == "SKIP":
+                return self.daily_answer(user, state, None)
+
         if first in {"HI", "HELLO", "HEY", "MENU", "HELP", "START"}:
             self.save_state(phone, {})
             greeting = f"Hi {user['display_name']}! " if user.get("display_name") else "Hi! "
@@ -257,7 +287,7 @@ class Bot:
         code = CHALLENGE_CODE.search(upper)
         if code or first == "CHALLENGE":
             return self.start_challenge(user, code.group(0) if code else "")
-        if first in {"PRACTICE", "P", "REVIEW", "QUIZ"}:
+        if first in {"PRACTICE", "P", "REVIEW", "QUIZ", "GO"}:
             return self.start_practice(user, words)
         if state.get("mode") in {"practice", "review"}:
             if first == "SKIP":
@@ -267,6 +297,51 @@ class Bot:
                 return self.practice_answer(user, state, letter)
             return "Reply with A, B, C or D, or send *SKIP* or *STOP*."
         return "Send *PRACTICE* to start, or *MENU* for everything I can do."
+
+    # ----- daily questions -----
+    def daily_setting(self, user: dict[str, Any], words: list[str]) -> str:
+        option = words[1] if len(words) > 1 else "ON"
+        if words[0] == "STOP" or option in {"OFF", "STOP", "NO"}:
+            self.conn.execute("update public.whatsapp_users set daily_opt_in = false where phone = %s", (user["phone"],))
+            return "Daily questions are off. Send *DAILY ON* any time to start them again."
+        subject = {"ENGLISH": "Reading and Writing", "READING": "Reading and Writing", "MATH": "Math", "MATHS": "Math", "MIXED": "Mixed"}.get(option)
+        if option not in {"ON", "START", "YES"} and subject is None:
+            return "Send *DAILY ON*, *DAILY MATH*, *DAILY ENGLISH*, *DAILY MIXED* or *DAILY OFF*."
+        if subject:
+            self.conn.execute("update public.whatsapp_users set daily_opt_in = true, daily_subject = %s where phone = %s", (subject, user["phone"]))
+        else:
+            self.conn.execute("update public.whatsapp_users set daily_opt_in = true where phone = %s", (user["phone"],))
+            subject = user.get("daily_subject") or "Reading and Writing"
+        label = {"Reading and Writing": "English", "Math": "Math", "Mixed": "mixed"}[subject]
+        return (f"Daily questions are on: one {label} question every morning and one every evening. "
+                "Reply to each with A, B, C or D. Send *DAILY OFF* to stop.")
+
+    def serve_daily(self, user: dict[str, Any], slot: str) -> str:
+        subject = user.get("daily_subject") or "Reading and Writing"
+        state = {"mode": "daily", "slot": slot, "seen": []}
+        if subject != "Mixed":
+            state["test"] = subject
+        q = self.pick_question(state, user.get("user_id"))
+        if q is None:
+            self.save_state(user["phone"], {})
+            return "No question is available right now. Send *PRACTICE* to try others."
+        state["current"] = q["question_id"]
+        self.save_state(user["phone"], state)
+        number = "1 of 2" if slot == "morning" else "2 of 2"
+        return format_question(q, f"Question of the day ({number})")
+
+    def daily_answer(self, user: dict[str, Any], state: dict[str, Any], chosen: str | None) -> str:
+        q = self.question(state.get("current", ""))
+        self.save_state(user["phone"], {})
+        if q is None:
+            return "Send *PRACTICE* for more questions."
+        if chosen:
+            self.record_attempt(user, q, chosen)
+            top = feedback(q, chosen)
+        else:
+            top = f"Skipped. The answer was *{q['correct_answer']}*."
+        later = "Your next question comes this evening." if state.get("slot") == "morning" else "That's today's two. See you tomorrow morning."
+        return f"{top}\n\n{later} Send *PRACTICE* if you want more now."
 
     # ----- linking -----
     def link(self, user: dict[str, Any], code: str) -> str:
@@ -290,6 +365,8 @@ class Bot:
     # ----- practice -----
     def start_practice(self, user: dict[str, Any], words: list[str]) -> str:
         review = words[0] == "REVIEW"
+        if words[0] == "GO":
+            words = ["PRACTICE"]
         if review and not user.get("user_id"):
             return "Review uses the questions you've missed on GoldBook, so link your account first: send *LINK* and the code from your Profile page."
         state: dict[str, Any] = {"mode": "review" if review else "practice", "n": 0, "right": 0, "q": 1, "seen": []}
@@ -441,6 +518,58 @@ class Bot:
         ]
         link = f"\n\nFull review: {SITE_URL}/challenge.html?code={row['code']}" if SITE_URL else ""
         return f"{top}\n\n*Leaderboard: {row['title']}*\n" + ("\n".join(lines) or "Nobody has finished yet.") + link
+
+
+def window_open(user: dict[str, Any]) -> bool:
+    """True if the student wrote to GoldBook in the last 23.5 hours (WhatsApp's free reply window)."""
+    last = user.get("last_inbound_at")
+    return bool(last) and (datetime.now(timezone.utc) - last).total_seconds() < 23.5 * 3600
+
+
+def run_daily(conn: Any, slot: str, finish_challenge: Callable[..., Any]) -> dict[str, int]:
+    """Send the morning or evening daily question to every student who opted in.
+
+    Inside the 24-hour window the question itself is sent (an ordinary message).
+    Outside it, the morning run sends the approved template asking the student to reply GO;
+    the evening run skips them, so a student is never sent more than one paid message a day."""
+    if slot not in {"morning", "evening"}:
+        raise ValueError("slot must be morning or evening")
+    today = datetime.now(timezone.utc).date().isoformat()
+    tag = f"{today}-{slot}"
+    users = conn.execute(
+        """
+        select * from public.whatsapp_users
+        where daily_opt_in and coalesce(last_daily_slot, '') <> %s
+        order by last_inbound_at desc nulls last
+        limit %s
+        """,
+        (tag, DAILY_LIMIT_PER_RUN),
+    ).fetchall()
+    counts = {"questions": 0, "invitations": 0, "skipped": 0, "failed": 0}
+    bot = Bot(conn, finish_challenge)
+    for row in users:
+        user = dict(row)
+        state = user.get("state") or {}
+        if state.get("mode") == "challenge":
+            counts["skipped"] += 1
+            continue
+        try:
+            if window_open(user):
+                send_text(user["phone"], bot.serve_daily(user, slot))
+                counts["questions"] += 1
+            elif slot == "morning" and DAILY_TEMPLATE:
+                send_template(user["phone"], DAILY_TEMPLATE, DAILY_TEMPLATE_LANG)
+                bot.save_state(user["phone"], {"pending_daily": True, "slot": "morning"})
+                counts["invitations"] += 1
+            else:
+                counts["skipped"] += 1
+                continue
+            conn.execute("update public.whatsapp_users set last_daily_slot = %s where phone = %s", (tag, user["phone"]))
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            counts["failed"] += 1
+    return counts
 
 
 def new_link_code(conn: Any, user_id: Any) -> str:

@@ -1764,6 +1764,22 @@ def api_whatsapp_webhook():
     return jsonify(ok=True), 200
 
 
+@app.get("/api/cron/daily-question")
+def api_cron_daily_question():
+    """Called by Vercel Cron twice a day (see vercel.json). Vercel sends the CRON_SECRET as a bearer token."""
+    secret = os.environ.get("CRON_SECRET", "")
+    supplied = request.headers.get("Authorization", "").removeprefix("Bearer ").strip()
+    if not secret or not secrets.compare_digest(supplied, secret):
+        return jsonify(error="Not allowed"), 401
+    if not whatsapp.configured():
+        return jsonify(ok=False, error="WhatsApp is not configured"), 200
+    slot = request.args.get("slot", "morning")
+    with connection() as conn:
+        counts = whatsapp.run_daily(conn, slot, finish_challenge)
+    app.logger.info("Daily WhatsApp %s: %s", slot, counts)
+    return jsonify(ok=True, slot=slot, **counts)
+
+
 @app.route("/api/whatsapp/link", methods=["GET", "POST", "DELETE"])
 @require_auth
 def api_whatsapp_link():
