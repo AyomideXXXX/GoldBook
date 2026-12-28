@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GoldBook friend challenges: timed SAT question sets you can send to friends">
+  <title>Challenges — GoldBook</title>
+  <link rel="stylesheet" href="static/styles.css">
+  <link rel="preconnect" href="https://www.desmos.com" crossorigin>
+  <link rel="dns-prefetch" href="//www.desmos.com">
+  <script>document.documentElement.classList.add("auth-pending");</script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="static/js/auth.js"></script>
+  
+</head>
+<body class="">
+  <div class="mobile-header">
+    <a href="dashboard.html" class="wordmark mobile-wordmark">GOLD<span>BOOK</span></a>
+    <button id="nav-toggle" class="icon-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </div>
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a href="dashboard.html" class="wordmark">GOLD<span>BOOK</span></a>
+        <button id="nav-close" class="icon-button nav-close" type="button" aria-label="Close navigation">×</button>
+      </div>
+      <div class="nav-eyebrow">Learning</div>
+      <a href="dashboard.html" class="nav-item "><span class="dot"></span>Dashboard</a>
+      <a href="diagnostic.html" class="nav-item "><span class="dot"></span>Diagnostic</a>
+      <a href="practice-test.html" class="nav-item "><span class="dot"></span>Practice Tests</a>
+      <a href="question-bank.html" class="nav-item "><span class="dot"></span>Question Bank</a>
+      <a href="revisitor.html" class="nav-item "><span class="dot"></span>Revisitor</a>
+      <a href="challenge.html" class="nav-item active"><span class="dot"></span>Challenges</a>
+      <a href="school-finder.html" class="nav-item "><span class="dot"></span>ScholarFind</a>
+      <a href="profile.html" class="nav-item"><span class="dot"></span>Profile</a>
+      <div class="nav-eyebrow">Educator</div>
+      <a href="sessions.html" class="nav-item " data-role-only="educator" hidden><span class="dot"></span>Workspace</a>
+      <a href="assignments.html" class="nav-item "><span class="dot"></span>Assignments</a>
+      <a href="announcements.html" class="nav-item "><span class="dot"></span>Announcements</a>
+      <div class="nav-spacer"></div>
+      <div class="demo-note">
+        <strong>Secure account</strong>
+        <span>Your progress and classroom data sync through Supabase/PostgreSQL.</span>
+      </div>
+      <div class="nav-footer">
+        <a href="login.html" class="nav-item"><span class="dot"></span>Account</a>
+      </div>
+    </nav>
+
+    <main class="main-content">
+<header class="page-header">
+  <div class="page-eyebrow">Compete with friends</div>
+  <h1 class="page-title">Challenges</h1>
+  <p class="page-sub">Set the subject, difficulty, number of questions and time limit, then send the code. Everyone gets the same questions and the same clock.</p>
+</header>
+
+<section id="ch-home" class="ch-home">
+  <div class="grid-2">
+    <form id="ch-create" class="panel ch-form">
+      <h2 class="panel-title">Set a challenge</h2>
+      <label class="ch-field ch-wide">Name (optional)<input id="ch-title" maxlength="80" placeholder="Example: Algebra showdown"></label>
+      <label class="ch-field">Subject
+        <select id="ch-subject"><option>Mixed</option><option>English</option><option>Math</option></select></label>
+      <fieldset class="ch-field ch-wide ch-diff"><legend>Difficulty</legend>
+        <label><input type="radio" name="ch-difficulty" value="Easy"> Easy</label>
+        <label><input type="radio" name="ch-difficulty" value="Medium"> Medium</label>
+        <label><input type="radio" name="ch-difficulty" value="Hard"> Hard</label>
+        <label><input type="radio" name="ch-difficulty" value="Mixed" checked> Mixed</label>
+      </fieldset>
+      <label class="ch-field">Questions<input id="ch-count" type="number" min="5" max="40" value="10" required></label>
+      <label class="ch-field">Time limit (minutes)<input id="ch-minutes" type="number" min="1" max="120" value="12" required></label>
+      <p class="fine-print ch-wide" id="ch-pace"></p>
+      <button class="btn large ch-wide" type="submit" id="ch-create-btn">Create challenge</button>
+    </form>
+    <div class="panel">
+      <h2 class="panel-title">Have a code?</h2>
+      <p class="panel-sub">Type the code a friend sent you, such as CH-7KX2M9Q.</p>
+      <form id="ch-join" class="ch-join">
+        <input id="ch-code" placeholder="CH-XXXXXXX" autocomplete="off" aria-label="Challenge code">
+        <button class="btn" type="submit">Open</button>
+      </form>
+      <h2 class="panel-title ch-gap">Your challenges</h2>
+      <div id="ch-list" class="ch-list"><p class="fine-print">Loading…</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ch-lobby" class="panel wide-panel" hidden>
+  <span class="pill" id="ch-lobby-pill">Challenge</span>
+  <h2 id="ch-lobby-title" class="ch-big"></h2>
+  <p id="ch-lobby-by" class="panel-sub"></p>
+  <div class="assessment-facts ch-facts">
+    <div><strong id="ch-f-count">—</strong><span>Questions</span></div>
+    <div><strong id="ch-f-time">—</strong><span>Time limit</span></div>
+    <div><strong id="ch-f-subject">—</strong><span>Subject</span></div>
+    <div><strong id="ch-f-diff">—</strong><span>Difficulty</span></div>
+  </div>
+  <div class="ch-share" id="ch-share">
+    <div><span class="fine-print">Code</span><strong id="ch-share-code" class="ch-code"></strong></div>
+    <button class="btn ghost" type="button" id="ch-copy">Copy invite link</button>
+    <a class="btn ghost" id="ch-whatsapp" target="_blank" rel="noopener">Send on WhatsApp</a>
+  </div>
+  <p class="fine-print" id="ch-lobby-note">The clock starts when you press Start and keeps running even if you close the page. You can take each challenge once.</p>
+  <div class="result-actions">
+    <button class="btn large" type="button" id="ch-start">Start</button>
+    <button class="btn ghost" type="button" id="ch-back">Back to challenges</button>
+  </div>
+  <h3 class="ch-gap">Leaderboard</h3>
+  <div id="ch-board"></div>
+</section>
+
+<section id="ch-runner" class="assessment-runner" hidden>
+  <div class="runner-toolbar">
+    <div><span id="ch-section" class="pill">English</span> <strong id="ch-progress-label">Question 1</strong></div>
+    <div class="runner-clock"><span>Time left</span><strong id="ch-clock">00:00</strong></div>
+  </div>
+  <div class="progress-track"><span id="ch-progress-bar"></span></div>
+  <div class="runner-layout">
+    <article class="question-card">
+      <div class="question-meta" id="ch-meta"></div>
+      <div id="ch-passage" class="question-passage"></div>
+      <h2 id="ch-prompt" class="question-prompt"></h2>
+      <div id="ch-choices" class="choice-list"></div>
+      <div id="ch-desmos-host"></div>
+    </article>
+    <aside class="question-map-panel">
+      <h3>Question map</h3>
+      <div id="ch-map" class="question-map"></div>
+    </aside>
+  </div>
+  <div class="runner-actions">
+    <button id="ch-prev" class="btn ghost" type="button">← Previous</button>
+    <button id="ch-next" class="btn" type="button">Next →</button>
+    <button id="ch-submit" class="btn success-button" type="button">Submit</button>
+  </div>
+</section>
+
+<section id="ch-results" class="results-shell" hidden>
+  <div class="result-hero panel">
+    <span class="pill success-pill" id="ch-res-pill">Challenge complete</span>
+    <h2>You scored <span id="ch-res-score">—</span></h2>
+    <p id="ch-res-summary"></p>
+    <div class="result-actions">
+      <button class="btn" type="button" id="ch-res-board">See leaderboard</button>
+      <button class="btn ghost" type="button" id="ch-res-new">Set your own challenge</button>
+    </div>
+  </div>
+  <div class="panel">
+    <h2 class="panel-title">Review your answers</h2>
+    <div id="ch-review" class="ch-review"></div>
+  </div>
+</section>
+
+    </main>
+  </div>
+  <div id="nav-scrim" class="nav-scrim" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="static/js/common.js"></script>
+  <script src="static/js/desmos-tools.js"></script>
+  <script src="static/js/challenge.js"></script>
+</body>
+</html>

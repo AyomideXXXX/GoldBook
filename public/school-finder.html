@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="ScholarFind U.S. college matching demo centered on projected SAT performance, GPA, WAEC results, deadlines, and financial aid.">
-  <title>ScholarFind — Goldbook</title>
+  <title>ScholarFind — GoldBook</title>
   <link rel="stylesheet" href="static/styles.css">
   <script>document.documentElement.classList.add("auth-pending");</script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -28,6 +28,7 @@
       <a href="practice-test.html" class="nav-item"><span class="dot"></span>Practice Tests</a>
       <a href="question-bank.html" class="nav-item"><span class="dot"></span>Question Bank</a>
       <a href="revisitor.html" class="nav-item "><span class="dot"></span>Revisitor</a>
+      <a href="challenge.html" class="nav-item"><span class="dot"></span>Challenges</a>
       <a href="school-finder.html" class="nav-item active"><span class="dot"></span>ScholarFind</a>
       <a href="profile.html" class="nav-item"><span class="dot"></span>Profile</a>
       <div class="nav-eyebrow">Educator</div>
@@ -49,7 +50,7 @@
         <div>
           <div class="page-eyebrow">U.S. undergraduate discovery</div>
           <h1 class="page-title">ScholarFind</h1>
-          <p class="page-sub">Compare your current  with recent school score ranges, then add GPA and five WAEC grades for a broader academic-fit view.</p>
+          <p class="page-sub">Compare your projected SAT with recent school score ranges, then add GPA and five WAEC grades for a broader academic-fit view.</p>
         </div>
         <div class="header-actions">
           <button id="use-projection" class="btn ghost" type="button">Use latest projection</button>
@@ -57,16 +58,21 @@
         </div>
       </header>
 
+      <div class="notice scholar-visa-notice" role="note">
+        <strong>US student visas for Nigerians are paused.</strong>
+        Since 1 January 2026, Proclamation 10998 has suspended new F, M and J visas for most Nigerian nationals. US colleges can still admit you, but you could not get a student visa while the pause lasts. Apply to strong options in other countries too, ask admitted colleges about deferral, and follow the <a href="https://ng.usembassy.gov/" target="_blank" rel="noopener noreferrer">US Mission in Nigeria</a> for changes. US degrees taught abroad, such as NYU Abu Dhabi, need no US visa.
+      </div>
+
       <div class="notice scholar-disclaimer">
         <strong>Decision-support demo, not an admissions predictor.</strong>
-        Published admit rates describe prior applicant pools. “Profile estimate” is a transparent Goldbook calculation using SAT, GPA, and WAEC inputs; it is not a promise, official probability, or substitute for holistic review. Deadlines and policies must be confirmed on each university’s official website.
+        Published admit rates describe prior applicant pools. “Profile estimate” is a transparent GoldBook calculation using SAT, GPA, and WAEC inputs; it is not a promise, official probability, or substitute for holistic review. Deadlines and policies must be confirmed on each university’s official website.
       </div>
 
       <section class="panel scholar-profile-panel" aria-labelledby="profile-heading">
         <div class="panel-heading split-heading">
           <div>
             <h2 class="panel-title" id="profile-heading">Academic profile</h2>
-            <p class="panel-sub" id="projection-source">Loading your latest saved Goldbook projection…</p>
+            <p class="panel-sub" id="projection-source">Loading your latest saved GoldBook projection…</p>
           </div>
           <span class="pill" id="profile-completeness">SAT only</span>
         </div>
@@ -75,7 +81,7 @@
           <label class="scholar-field scholar-score-field">
             <span>Projected SAT total</span>
             <input id="profile-sat" type="number" min="400" max="1600" step="10" inputmode="numeric" aria-describedby="sat-help">
-            <small id="sat-help">Automatically starts from completed Goldbook work when English and Math scores are available.</small>
+            <small id="sat-help">Automatically starts from completed GoldBook work when English and Math scores are available.</small>
           </label>
           <label class="scholar-field">
             <span>GPA on a 4.0 scale</span>

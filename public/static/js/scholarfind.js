@@ -57,7 +57,7 @@
     serverPreferences = profile.preferences || {};
     serverWaecScores = profile.waecScores || {};
     projectionDescription = projectedSAT
-      ? `Using your saved Greenbook projection: English ${profile.projectedEnglish} + Math ${profile.projectedMath}.`
+      ? `Using your saved GoldBook projection: English ${profile.projectedEnglish} + Math ${profile.projectedMath}.`
       : "Complete English and Math work to replace the 1200 starting point automatically.";
     return {
       sat: serverPreferences.scholarSatOverride ?? projectedSAT ?? 1200,
@@ -445,7 +445,7 @@
     overview.className = "dialog-overview";
     const estimateBlock = document.createElement("div");
     estimateBlock.className = `dialog-fit fit-${estimate.band.toLowerCase()}`;
-    estimateBlock.innerHTML = `<span>Greenbook profile estimate</span><strong>${estimate.percentage}%</strong><em>${estimate.band}</em>`;
+    estimateBlock.innerHTML = `<span>GoldBook profile estimate</span><strong>${estimate.percentage}%</strong><em>${estimate.band}</em>`;
     const overviewMetrics = document.createElement("div");
     overviewMetrics.className = "dialog-overview-metrics";
     overviewMetrics.append(
@@ -529,6 +529,21 @@
     });
     sourceSection.append(sourceHeading, sourceText, sourceLinks);
 
+    // Common Data Set: the standard yearly report counsellors use to compare colleges.
+    const cdsSection = document.createElement("section");
+    cdsSection.className = "dialog-section dialog-cds-section";
+    const cdsHeading = document.createElement("h3");
+    cdsHeading.textContent = "Check the Common Data Set";
+    const cdsText = document.createElement("p");
+    cdsText.textContent = "Open this college's latest Common Data Set and read section H6 first: it shows whether the college gives its own aid to international students, how many receive it and the average award. Then C7 (what counts in admission) and C9 (SAT ranges of enrolled students).";
+    const cdsLink = document.createElement("a");
+    cdsLink.className = "btn ghost";
+    cdsLink.href = school.cds_url || `https://www.google.com/search?q=${encodeURIComponent(`${school.name} common data set 2025-2026`)}`;
+    cdsLink.target = "_blank";
+    cdsLink.rel = "noopener noreferrer";
+    cdsLink.textContent = school.cds_url ? "Open the Common Data Set ↗" : "Find the Common Data Set ↗";
+    cdsSection.append(cdsHeading, cdsText, cdsLink);
+
     elements.dialogContent.append(
       overview,
       deadlineSection,
@@ -536,6 +551,7 @@
       aidSection,
       detailList("General application guide", school.guide),
       actionSection,
+      cdsSection,
       sourceSection,
     );
 
@@ -601,7 +617,7 @@
     serverPreferences = profile.preferences || serverPreferences;
     serverWaecScores = profile.waecScores || serverWaecScores;
     projectionDescription = nextProjection
-      ? `Using your saved Greenbook projection: English ${profile.projectedEnglish} + Math ${profile.projectedMath}.`
+      ? `Using your saved GoldBook projection: English ${profile.projectedEnglish} + Math ${profile.projectedMath}.`
       : "Complete English and Math work to replace the 1200 starting point automatically.";
     elements.projectionSource.textContent = projectionDescription;
   });

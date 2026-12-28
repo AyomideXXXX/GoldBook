@@ -15,6 +15,17 @@
   let user = null;
   let me = null;
   let freshMePromise = Promise.resolve(null);
+  let startupError = null;
+
+  // Turns low-level failures into a message a student can act on.
+  function friendlyError(error) {
+    const text = String(error?.message || error || "");
+    if (/invalid login credentials/i.test(text)) return "Email or password is wrong.";
+    if (/email not confirmed/i.test(text)) return "Confirm your email first: open the link GoldBook sent you, then log in.";
+    if (/failed to fetch|networkerror|load failed/i.test(text)) return "GoldBook couldn't reach the server. Check your internet connection and try again.";
+    if (/configuration is incomplete|did not load/i.test(text)) return `GoldBook isn't set up correctly on the server. ${text}`;
+    return text || "Something went wrong while signing in. Please try again.";
+  }
 
   function pageName() {
     return window.location.pathname.split("/").pop() || "dashboard.html";
@@ -50,7 +61,7 @@
     const missing = Array.isArray(config.missing) ? config.missing : [];
     if (!response.ok || !config.configured || !looksLikeRealConfig(config)) {
       const detail = missing.length ? ` Missing: ${missing.join(", ")}.` : " Replace the placeholder Supabase URL/key in .env.";
-      throw new Error(`Greenbook configuration is incomplete.${detail}`);
+      throw new Error(`GoldBook configuration is incomplete.${detail}`);
     }
     try {
       localStorage.setItem(CONFIG_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), config }));
@@ -157,7 +168,7 @@
         await client.auth.signOut();
         session = null;
       }
-      throw new Error(payload.error || "Unable to load your Greenbook account.");
+      throw new Error(payload.error || "Unable to load your GoldBook account.");
     }
     useMe(payload);
     rememberMe(payload);
@@ -261,7 +272,7 @@
           window.dispatchEvent(new CustomEvent("greenbook:account-refreshed", { detail: payload }));
           resolve(payload);
         } catch (error) {
-          console.warn("Greenbook account refresh deferred:", error);
+          console.warn("GoldBook account refresh deferred:", error);
           resolve(null);
         }
       };
@@ -300,9 +311,19 @@
   }
 
   async function login(email, password) {
+    try {
+      return await loginInner(email, password);
+    } catch (error) {
+      console.error("GoldBook login failed:", error);
+      return { ok: false, error: friendlyError(error) };
+    }
+  }
+
+  async function loginInner(email, password) {
     await ready;
+    if (!client) return { ok: false, error: friendlyError(startupError || "GoldBook couldn't start its sign-in service.") };
     const { data, error } = await client.auth.signInWithPassword({ email: String(email).trim(), password: String(password) });
-    if (error) return { ok: false, error: error.message };
+    if (error) return { ok: false, error: friendlyError(error) };
     session = data.session;
 
     const pending = pendingEducator();
@@ -321,7 +342,18 @@
     return { ok: true, user };
   }
 
-  async function register({ name, email, password, role, inviteCode }) {
+  async function register(details) {
+    try {
+      await ready;
+      if (!client) return { ok: false, error: friendlyError(startupError || "GoldBook couldn't start its sign-in service.") };
+      return await registerInner(details);
+    } catch (error) {
+      console.error("GoldBook signup failed:", error);
+      return { ok: false, error: friendlyError(error) };
+    }
+  }
+
+  async function registerInner({ name, email, password, role, inviteCode }) {
     await ready;
     const normalizedEmail = String(email).trim();
     const educator = role === "educator";
@@ -440,6 +472,7 @@
       });
     } catch (error) {
       console.error(error);
+      startupError = error;
       if (!PUBLIC_PAGES.has(pageName())) {
         document.addEventListener("DOMContentLoaded", () => {
           document.documentElement.classList.remove("auth-pending");
@@ -462,6 +495,8 @@
 
   window.GreenbookAuth = {
     ready,
+    startupError: () => startupError,
+    friendlyError,
     getClient: () => client,
     getSession: () => session,
     getAccessToken,

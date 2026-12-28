@@ -90,7 +90,7 @@ def fetch_grade_rows(conn: Any, question_ids: list[str]) -> list[dict[str, Any]]
 def require_configured() -> tuple[Any, int] | None:
     missing = missing_runtime_settings()
     if missing:
-        return jsonify(error="Goldbook is not configured", missing=missing), 503
+        return jsonify(error="GoldBook is not configured", missing=missing), 503
     return None
 
 
@@ -277,7 +277,7 @@ def api_meta():
         sections={"English": by_test.get("Reading and Writing", 0), "Math": by_test.get("Math", 0)},
         diagnostic={"English": 20, "Math": 20, "total": 40},
         practice_test={"English": 54, "Math": 44, "total": 98, "max_score": 1600},
-        score_note="Scores are Goldbook projections, not official SAT scores.",
+        score_note="Scores are GoldBook projections, not official SAT scores.",
     )
 
 
@@ -364,7 +364,7 @@ def api_diagnostic():
         math_rows = conn.execute(f"select {QUESTION_PUBLIC_COLUMNS} from public.questions where test = 'Math'").fetchall()
     return jsonify(
         title="40-Question Diagnostic",
-        score_note="Projected section scores use a transparent 200–800 Goldbook scale and are not official SAT scores.",
+        score_note="Projected section scores use a transparent 200–800 GoldBook scale and are not official SAT scores.",
         sections=[
             {"name": "English", "questions": balanced_sample([dict(row) for row in english_rows], 20)},
             {"name": "Math", "questions": balanced_sample([dict(row) for row in math_rows], 20)},
@@ -487,7 +487,7 @@ def api_practice_test(test_id: int):
         description=test["description"],
         total_questions=test["total_questions"],
         max_score=test["max_score"],
-        score_note="This Goldbook projection is not an official SAT conversion.",
+        score_note="This GoldBook projection is not an official SAT conversion.",
         modules=modules,
     )
 
@@ -620,7 +620,7 @@ def api_activity():
     }:
         raise ValueError("Unsupported activity type")
 
-    title = str(body.get("title") or "Goldbook activity").strip()[:250]
+    title = str(body.get("title") or "GoldBook activity").strip()[:250]
     details_input = body.get("details")
 
     if not isinstance(details_input, list) or not details_input:
@@ -1462,6 +1462,249 @@ def api_user_state(state_key: str):
             (profile["id"], state_key, json.dumps(payload)),
         ).fetchone()
     return jsonify(ok=True, updatedAt=format_datetime(row["updated_at"]))
+
+
+# ---------------------------------------------------------------------------
+# Friend challenges: a student sets subject, difficulty, number of questions
+# and a time limit; friends open the code, take the same questions against the
+# clock, and the server grades every attempt and ranks them.
+# ---------------------------------------------------------------------------
+CHALLENGE_SUBJECTS = {"English": ["Reading and Writing"], "Math": ["Math"], "Mixed": ["Reading and Writing", "Math"]}
+CHALLENGE_DIFFICULTIES = {"Easy", "Medium", "Hard", "Mixed"}
+CHALLENGE_GRACE_SECONDS = 20
+
+
+def challenge_payload(conn: Any, row: dict[str, Any], user_id: Any) -> dict[str, Any]:
+    creator = conn.execute("select full_name from public.profiles where id = %s", (row["creator_id"],)).fetchone()
+    board = conn.execute(
+        """
+        select ca.user_id, p.full_name, ca.correct_count, ca.total_count, ca.duration_seconds, ca.late, ca.submitted_at
+        from public.challenge_attempts ca join public.profiles p on p.id = ca.user_id
+        where ca.challenge_id = %s and ca.submitted_at is not null
+        order by ca.late asc, ca.correct_count desc, ca.duration_seconds asc, ca.submitted_at asc
+        """,
+        (row["id"],),
+    ).fetchall()
+    mine = conn.execute(
+        "select started_at, submitted_at from public.challenge_attempts where challenge_id = %s and user_id = %s",
+        (row["id"], user_id),
+    ).fetchone()
+    now = datetime.now(timezone.utc)
+    status = "new"
+    remaining = row["time_limit_seconds"]
+    if mine and mine["submitted_at"]:
+        status = "submitted"
+    elif mine:
+        elapsed = (now - mine["started_at"]).total_seconds()
+        remaining = max(0, int(row["time_limit_seconds"] - elapsed))
+        status = "in-progress" if remaining > 0 else "time-up"
+    return {
+        "code": row["code"],
+        "title": row["title"],
+        "subject": row["subject"],
+        "difficulty": row["difficulty"],
+        "questionCount": row["question_count"],
+        "timeLimitSeconds": row["time_limit_seconds"],
+        "createdBy": (creator or {}).get("full_name") or "A GoldBook student",
+        "isCreator": str(row["creator_id"]) == str(user_id),
+        "createdAt": format_datetime(row["created_at"]),
+        "expiresAt": format_datetime(row["expires_at"]),
+        "expired": row["expires_at"] < now,
+        "status": status,
+        "remainingSeconds": remaining,
+        "leaderboard": [
+            {
+                "rank": index + 1,
+                "name": item["full_name"] or "GoldBook student",
+                "you": str(item["user_id"]) == str(user_id),
+                "correct": item["correct_count"],
+                "total": item["total_count"],
+                "durationSeconds": item["duration_seconds"],
+                "late": item["late"],
+            }
+            for index, item in enumerate(board)
+        ],
+    }
+
+
+def load_challenge(conn: Any, code: str) -> dict[str, Any] | None:
+    code = str(code or "").strip().upper()
+    if not code or len(code) > 20:
+        return None
+    row = conn.execute("select * from public.challenges where code = %s", (code,)).fetchone()
+    return dict(row) if row else None
+
+
+@app.route("/api/challenges", methods=["GET", "POST"])
+@require_auth
+def api_challenges():
+    _, profile = load_current_user()
+    user_id = profile["id"]
+    if request.method == "GET":
+        with connection() as conn:
+            rows = conn.execute(
+                """
+                select distinct c.* from public.challenges c
+                left join public.challenge_attempts ca on ca.challenge_id = c.id and ca.user_id = %s
+                where c.creator_id = %s or ca.id is not null
+                order by c.created_at desc limit 30
+                """,
+                (user_id, user_id),
+            ).fetchall()
+            return jsonify(challenges=[challenge_payload(conn, dict(row), user_id) for row in rows])
+
+    body = json_body()
+    subject = str(body.get("subject", "Mixed"))
+    difficulty = str(body.get("difficulty", "Mixed"))
+    count = safe_int(body.get("questionCount"), 10)
+    minutes = safe_float(body.get("timeLimitMinutes"), 10)
+    if subject not in CHALLENGE_SUBJECTS:
+        raise ValueError("Subject must be English, Math or Mixed.")
+    if difficulty not in CHALLENGE_DIFFICULTIES:
+        raise ValueError("Difficulty must be Easy, Medium, Hard or Mixed.")
+    if count is None or not 5 <= count <= 40:
+        raise ValueError("Choose between 5 and 40 questions.")
+    if minutes is None or not 1 <= minutes <= 120:
+        raise ValueError("Choose a time limit between 1 and 120 minutes.")
+    title = str(body.get("title") or "").strip()[:80] or f"{subject} challenge"
+
+    tests = CHALLENGE_SUBJECTS[subject]
+    conditions = ["test = any(%s)"]
+    params: list[Any] = [tests]
+    if difficulty != "Mixed":
+        conditions.append("difficulty = %s")
+        params.append(difficulty)
+    where = " and ".join(conditions)
+    with connection() as conn:
+        rows = conn.execute(f"select question_id, test from public.questions where {where}", params).fetchall()
+        pool = [dict(row) for row in rows]
+        if len(pool) < count:
+            raise ValueError(f"Only {len(pool)} questions match those settings. Choose fewer questions or another difficulty.")
+        rng = secrets.SystemRandom()
+        if subject == "Mixed":
+            english = [row["question_id"] for row in pool if row["test"] == "Reading and Writing"]
+            math = [row["question_id"] for row in pool if row["test"] == "Math"]
+            half = count // 2
+            take_math = min(len(math), count - half)
+            take_english = count - take_math
+            if take_english > len(english):
+                raise ValueError("Not enough questions for a mixed challenge with those settings.")
+            chosen = rng.sample(english, take_english) + rng.sample(math, take_math)
+            rng.shuffle(chosen)
+        else:
+            chosen = rng.sample([row["question_id"] for row in pool], count)
+        for _ in range(5):
+            code = unique_code("CH")
+            if not conn.execute("select 1 from public.challenges where code = %s", (code,)).fetchone():
+                break
+        row = conn.execute(
+            """
+            insert into public.challenges
+              (code, creator_id, title, subject, difficulty, question_count, time_limit_seconds, question_ids)
+            values (%s, %s, %s, %s, %s, %s, %s, %s)
+            returning *
+            """,
+            (code, user_id, title, subject, difficulty, count, int(round(minutes * 60)), chosen),
+        ).fetchone()
+        return jsonify(challenge=challenge_payload(conn, dict(row), user_id)), 201
+
+
+@app.get("/api/challenges/<code>")
+@require_auth
+def api_challenge_detail(code: str):
+    _, profile = load_current_user()
+    with connection() as conn:
+        row = load_challenge(conn, code)
+        if row is None:
+            return jsonify(error="No challenge has that code. Check it with the friend who sent it."), 404
+        return jsonify(challenge=challenge_payload(conn, row, profile["id"]))
+
+
+@app.post("/api/challenges/<code>/start")
+@require_auth
+def api_challenge_start(code: str):
+    _, profile = load_current_user()
+    user_id = profile["id"]
+    with connection() as conn:
+        row = load_challenge(conn, code)
+        if row is None:
+            return jsonify(error="No challenge has that code."), 404
+        attempt = conn.execute(
+            "select * from public.challenge_attempts where challenge_id = %s and user_id = %s",
+            (row["id"], user_id),
+        ).fetchone()
+        if attempt and attempt["submitted_at"]:
+            return jsonify(error="You have already taken this challenge. Check the leaderboard."), 409
+        if attempt is None:
+            if row["expires_at"] < datetime.now(timezone.utc):
+                return jsonify(error="This challenge has expired. Ask your friend to set a new one."), 410
+            attempt = conn.execute(
+                "insert into public.challenge_attempts (challenge_id, user_id) values (%s, %s) returning *",
+                (row["id"], user_id),
+            ).fetchone()
+        elapsed = (datetime.now(timezone.utc) - attempt["started_at"]).total_seconds()
+        remaining = max(0, int(row["time_limit_seconds"] - elapsed))
+        rows = conn.execute(
+            f"select {QUESTION_PUBLIC_COLUMNS} from public.questions where question_id = any(%s)",
+            (row["question_ids"],),
+        ).fetchall()
+        by_id = {r["question_id"]: public_question(dict(r)) for r in rows}
+        questions = [by_id[qid] for qid in row["question_ids"] if qid in by_id]
+        return jsonify(challenge=challenge_payload(conn, row, user_id), questions=questions, remainingSeconds=remaining)
+
+
+@app.post("/api/challenges/<code>/submit")
+@require_auth
+def api_challenge_submit(code: str):
+    _, profile = load_current_user()
+    user_id = profile["id"]
+    answers = json_body().get("answers")
+    if not isinstance(answers, dict):
+        raise ValueError("answers must be an object keyed by question_id")
+    with connection() as conn:
+        row = load_challenge(conn, code)
+        if row is None:
+            return jsonify(error="No challenge has that code."), 404
+        attempt = conn.execute(
+            "select * from public.challenge_attempts where challenge_id = %s and user_id = %s for update",
+            (row["id"], user_id),
+        ).fetchone()
+        if attempt is None:
+            return jsonify(error="Start the challenge before submitting."), 400
+        if attempt["submitted_at"]:
+            return jsonify(error="You have already submitted this challenge."), 409
+        question_ids = list(row["question_ids"])
+        grade = grade_rows(fetch_grade_rows(conn, question_ids), question_ids, answers)
+        elapsed = int((datetime.now(timezone.utc) - attempt["started_at"]).total_seconds())
+        late = elapsed > row["time_limit_seconds"] + CHALLENGE_GRACE_SECONDS
+        duration = min(elapsed, row["time_limit_seconds"])
+        result = conn.execute(
+            """
+            insert into public.assessment_results
+              (user_id, assessment_type, title, correct_count, total_count, percentage, duration_seconds, metadata)
+            values (%s, 'challenge', %s, %s, %s, %s, %s, %s::jsonb)
+            returning id
+            """,
+            (user_id, f"Challenge: {row['title']}", grade["correct"], grade["total"], grade["percentage"], duration,
+             json.dumps({"challengeCode": row["code"], "domainSummary": grade["domain_summary"]})),
+        ).fetchone()
+        with conn.cursor() as cur:
+            cur.executemany(
+                """
+                insert into public.question_attempts (user_id, result_id, question_id, selected_answer, correct, activity_type)
+                values (%s, %s, %s, %s, %s, 'challenge')
+                """,
+                [(user_id, result["id"], d["question_id"], d["submitted_answer"], d["correct"]) for d in grade["details"]],
+            )
+        conn.execute(
+            """
+            update public.challenge_attempts
+            set submitted_at = now(), correct_count = %s, total_count = %s, duration_seconds = %s, late = %s, result_id = %s
+            where id = %s
+            """,
+            (grade["correct"], grade["total"], duration, late, result["id"], attempt["id"]),
+        )
+        return jsonify(grade=grade, late=late, challenge=challenge_payload(conn, row, user_id))
 
 
 # Local Flask development serves public files. Vercel serves public/ through its CDN.

@@ -17,7 +17,7 @@ from .db import connection
 F = TypeVar("F", bound=Callable[..., Any])
 
 # Supabase user verification is a remote request. A very short cache removes
-# duplicate verification round-trips while a user moves between Greenbook pages
+# duplicate verification round-trips while a user moves between GoldBook pages
 # or a page starts more than one API call. Backend role checks and RLS remain in
 # place; this cache only remembers a recently verified access token.
 _AUTH_CACHE_TTL_SECONDS = 30.0
@@ -163,7 +163,7 @@ def profile_payload(profile: dict[str, Any]) -> dict[str, Any]:
     return {
         "id": str(profile["id"]),
         "email": profile.get("email"),
-        "name": profile.get("full_name") or "Greenbook user",
+        "name": profile.get("full_name") or "GoldBook user",
         "role": profile.get("role", "student"),
         "schoolName": profile.get("school_name"),
         "graduationYear": profile.get("graduation_year"),

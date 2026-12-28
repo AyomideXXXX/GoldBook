@@ -1,4 +1,4 @@
-# Greenbook — Supabase/PostgreSQL + Vercel Edition
+# GoldBook — Supabase/PostgreSQL + Vercel Edition
 
 This version replaces the local SQLite database and browser-only accounts with a deployable architecture:
 
@@ -23,6 +23,15 @@ The original SQLite build is not modified by this package. Keep the earlier ZIP 
 - Class joining by code.
 - Published assignments, submissions, and announcements.
 - Account profile page.
+
+### Friend challenges (new)
+
+- Any student sets a challenge: subject (English, Math or Mixed), difficulty (Easy, Medium, Hard or Mixed), 5–40 questions and a 1–120 minute time limit.
+- GoldBook gives it a code (for example `CH-7KX2M9Q`) and an invite link to copy or send on WhatsApp. Challenges stay open for 14 days.
+- Everyone who opens the code gets the same questions and the same clock. The clock is kept on the server, so closing the page doesn't pause it, and each person can take a challenge once.
+- The server grades every attempt and keeps a leaderboard (most correct, then fastest). Answers that arrive more than 20 seconds after time runs out are marked late and ranked below on-time finishers.
+- Results are saved like other activities, and wrong answers feed the Revisitor.
+- Needs `migrations/004_challenges.sql` (run `python scripts/migrate.py`, or paste that file into the Supabase SQL Editor).
 
 ### Educators
 
@@ -320,5 +329,6 @@ data/questions_seed.csv.gz     PostgreSQL question seed
 vercel.json                    Vercel headers and root redirect
 MIGRATION_REPORT.md            Conversion summary
 ```
-#   G o l d B o o k  
+#   G o l d B o o k 
+ 
  

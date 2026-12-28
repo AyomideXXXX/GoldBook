@@ -25,10 +25,11 @@
   async function setupLogin() {
     const form = document.getElementById("login-form");
     if (!form) return;
-    await Auth.ready;
+    await Auth.ready.catch(() => null);
     document.querySelectorAll("[data-demo-login]").forEach((button) => {
       button.addEventListener("click", () => fillDemo(button.dataset.demoLogin));
     });
+    if (Auth.startupError?.()) showMessage(Auth.friendlyError(Auth.startupError()));
     if (new URLSearchParams(window.location.search).get("verified")) {
       showMessage("Email verified. You can now log in.", "success");
     }
@@ -52,7 +53,7 @@
   async function setupSignup() {
     const form = document.getElementById("signup-form");
     if (!form) return;
-    await Auth.ready;
+    await Auth.ready.catch(() => null);
     const roleSelect = form.elements.role;
     const inviteField = document.getElementById("educator-invite-field");
     roleSelect?.addEventListener("change", () => {
@@ -92,7 +93,7 @@
   async function setupForgotPassword() {
     const form = document.getElementById("reset-form");
     if (!form) return;
-    await Auth.ready;
+    await Auth.ready.catch(() => null);
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       const result = await Auth.requestPasswordReset(form.elements.email.value);
@@ -103,7 +104,7 @@
   async function setupUpdatePassword() {
     const form = document.getElementById("update-password-form");
     if (!form) return;
-    await Auth.ready;
+    await Auth.ready.catch(() => null);
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (form.elements.password.value !== form.elements.confirmPassword.value) {
