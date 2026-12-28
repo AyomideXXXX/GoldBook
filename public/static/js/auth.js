@@ -23,7 +23,8 @@
     if (/invalid login credentials/i.test(text)) return "Email or password is wrong.";
     if (/email not confirmed/i.test(text)) return "Confirm your email first: open the link GoldBook sent you, then log in.";
     if (/failed to fetch|networkerror|load failed/i.test(text)) return "GoldBook couldn't reach the server. Check your internet connection and try again.";
-    if (/configuration is incomplete|did not load/i.test(text)) return `GoldBook isn't set up correctly on the server. ${text}`;
+    if (/did not load/i.test(text)) return "GoldBook couldn't load its sign-in tools. Refresh the page (Ctrl+F5); if it keeps happening, check your internet connection or turn off any ad blocker for this site.";
+    if (/configuration is incomplete/i.test(text)) return `GoldBook isn't set up correctly on the server. ${text}`;
     return text || "Something went wrong while signing in. Please try again.";
   }
 
